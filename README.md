@@ -51,8 +51,8 @@ patient or slide identifiers and no clinical outcome.
 
 ## Two corrections
 
-The harness found two errors in an earlier version of the write-up, both now
-fixed in the manuscript.
+The harness found two errors in an earlier Chinese teaching text on the same
+subject, both now fixed in the manuscript.
 
 1. The fibre dimension is `2^m - sum over k <= r of C(m,k)`, not
    `2^m - 1 - sum over k <= r of C(m,k)`. The measured dimensions are 15, 11, 5, 1
@@ -65,6 +65,16 @@ fixed in the manuscript.
 
 This is a theory paper. It makes no medical claim. The dynamic extension is not
 tested on real data, and Section 11 of the manuscript says so.
+
+## Relation to the companion preprint
+
+The authors' preprint *Certifying Routing Gain under Partial Identification*
+answers a different question for a different set of observables (the gain of a
+switch between two models, certified from four numbers). It is not a special
+case of this paper and this paper is not a revision of it. No result, table or
+number is shared between the two; Section 2 of the manuscript states this in
+full, and the two corrections listed above apply to an earlier Chinese teaching
+text, not to the preprint.
 
 ## Citation and licence
 

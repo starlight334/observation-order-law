@@ -1,4 +1,4 @@
-﻿# The Observation Order Law: How Much Shared-Failure Risk Lower-Order Statistics Can Hide
+# The Observation Order Law: How Much Shared-Failure Risk Lower-Order Statistics Can Hide
 
 Xiaoan Liu<sup>1</sup>, Yuemin Xu<sup>1,\*</sup>
 
@@ -38,7 +38,7 @@ The third is what does not help. More samples do not shrink the gap, because the
 
 Then there is a second story, which we did not expect when we started. There exists a family of distributions in which every proper group rate is exactly uniform, for every value of the parameter, while the all-fail rate moves freely (Theorem 6). Inside this family the lower-order report carries exactly zero information, and yet the all-fail rate is estimable at a rate 2^m − 1 times better than direct counting, provided the full failure vector is available. The same family is fragile in an equally sharp way: flip each label independently with probability one half and the parameter disappears entirely (Theorem 7). We call this pairing exponential efficiency and exponential fragility. It is, in our view, the most interesting thing in the paper.
 
-The rest of the paper is organised as follows. Section 2 says what is already known and what we therefore do not claim. Section 3 fixes notation. Sections 4 to 6 give the three static results. Section 7 covers samples, time, and adaptivity. Section 8 gives the parity family and its collapse under noise. Section 9 reports the numerical checks, Section 10 the real data, and Section 11 the limits.
+The rest of the paper is organised as follows. Section 2 says what is already known, what we therefore do not claim, and how this paper relates to the companion preprint. Section 3 fixes notation. Sections 4 to 6 give the three static results. Section 7 covers samples, time, and adaptivity. Section 8 gives the parity family and its collapse under noise. Section 9 reports the numerical checks, Section 10 the real data, and Section 11 the limits.
 
 ---
 
@@ -55,6 +55,16 @@ So what is left?
 We claim three things, and only three. The explicit segment characterisation of the fibre at r = m − 1, with the parity vector as its direction; the closed form for the width, together with the fact that it is invariant along the fibre, so that it can be computed from the report alone; and the efficiency and fragility pairing of Section 8, which we have not seen stated in this form.
 
 We do not claim that sharp bounds are computable; they are, by linear programming, and Hailperin already knew it. We do not claim a more general bound theory; ours covers one highly symmetric marginal system. And we do not claim to have discovered that marginals fail to determine joints.
+
+### Relation to the companion preprint
+
+The same two authors have a preprint on a routing problem [9]. It asks a narrower question. Two models disagree on some cases, a rule switches from one of them to the other, and four numbers are on the table: the two error rates, the joint error rate, and the size of the disagreement set. The question there is how much of the switch's gain those four numbers can certify. The answer is a sharp interval, a lower bound from linear programming that says no honest interval can be much narrower, and a ladder showing what extra labels buy.
+
+That paper and this one share only the frame. Both treat a finite categorical distribution as partly observed, and both report an interval instead of a point estimate. Neither is a special case of the other. The interval in the preprint is not derived from the order law, and no result here follows from its theorem: the routing gain is a functional of a two-model table under an extra restriction on the disagreement set, which is not a marginal system of the kind set up in Section 3. A reader who wants the routing application should read the preprint. A reader who wants to know why low-order reports fail, and by how much, should read this paper.
+
+We did not reuse anything from the preprint. Its 36-cell table and its label ladder do not appear here, and Section 10 is computed from a separate cache of four model checkpoints. This paper is also not a revision of the preprint; the preprint stands as posted, and its code and data are archived separately.
+
+The two corrections in Section 9 apply to an earlier Chinese teaching text on the same subject, not to the preprint. That text gives a dimension formula that is off by one, and an equality condition that is too weak. The preprint contains neither statement.
 
 ---
 
@@ -299,9 +309,9 @@ The two theory scripts perform 126 checks, 63 each. The figure script performs 1
 
 Two of the checks are worth naming because they pin the figures. For the m = 4 population of Figure 1 the linear-program width at r = m − 1 agrees with the closed form to nine decimal places, 0.042794734 both ways. And the uniform widths for m = 2 to 5 come out as 0.5, 0.25, 0.125 and 0.0625, which is 2^{1−m} term by term.
 
-**Correction 1.** The dimension formula in the earlier write-up had a spurious minus one: it read 2^m − 1 − N(m,r). The measured dimensions are 15, 11, 5, 1 for m = 4 and 31, 26, 16, 6, 1 for m = 5, which match 2^m − N(m,r) and do not match the earlier form. The former is also the classical log-linear codimension, so the earlier form was inconsistent with the literature it cited.
+**Correction 1.** The dimension formula in an earlier Chinese teaching text on this subject had a spurious minus one: it read 2^m − 1 − N(m,r). The measured dimensions are 15, 11, 5, 1 for m = 4 and 31, 26, 16, 6, 1 for m = 5, which match 2^m − N(m,r) and do not match the earlier form. The former is also the classical log-linear codimension, so the earlier form was inconsistent with the literature it cited.
 
-**Correction 2.** The earlier write-up said that the bound 2^{1−m} is attained "only by the uniform distribution". It is not; the correct condition is flatness within each parity class, and the counterexample p(00) = p(11) = 1/2 at m = 2 attains the bound with a non-uniform distribution.
+**Correction 2.** The same text said that the bound 2^{1−m} is attained "only by the uniform distribution". It is not; the correct condition is flatness within each parity class, and the counterexample p(00) = p(11) = 1/2 at m = 2 attains the bound with a non-uniform distribution.
 
 We report these because a theory paper whose numbers were never checked is worth less than one whose errors are on the record.
 
@@ -373,3 +383,5 @@ The limits are clear. The closed form holds at r = m − 1 only; for smaller r t
 [7] Lehmann, E. L., & Casella, G. (1998). *Theory of Point Estimation*, 2nd edition. Springer.
 
 [8] Walsh, J. L. (1923). A closed set of normal orthogonal functions. *American Journal of Mathematics*, 45(1), 5–24. https://doi.org/10.2307/2387224
+
+[9] Liu, X., & Xu, Y. (2026). Certifying routing gain under partial identification: sharp intervals, finite-label audits, and a linear-program lower bound. Preprint.
