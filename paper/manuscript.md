@@ -12,7 +12,7 @@ ORCID: Xiaoan Liu 0009-0009-2516-7476; Yuemin Xu 0009-0000-3779-1772
 
 ## Abstract
 
-A team often runs several models or checks, and the report gives the failure rate of every single one, every pair, and sometimes every triple. The number the team actually needs is the chance that all of them fail at the same time. We show that this number is not identified by those lower-order rates, and we say exactly how much is missing. For m members, if the highest observed order is r < m, the set of distributions that agree with the report is an affine slice of the probability simplex. Its dimension is 2^m minus the number of observed group rates, which is the codimension of a hierarchical log-linear model. When r = m − 1 the slice is a line segment, and the direction is the parity vector. The width of the risk interval is then a closed form: the rarest even-weight state plus the rarest odd-weight state. This width never exceeds 2^(1−m), and the bound is reached whenever each parity class is flat inside itself. Neither more samples nor more time nor adaptive queries remove the width; only an observation of order m does. We then study a family in which every proper group rate is exactly uniform while the all-fail chance varies. Estimating the all-fail chance from the full failure vector is 2^m − 1 times more efficient there than counting the event directly, and the same structure collapses completely when each label is flipped with probability one half. We check the theory numerically, report where the earlier write-up was wrong, and close with what real data do and do not support.
+A team often runs several models or checks, and the report gives the failure rate of every single one, every pair, and sometimes every triple. The number the team actually needs is the chance that all of them fail at the same time. We show that this number is not identified by those lower-order rates, and we say exactly how much is missing. For m members, if the highest observed order is r < m, the set of distributions that agree with the report is an affine slice of the probability simplex. Its dimension is 2^m minus the number of observed group rates, which is the codimension of a hierarchical log-linear model. When r = m − 1 the slice is a line segment, and the direction is the parity vector. The width of the risk interval is then a closed form: the rarest even-weight state plus the rarest odd-weight state. This width never exceeds 2^(1−m), and the bound is reached whenever each parity class is flat inside itself. Neither more samples nor more time nor adaptive queries remove the width; only an observation of order m does. We then study a family in which every proper group rate is exactly uniform while the all-fail chance varies. Estimating the all-fail chance from the full failure vector is 2^m − 1 times more efficient there than counting the event directly, and the same structure collapses completely when each label is flipped with probability one half. We check the theory numerically and close with what real data do and do not support.
 
 **Keywords:** partial identification; higher-order interaction; parity; sharp bounds; shared failure; risk certification
 
@@ -44,11 +44,9 @@ The rest of the paper is organised as follows. Section 2 says what is already kn
 
 ## 2. What is already known
 
-We want to be careful here.
-
 That marginal distributions do not determine the joint distribution is old. Fréchet [1] gave the two-dimensional bounds, and showed they cannot be improved without further assumptions. The general statement that the probability of a Boolean function of events has its best possible bounds given by a linear program goes back to Hailperin [2], who also notes that the bounds cannot be sharpened when nothing else is known about the events. Dobra and Fienberg [3] treat the same problem for contingency tables, but for cell counts under decomposable log-linear models, which is a narrower scope than the one below and a different object. Boros and Prékopa [4] and Kwerel [5] give closed forms, but for the probability that at least some number of a family of events occurs given the aggregate binomial moments, rather than for the full set of proper group rates that we assume here; their closed forms are closed forms of a linear-program basis inverse. Manski [6] turns such bounds into the object of statistical inference, which is the frame we adopt.
 
-The dimension count in Theorem 1 is the usual degrees-of-freedom count for a hierarchical log-linear model: there are N(m,r) independent group rates, so that many constraints are imposed on 2^m unknowns. We give it as part of Theorem 1 rather than as a citation, because we need the exact constant and because an earlier version of this work had it wrong by one.
+The dimension count in Theorem 1 is the usual degrees-of-freedom count for a hierarchical log-linear model: there are N(m,r) independent group rates, so that many constraints are imposed on 2^m unknowns. We give it as part of Theorem 1 rather than as a citation, because we need the exact constant.
 
 So what is left?
 
@@ -63,8 +61,6 @@ The same two authors have a preprint on a routing problem [9]. It asks a narrowe
 That paper and this one share only the frame. Both treat a finite categorical distribution as partly observed, and both report an interval instead of a point estimate. Neither is a special case of the other. The interval in the preprint is not derived from the order law, and no result here follows from its theorem: the routing gain is a functional of a two-model table under an extra restriction on the disagreement set, which is not a marginal system of the kind set up in Section 3. A reader who wants the routing application should read the preprint. A reader who wants to know why low-order reports fail, and by how much, should read this paper.
 
 We did not reuse anything from the preprint. Its 36-cell table and its label ladder do not appear here, and Section 10 is computed from a separate cache of four model checkpoints. This paper is also not a revision of the preprint; the preprint stands as posted, and its code and data are archived separately.
-
-The two corrections in Section 9 apply to an earlier Chinese teaching text on the same subject, not to the preprint. That text gives a dimension formula that is off by one, and an equality condition that is too weak. The preprint contains neither statement.
 
 ---
 
@@ -124,7 +120,7 @@ Here w(S) is the Walsh function of the set S, that is, w(S)(z) = (−1)^{|z ∩ 
 
 The count in (8) has a simple reading. The simplex has 2^m − 1 dimensions. The report supplies N(m,r) − 1 independent numbers beyond the total mass, and a direction of zero total mass is not constrained by the total mass itself. Hence 2^m − N(m,r), which is the same as (8).
 
-Equation (8) is the degrees-of-freedom count of a hierarchical log-linear model. We state it as a theorem only because we need the exact constant, and because the earlier version of this work had it wrong by one; Section 9 explains the correction.
+Equation (8) is the degrees-of-freedom count of a hierarchical log-linear model. We state it as a theorem only because we need the exact constant.
 
 Table 1 gives the numbers.
 
@@ -215,7 +211,7 @@ Equality holds if and only if each parity class is constant inside itself: there
 
 **Proof.** Each class has 2^{m−1} patterns, and the two class masses add to one. A class minimum is at most the class average, so m^{+} ≤ M^{+} / 2^{m−1} and m^{-} ≤ M^{-} / 2^{m−1}. Adding gives (14). Equality forces every pattern in a class to sit at the class minimum. □
 
-The attainment condition deserves a remark, because the earlier version of this work said "uniform distribution" and that is wrong. Take m = 2 and put p(00) = p(11) = 1/2, all else zero. Then m^{+} = 1/2, m^{-} = 0, and the sum is 1/2 = 2^{1−m}. The distribution is far from uniform, and the bound is attained. What the bound needs is flatness inside each class, not uniformity across classes.
+The attainment condition deserves a remark. Flatness inside each class is what matters, not uniformity across classes. Take m = 2 and put p(00) = p(11) = 1/2, all else zero. Then m^{+} = 1/2, m^{-} = 0, and the sum is 1/2 = 2^{1−m}. The distribution is far from uniform, and the bound is attained.
 
 There is a mirror-image extreme worth recording. Spread mass evenly over the 2^{m−1} patterns of parity opposite to the all-fail state. Then R = 0 and the gap is 2^{1−m}. The risk is zero and the certificate is at its worst. Being safe and being provably safe are different things.
 
@@ -303,17 +299,9 @@ Every claim above was checked numerically, and the checks are in the repository 
 
 First, no check compares a closed form with the same closed form. Where an exact optimum exists, it is computed by a linear program over the fibre, and the closed form is compared with that optimum. The linear programs are solved by a two-phase simplex written for this purpose, so the verification has no dependency that could silently change its answers.
 
-Second, the checks found errors, and we report them.
-
-The two theory scripts perform 126 checks, 63 each. The figure script performs 10 further checks and the real data script 12, and none of the three reports a failure apart from the two corrections below. They confirm that the fibre dimension matches (8) for m = 3, 4, 5 at every r; that the kernel of the marginal map is spanned by the parity vector at r = m − 1; that the closed-form width of Theorem 3 equals the linear-program width at every tested cell; that the uniform law attains 2^{1−m} exactly; that the efficiency ratio of Theorem 6 equals 2^m − 1 for m = 2 to 6; and, on the three real data sets of Section 10, that the gap vanishes exactly when both parity classes contain an empty pattern.
+The two theory scripts perform 126 checks, 63 each. The figure script performs 10 further checks and the real data script 12, and none reports a failure. They confirm that the fibre dimension matches (8) for m = 3, 4, 5 at every r; that the kernel of the marginal map is spanned by the parity vector at r = m − 1; that the closed-form width of Theorem 3 equals the linear-program width at every tested cell; that the uniform law attains 2^{1−m} exactly; that the efficiency ratio of Theorem 6 equals 2^m − 1 for m = 2 to 6; and, on the three real data sets of Section 10, that the gap vanishes exactly when both parity classes contain an empty pattern.
 
 Two of the checks are worth naming because they pin the figures. For the m = 4 population of Figure 1 the linear-program width at r = m − 1 agrees with the closed form to nine decimal places, 0.042794734 both ways. And the uniform widths for m = 2 to 5 come out as 0.5, 0.25, 0.125 and 0.0625, which is 2^{1−m} term by term.
-
-**Correction 1.** The dimension formula in an earlier Chinese teaching text on this subject had a spurious minus one: it read 2^m − 1 − N(m,r). The measured dimensions are 15, 11, 5, 1 for m = 4 and 31, 26, 16, 6, 1 for m = 5, which match 2^m − N(m,r) and do not match the earlier form. The former is also the classical log-linear codimension, so the earlier form was inconsistent with the literature it cited.
-
-**Correction 2.** The same text said that the bound 2^{1−m} is attained "only by the uniform distribution". It is not; the correct condition is flatness within each parity class, and the counterexample p(00) = p(11) = 1/2 at m = 2 attains the bound with a non-uniform distribution.
-
-We report these because a theory paper whose numbers were never checked is worth less than one whose errors are on the record.
 
 ---
 

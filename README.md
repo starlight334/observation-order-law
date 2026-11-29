@@ -49,18 +49,6 @@ labels. Each file is a compressed numpy archive with keys `pred_<model>`,
 `conf_<model>` and `y`. The image sets are public benchmarks; the caches carry no
 patient or slide identifiers and no clinical outcome.
 
-## Two corrections
-
-The harness found two errors in an earlier Chinese teaching text on the same
-subject, both now fixed in the manuscript.
-
-1. The fibre dimension is `2^m - sum over k <= r of C(m,k)`, not
-   `2^m - 1 - sum over k <= r of C(m,k)`. The measured dimensions are 15, 11, 5, 1
-   for m = 4 and 31, 26, 16, 6, 1 for m = 5.
-2. The bound `min_even + min_odd <= 2^(1-m)` is attained when each parity class is
-   constant inside itself, not only for the uniform distribution.
-   `p(00) = p(11) = 1/2` is a counterexample at m = 2.
-
 ## Scope
 
 This is a theory paper. It makes no medical claim. The dynamic extension is not
@@ -72,9 +60,8 @@ The authors' preprint *Certifying Routing Gain under Partial Identification*
 answers a different question for a different set of observables (the gain of a
 switch between two models, certified from four numbers). It is not a special
 case of this paper and this paper is not a revision of it. No result, table or
-number is shared between the two; Section 2 of the manuscript states this in
-full, and the two corrections listed above apply to an earlier Chinese teaching
-text, not to the preprint.
+number is shared between the two. Section 2 of the manuscript states this in
+full.
 
 ## Citation and licence
 

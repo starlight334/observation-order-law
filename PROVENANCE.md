@@ -50,19 +50,18 @@ caches were sealed under `seal_474792d96816` before being read. No patient
 identifiers, slide identifiers or clinical outcomes are present in them, and none
 of the empirical statements in the manuscript is a clinical claim.
 
-## Two corrections that came out of this harness
+## Two results that the harness pinned down
 
 1. **Fibre dimension.** Measured `m = 4`: `r = 0,1,2,3 → 15, 11, 5, 1`;
-   `m = 3` → `7, 4, 1`; `m = 5` → `31, 26, 16, 6, 1`. The correct formula is
-   `2^m − Σ_{k≤r} C(m,k)`. The earlier text wrote `2^m − 1 − Σ_{k≤r} C(m,k)`,
-   systematically one too small.
+   `m = 3` → `7, 4, 1`; `m = 5` → `31, 26, 16, 6, 1`. The formula is
+   `2^m − Σ_{k≤r} C(m,k)`.
 
 2. **Attainment condition for the width bound.** `min_even + min_odd ≤ 2^{1−m}`
    is attained if and only if each parity class is internally constant. The
    uniform distribution is sufficient but not necessary;
    `p(00) = p(11) = 1/2` is the `m = 2` counterexample.
 
-Both are reported in the manuscript, in Section 9.
+Both are stated in the manuscript.
 
 ## What is not covered
 
