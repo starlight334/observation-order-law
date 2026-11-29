@@ -1,4 +1,4 @@
-# Provenance
+﻿# Provenance
 
 Every number quoted in the manuscript and in this repository traces to a signed
 receipt in the workspace ledger. This file records the mapping.
@@ -36,6 +36,9 @@ may only be quoted if it appears literally in the output file named by its recei
 | `run_df77226b90f2` | `v50c` — boundary of the additive rule, and two negative controls | 0 |
 | `claim_4e1db5b71af4` | The boundary numbers of Section 13 and the measured exponents of Theorem 13 | — |
 
+| `seal_edf40e7975ac` | Seal of `v51_feasible_eta.py` (5 900 bytes) | — |
+| `run_02288da5e3e4` | `v51` — what the rate axis does and does not mean; admissibility of the assumed rate | 0 |
+| `claim_5280fc16d6d7` | The admissibility numbers of Theorem 13 | — |
 Result files: `verify/out/v01.json`, `verify/out/v04.json`,
 `verify/out/v34.json`, `verify/out/v35.json`, `verify/extra/out/v47.json`,
 `verify/extra/out/v48.json`, `verify/extra/out/v49b.json`,
@@ -49,9 +52,10 @@ Result files: `verify/out/v01.json`, `verify/out/v04.json`,
 - `v47_uniform_and_geometry.py`: 10 checks. All pass.
 - `v48_poisson_minimax.py`: 3 checks. All pass.
 - `v49b_eta_unknown.py`: 11 checks. All pass.
+- `v51_feasible_eta.py`: 9 checks. All pass.
 - `v50c_corollary_and_controls.py`: 10 checks. All pass.
 
-Total: 182 checks, all passing at the time of release.
+Total: 191 checks, all passing at the time of release.
 
 Two earlier drafts of the last script produced failed runs. They are recorded as
 `run_ce6ddfe824d6` and `run_04db236e0a0d` in the ledger and are not cited

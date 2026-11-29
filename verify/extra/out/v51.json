@@ -1,0 +1,70 @@
+{
+  "script": "v51",
+  "n_checks": 9,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "q_is_probability",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_estimand_invariant",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_some_paths_infeasible",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_bias_vanishes_at_truth",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_feasible_restricts_bias",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_mean_matches",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_var_matches",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "D_feasibility_cuts_bias",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "D_bias_exceeds_five_pct_somewhere",
+      "pass_": true,
+      "detail": ""
+    }
+  ],
+  "claims": {
+    "R_true": "0.550000",
+    "q_min": "0.136000",
+    "A_path_drift": "0.000000",
+    "A_admissible_count": "9.000000",
+    "B_bias_at_true": "0.000000",
+    "B_max_abs_bias_all": "54.450000",
+    "B_max_abs_bias_feasible": "0.115104",
+    "B_feasible_fraction": "0.340426",
+    "C_mean_gap": "0.002445",
+    "C_var_ratio": "0.941842",
+    "D_worst_eta_all": "0.480000",
+    "D_worst_eta_feasible": "0.020000",
+    "D_shrink_factor": "473.049774",
+    "D_bias_at_feasible_lo": "-0.115104",
+    "D_bias_at_feasible_hi": "0.029201"
+  },
+  "extra": {}
+}

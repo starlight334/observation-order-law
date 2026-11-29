@@ -438,7 +438,11 @@ Let the validation set have size mv, and let the estimated rate for member i hav
 
 </div>
 
-where g(i) is the derivative of R with respect to e(i) and Sigma is the diagonal matrix of the rate variances. Both terms are explicit. The second term grows faster as the rate approaches one half, and the gap is wider than a naive count of powers suggests: in the two-member all-fail example of Section 13 the first term scales like (1 − 2 e) to the power −3.67 and the second like (1 − 2 e) to the power −7.14, so at a rate of 0.45 the second term is already 17.52 times the first. We give the measured exponents rather than a clean formula because the difference of two nearly equal terms in the variance makes the effective exponent move with the range.
+where g(i) is the derivative of R with respect to e(i) and Sigma is the diagonal matrix of the rate variances. Both terms are explicit.
+
+One caution belongs here, because it is easy to read the formula the wrong way. The derivative in equation (20) is the sensitivity of the *reported* number to a wrong value of the rate, with the observed distribution held fixed. It is not a path of data-generating models: if the true p is fixed and the channel changes, then q changes but R = c-transpose p does not move at all, so there is nothing to differentiate along. The formula describes what happens when the rate is estimated and plugged in, and it is in that reading that mv enters.
+
+There is a second, tighter reading. If we also ask that the wrong rate still be *admissible* — that is, that the implied distribution be a probability vector — then only part of the range survives. In the two-member all-fail example of Section 13, an unrestricted sweep over assumed rates produces a bias of up to 54.45 times R, but on the admissible part the worst bias is 0.115104, smaller by a factor of 473. The second term does grow faster than the first as the rate approaches one half, but the growth measured on the unrestricted sweep is not a property of any admissible configuration.
 
 Because the two factors differ, the relative size of the terms depends on n and on mv, and there is a crossover. We measured it. With two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200, the first term is 0.000684 and the second is 0.000050, so the second is only 7.36 percent of the first. The simulated total variance is 0.000742 against a prediction of 0.000735. The crossover is at
 
