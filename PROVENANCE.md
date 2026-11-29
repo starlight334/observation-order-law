@@ -23,15 +23,30 @@ may only be quoted if it appears literally in the output file named by its recei
 | `claim_418b218d59a9` | The `v04` conclusions | — |
 | `claim_7c78b6f6f1e9` | The numbers of Section 6 and Section 9 (Figure 1, uniform law, efficiency ratio) | — |
 | `claim_1964c07011eb` | The numbers of Section 10 (three real data sets) | — |
+| `seal_2954119ac357` | Seal of `v47_uniform_and_geometry.py` (6 472 bytes) | — |
+| `run_df59db435061` | `v47` — uniformity of the local bound, and a channel whose image is not a face | 0 |
+| `claim_3da42668e98b` | The numbers of Theorem 11 and of Section 12 (geometry) | — |
+| `seal_64378ee7e1e9` | Seal of `v48_poisson_minimax.py` (4 713 bytes) | — |
+| `run_812500d56877` | `v48` — the bracket for the Poisson minimax problem | 0 |
+| `claim_1504116b9baa` | The numbers of Theorem 12 | — |
+| `seal_24bd62ee1151` | Seal of `v49b_eta_unknown.py` (5 308 bytes) | — |
+| `run_1542b2b7bf7a` | `v49b` — the second-layer variance and its crossover point | 0 |
+| `claim_50322c79f419` | The numbers of Theorem 13 | — |
 
 Result files: `verify/out/v01.json`, `verify/out/v04.json`,
-`verify/out/v34.json`, `verify/out/v35.json`.
+`verify/out/v34.json`, `verify/out/v35.json`, `verify/extra/out/v47.json`,
+`verify/extra/out/v48.json`, `verify/extra/out/v49b.json`.
 
 ## Check counts
 
 - `v01_fibre.py` and `v04_parity.py`: 126 checks, 63 each. All pass.
 - `v34_paper_figures.py`: 10 checks. All pass.
 - `v35_real_data.py`: 12 checks. All pass.
+- `v47_uniform_and_geometry.py`: 10 checks. All pass.
+- `v48_poisson_minimax.py`: 3 checks. All pass.
+- `v49b_eta_unknown.py`: 11 checks. All pass.
+
+Total: 172 checks, all passing at the time of release.
 
 The itemised list, including the checks that were first written wrongly and then
 corrected, is in the JSON files under `verify/out/`.

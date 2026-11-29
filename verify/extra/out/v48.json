@@ -1,0 +1,35 @@
+{
+  "script": "v48",
+  "n_checks": 3,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "lb_below_ub",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "lb_beats_two_point",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "bracket_tight",
+      "pass_": true,
+      "detail": ""
+    }
+  ],
+  "claims": {
+    "M": "5.000000",
+    "plugin_sup": "1.754674",
+    "plugin_at_theta1": "0.735759",
+    "bayes_lb": "0.888769",
+    "ub_bayes_rule": "1.025000",
+    "two_point_bound": "0.183940",
+    "ratio_lb_over_two_point": "4.831848",
+    "gap_ub_minus_lb": "0.136231",
+    "bayes_at_theta1": "0.790914",
+    "prior_mass_below_half": "0.084911"
+  },
+  "extra": {}
+}

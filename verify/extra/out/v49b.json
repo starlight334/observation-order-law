@@ -1,0 +1,93 @@
+{
+  "script": "v49b",
+  "n_checks": 11,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "known_matches_first_term",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "estimated_matches_two_terms",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "crossover_ratio_near_two",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "second_layer_small_at_n500",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "sweep_monotone_0.10",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "sweep_monotone_0.20",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "sweep_monotone_0.30",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "sweep_monotone_0.40",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "sweep_monotone_0.45",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "sweep_monotone_0.48",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "second_term_grows_fast",
+      "pass_": true,
+      "detail": ""
+    }
+  ],
+  "claims": {
+    "R": "0.100000",
+    "beta_check": "0.000000",
+    "sigma2": "0.342083",
+    "grad_eta1": "-0.250000",
+    "grad_eta2": "-0.166667",
+    "term1": "0.000684",
+    "term2": "0.000050",
+    "predicted_var": "0.000735",
+    "ratio_term2_over_term1": "0.073589",
+    "sim_var_known": "0.000673",
+    "sim_var_estimated": "0.000742",
+    "sim_over_predicted": "1.010704",
+    "n_star": "6794.482758",
+    "ratio_at_n500": "0.073589",
+    "sim_ratio_at_n_star": "2.080868",
+    "sweep_eta0.10_term2": "0.000035",
+    "sweep_eta0.10_sigma2": "0.208213",
+    "sweep_eta0.20_term2": "0.000111",
+    "sweep_eta0.20_sigma2": "0.598642",
+    "sweep_eta0.30_term2": "0.000328",
+    "sweep_eta0.30_sigma2": "2.731406",
+    "sweep_eta0.40_term2": "0.001500",
+    "sweep_eta0.40_sigma2": "40.290000",
+    "sweep_eta0.45_term2": "0.006188",
+    "sweep_eta0.45_sigma2": "629.977500",
+    "sweep_eta0.48_term2": "0.039000",
+    "sweep_eta0.48_sigma2": "24445.290000",
+    "growth_048_over_030": "118.902439"
+  },
+  "extra": {}
+}

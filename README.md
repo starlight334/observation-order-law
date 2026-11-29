@@ -1,68 +1,65 @@
-# The observation order law
+# The Observation Order Law
 
-Code and data for the paper *The Observation Order Law: How Much Shared-Failure
-Risk Lower-Order Statistics Can Hide* (Liu and Xu).
+Code and data for a paper on what lower-order reports can and cannot certify about
+shared failure, when each member may take any finite number of values.
 
-The paper studies one question. Several models are run on the same cases and a
-report gives the failure rate of every single model, every pair, and so on up to
-groups of size r. The number a deployment decision actually needs is the rate at
-which all m models fail together. That number is not determined by the report
-unless r = m, and the size of the remaining range has a closed form.
-
-## Contents
+## What is here
 
 ```
-paper/manuscript.md      the manuscript
-paper/figures/           the two figures, drawn by verify/v34_paper_figures.py
-data/*.npz               predictions of four models on three public image sets
-verify/*.py              the scripts that check the theory and redraw the figures
-verify/out/*.json        their output, one file per script
-PROVENANCE.md            which number comes from which run
+paper/manuscript.md        the paper
+paper/figures/             the two figures
+verify/                    distribution theory: fibre, parity family, figure, caches
+verify/extra/              estimation theory: uniformity, Poisson bracket, second layer
+verify/out/                machine-readable output of each script
+data/                      three public prediction caches
+PROVENANCE.md              which receipt backs which number
 ```
 
 ## Running the checks
 
-Python 3 with numpy is the only requirement. matplotlib is not used; the figures
-are drawn with Pillow so that a plotting-library update cannot move a curve.
-
 ```
-cd verify
-python v01_fibre.py          # fibre geometry, parity closed form, dimension count
-python v04_parity.py         # parity family, efficiency ratio, noise collapse
-python v34_paper_figures.py  # the two figures
-python v35_real_data.py      # the empirical section, from data/*.npz
+python verify/v01_fibre.py            63 checks
+python verify/v04_parity.py           63 checks
+python verify/v34_paper_figures.py    10 checks
+python verify/v35_real_data.py        12 checks
+python verify/extra/v47_uniform_and_geometry.py   10 checks
+python verify/extra/v48_poisson_minimax.py         3 checks
+python verify/extra/v49b_eta_unknown.py           11 checks
 ```
 
-Each script prints one PASS or FAIL line per check and writes a JSON file. The
-intervals are computed by linear programming with the bundled two-phase simplex,
-and every closed form is compared against those optima rather than against
-another closed form.
+Each script prints a one-line summary and writes a JSON file under `verify/out/`.
+A non-zero exit code means at least one check failed.
 
-Current state: 63 checks in `v01_fibre.py`, 63 in `v04_parity.py`, 10 in
-`v34_paper_figures.py`, 12 in `v35_real_data.py`, 0 failures.
+## What the checks are
 
-## Data
+The checks compare a closed form against an independent computation: a linear
+program against a formula, a simulation against a variance expression, an
+enumeration against a limit. They are checks of implementation on finite
+instances. They are not proofs, and a passing check does not establish that a
+theorem is true.
 
-`data/` holds the predictions of four models (physics, ResNet-18, CTransPath,
-Phikon) on CRC-VAL-7k, NCT-CRC-9k and PathMNIST-7k, together with the true
-labels. Each file is a compressed numpy archive with keys `pred_<model>`,
-`conf_<model>` and `y`. The image sets are public benchmarks; the caches carry no
-patient or slide identifiers and no clinical outcome.
+## Two results worth knowing before using this
+
+The width of a target that needs all m members is not bounded away from the
+trivial range by lower-order data. In one four-member example the widths at
+orders one, two and three are 0.349781, 0.111652 and 0.042795.
+
+The parity family makes all proper group rates uniform while the all-fail rate
+moves. It gives a factor of 2^m − 1 in variance, and the factor goes to zero as
+soon as any member's flip probability reaches one half.
 
 ## Scope
 
-This is a theory paper. It makes no medical claim. The dynamic extension is not
-tested on real data, and Section 11 of the manuscript says so.
+The caches are public benchmark predictions at patch level. There are no patient
+identifiers and no clinical outcomes in this work, and nothing here is a clinical
+claim.
 
 ## Relation to the companion preprint
 
-The authors' preprint *Certifying Routing Gain under Partial Identification*
-answers a different question for a different set of observables (the gain of a
-switch between two models, certified from four numbers). It is not a special
-case of this paper and this paper is not a revision of it. No result, table or
-number is shared between the two. Section 2 of the manuscript states this in
-full.
+The authors have a separate preprint on a routing problem. The two papers share
+the frame of partial identification but neither is a special case of the other.
+See Section 2 of the manuscript.
 
-## Citation and licence
+## License
 
-See `CITATION.cff` and `LICENSE` (MIT).
+MIT. See `LICENSE`.

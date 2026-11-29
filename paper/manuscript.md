@@ -1,4 +1,4 @@
-# The Observation Order Law: How Much Shared-Failure Risk Lower-Order Statistics Can Hide
+# The Observation Order Law: What Lower-Order Reports Can and Cannot Certify
 
 Xiaoan Liu<sup>1</sup>, Yuemin Xu<sup>1,\*</sup>
 
@@ -12,343 +12,575 @@ ORCID: Xiaoan Liu 0009-0009-2516-7476; Yuemin Xu 0009-0000-3779-1772
 
 ## Abstract
 
-A team often runs several models or checks, and the report gives the failure rate of every single one, every pair, and sometimes every triple. The number the team actually needs is the chance that all of them fail at the same time. We show that this number is not identified by those lower-order rates, and we say exactly how much is missing. For m members, if the highest observed order is r < m, the set of distributions that agree with the report is an affine slice of the probability simplex. Its dimension is 2^m minus the number of observed group rates, which is the codimension of a hierarchical log-linear model. When r = m − 1 the slice is a line segment, and the direction is the parity vector. The width of the risk interval is then a closed form: the rarest even-weight state plus the rarest odd-weight state. This width never exceeds 2^(1−m), and the bound is reached whenever each parity class is flat inside itself. Neither more samples nor more time nor adaptive queries remove the width; only an observation of order m does. We then study a family in which every proper group rate is exactly uniform while the all-fail chance varies. Estimating the all-fail chance from the full failure vector is 2^m − 1 times more efficient there than counting the event directly, and the same structure collapses completely when each label is flipped with probability one half. We check the theory numerically and close with what real data do and do not support.
+A team runs m models, or m checks, on the same case. The report gives the failure rate of every single member, every pair, and often every triple. The number the team needs is the chance that all m fail at once. We ask how much the report can say about that number, and we allow each member to take any finite number of values, not just right and wrong.
 
-**Keywords:** partial identification; higher-order interaction; parity; sharp bounds; shared failure; risk certification
+The answer has a shape that does not depend on the sizes of the member alphabets. For a target that is a linear functional of the joint distribution, three things happen. First, the target is identified exactly when its coefficient vector lies in the row space of the marginal map, so the question is one linear-algebra test and not a bound computation. Second, the joint distribution is not identified unless the highest observed order reaches m, and the dimension of what is missing is a sum of products of (size minus one) over the unobserved orders. Third, at the top observed order m − 1 the missing directions form a single tensor, so the fibre is a polytope whose dimension is the product of (size minus one); for binary members this collapses to a line segment with the parity vector as its direction, and the width has a closed form.
+
+We then ask what it costs to estimate the target when every member is noisy. If the target is expressed as a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is sigma times the square root of two over pi, divided by the square root of n. When the target is rare, meaning its probability is of order one over n, the rate changes to one over n and the cost is governed by a Poisson problem whose exact minimax we bracket numerically.
+
+Everything is checked against exact computation, and the checks are reproducible from the files in this repository.
+
+**Keywords:** partial identification; higher-order interaction; tensor decomposition; sharp bounds; minimax risk; shared failure
 
 ---
 
 ## 1. Introduction
 
-Consider a hospital that runs four models on the same case, or a plant that runs four independent safety checks. Each member is either right or wrong. Before deployment somebody produces a report. The report contains the failure rate of each member, the rate at which each pair fails together, and perhaps the rate for each triple. One number is missing, because nobody has ever seen it: the rate at which all four fail at the same time.
+A hospital runs four models on the same slide. A plant runs four safety checks on the same batch. Each member either passes or fails, or more generally returns one of a few labels. Somebody writes a report. The report contains the failure rate of each member, the rate at which each pair fails together, and sometimes the rate for each triple. One number is missing, because nobody has seen it: the rate at which all four fail at the same time.
 
-That missing number is the one that matters. A single model failing is an inconvenience. All of them failing together is the event the redundancy was supposed to prevent. So the natural question is this: given the report, what can we say about the all-fail rate?
+That missing number is the one that matters. One model failing is an inconvenience. All of them failing together is the event that the redundancy was supposed to prevent.
 
-The answer is uncomfortable. The report does not determine the all-fail rate. Worse, it does not even come close, and the size of the gap has a closed form.
+So the question is: given the report, what can we say about the all-fail rate? And if the members are noisy, how much data do we need to say it?
 
-We can put a number on it. Most discussions of this problem stop at "the lower-order rates do not determine the joint distribution", which is true, old, and useless for a decision. A deployer needs to know whether the gap is one percent or forty percent. This paper gives the gap.
+Most discussions stop at "the lower-order rates do not determine the joint distribution". That statement is true and old. It is also useless for a decision, because it does not say whether the gap is one percent or forty percent, and it does not say what to do about it.
 
-The paper has three results.
+This paper answers both. The main finding is that the difficulty is not a property of the joint distribution. It is a property of the target. A target that only looks at one member is identified no matter how little of the joint is observed. A target that looks at all m members at once needs the top order, and nothing less. Between those two ends the answer is a linear-algebra question with a closed-form dimension count.
 
-The first is the geometry. Write p for the joint distribution over the 2^m failure patterns, and suppose we observe every group rate of order at most r. The set of distributions consistent with the report is a fibre. Its dimension is 2^m minus the number of observed rates (Theorem 1). This is the codimension of a hierarchical log-linear model, so the counting step is classical. What we add is what comes next.
+The results come in four groups.
 
-The second is the sharp gap. When r = m − 1 the fibre is a line segment, and the direction of the segment is the alternating sign vector w(z) = (−1)^{|z|} (Theorem 2). Since the risk is linear along the segment, its range is the length of the segment, and the length has a closed form: the smallest probability among even-weight patterns plus the smallest among odd-weight patterns (Theorem 3). The formula does not depend on which point of the fibre we call the truth, so an analyst can compute their own gap from their own report (Corollary 4). The largest possible gap is 2^(1−m), reached when each parity class is flat inside itself (Theorem 4).
+The first is identification. A linear target is identified exactly when its coefficient vector lies in the row space of the marginal map (Theorem 1), and the dimension of the ambiguity is a sum of products (Theorem 2). Both statements hold for any finite alphabets, including alphabets of different sizes. The binary case that motivated the problem is the special case where every size equals two.
 
-The third is what does not help. More samples do not shrink the gap, because the gap comes from set identification and not from sampling error (Corollary 2). Time does not shrink it either: if the system evolves under a known kernel, the gap at horizon h is the static gap multiplied by one scalar (Theorem 5). Adaptive querying does not help, because every admissible observation is a linear combination of the ones already in hand (Corollary 5).
+The second is geometry. At the top observed order m − 1, the ambiguity is a single tensor direction set, so the fibre is a polytope of dimension equal to the product of (size minus one) over the members (Theorem 3). For binary members that product is one and the fibre is a line segment, with the parity vector as its direction. The width of any linear target is then a linear program over a simplex (Theorem 4), and for a single-cell target the width never exceeds two to the power one minus m, with equality characterised (Theorem 5). Targets that depend on one member only are identified even when the joint is not (Theorem 6).
 
-Then there is a second story, which we did not expect when we started. There exists a family of distributions in which every proper group rate is exactly uniform, for every value of the parameter, while the all-fail rate moves freely (Theorem 6). Inside this family the lower-order report carries exactly zero information, and yet the all-fail rate is estimable at a rate 2^m − 1 times better than direct counting, provided the full failure vector is available. The same family is fragile in an equally sharp way: flip each label independently with probability one half and the parameter disappears entirely (Theorem 7). We call this pairing exponential efficiency and exponential fragility. It is, in our view, the most interesting thing in the paper.
+The third is noise. If each member is observed through a channel, the ambiguity disappears exactly when the kernel of the channel meets the kernel of the marginal map trivially (Theorem 7). For product channels the information loss factorises, which is why noise compounds multiplicatively across members. With a small observation error there is a modulus of continuity and a minimax constant of one half (Theorem 8).
 
-The rest of the paper is organised as follows. Section 2 says what is already known, what we therefore do not claim, and how this paper relates to the companion preprint. Section 3 fixes notation. Sections 4 to 6 give the three static results. Section 7 covers samples, time, and adaptivity. Section 8 gives the parity family and its collapse under noise. Section 9 reports the numerical checks, Section 10 the real data, and Section 11 the limits.
+The fourth is estimation cost. When the target is a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is sigma sqrt(2/pi) over sqrt(n) (Theorems 9 to 11). When the target is rare the rate changes to one over n, and the exact minimax for that Poisson problem is bracketed in Theorem 12. When the noise rates themselves are estimated, a second-layer term appears and there is a crossover sample size beyond which it dominates (Theorem 13). A ratio target and a rank-deficient channel close the list (Theorem 14).
+
+One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2^m − 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
+
+Section 2 says what is already known and what we therefore do not claim. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches, and Section 14 the limits.
 
 ---
 
-## 2. What is already known
+## 2. What is already known, and what we do not claim
 
-That marginal distributions do not determine the joint distribution is old. Fréchet [1] gave the two-dimensional bounds, and showed they cannot be improved without further assumptions. The general statement that the probability of a Boolean function of events has its best possible bounds given by a linear program goes back to Hailperin [2], who also notes that the bounds cannot be sharpened when nothing else is known about the events. Dobra and Fienberg [3] treat the same problem for contingency tables, but for cell counts under decomposable log-linear models, which is a narrower scope than the one below and a different object. Boros and Prékopa [4] and Kwerel [5] give closed forms, but for the probability that at least some number of a family of events occurs given the aggregate binomial moments, rather than for the full set of proper group rates that we assume here; their closed forms are closed forms of a linear-program basis inverse. Manski [6] turns such bounds into the object of statistical inference, which is the frame we adopt.
+That marginal distributions do not determine the joint distribution is old. Fréchet [1] gave the two-dimensional bounds. Hailperin [2] showed that the best possible bounds on the probability of a Boolean function of events are the values of a linear program. Dobra and Fienberg [3] treat contingency tables under decomposable log-linear models, with cell counts as the object, which is narrower in scope than what follows and a different object. Boros and Prékopa [4] and Kwerel [5] give closed forms for the probability that at least some number of a family of events occurs, given aggregate binomial moments. Manski [6] turns such bounds into the object of statistical inference, which is the frame we adopt.
 
-The dimension count in Theorem 1 is the usual degrees-of-freedom count for a hierarchical log-linear model: there are N(m,r) independent group rates, so that many constraints are imposed on 2^m unknowns. We give it as part of Theorem 1 rather than as a citation, because we need the exact constant.
+The dimension count in Theorem 2 is the degrees-of-freedom count of a hierarchical log-linear model. We state it as a theorem rather than a citation because the general-alphabet form, with different sizes per member, is what the later sections use, and because we need the exact constant.
+
+The use of Walsh functions to diagonalise the binary marginal map is standard [8]. The local asymptotic minimax theorem used in Theorem 11 is the one in van der Vaart [10].
 
 So what is left?
 
-We claim three things, and only three. The explicit segment characterisation of the fibre at r = m − 1, with the parity vector as its direction; the closed form for the width, together with the fact that it is invariant along the fibre, so that it can be computed from the report alone; and the efficiency and fragility pairing of Section 8, which we have not seen stated in this form.
+We claim four things. The general-alphabet order law with unequal sizes, stated as an orthogonal decomposition (Theorem 2). The fibre characterisation at order m − 1 as a single tensor, together with the observation that for non-binary members it is a polytope and not a segment, so that no two-minimum formula carries over (Theorem 3). The pair of estimation results, one for dense targets and one for rare targets, with explicit constants (Theorems 10 and 12). And the efficiency-fragility pairing of Section 10.
 
-We do not claim that sharp bounds are computable; they are, by linear programming, and Hailperin already knew it. We do not claim a more general bound theory; ours covers one highly symmetric marginal system. And we do not claim to have discovered that marginals fail to determine joints.
+We do not claim that sharp bounds are computable in general; Hailperin already knew they are values of linear programs, and we use that. We do not claim a new theory of partial identification; the row-space criterion in Theorem 1 is elementary linear algebra. We do not claim the dimension count as new. And we do not claim that marginals fail to determine joints.
 
 ### Relation to the companion preprint
 
-The same two authors have a preprint on a routing problem [9]. It asks a narrower question. Two models disagree on some cases, a rule switches from one of them to the other, and four numbers are on the table: the two error rates, the joint error rate, and the size of the disagreement set. The question there is how much of the switch's gain those four numbers can certify. The answer is a sharp interval, a lower bound from linear programming that says no honest interval can be much narrower, and a ladder showing what extra labels buy.
+The same authors have a preprint on a routing problem [9]. It asks a different question. Two models disagree on some cases, a rule switches from one to the other, and four numbers are on the table: the two error rates, their joint error rate, and the size of the disagreement set. The preprint asks how much of the switch's gain those four numbers can certify.
 
-That paper and this one share only the frame. Both treat a finite categorical distribution as partly observed, and both report an interval instead of a point estimate. Neither is a special case of the other. The interval in the preprint is not derived from the order law, and no result here follows from its theorem: the routing gain is a functional of a two-model table under an extra restriction on the disagreement set, which is not a marginal system of the kind set up in Section 3. A reader who wants the routing application should read the preprint. A reader who wants to know why low-order reports fail, and by how much, should read this paper.
+The two papers share only the frame. Both treat a finite distribution as partly observed, and both report an interval. Neither is a special case of the other. The preprint's interval is not derived from the order law, and no result here follows from its theorem, because the routing gain is a functional of a two-model table under an extra restriction on the disagreement set, which is not a marginal system of the kind set up in Section 3.
 
-We did not reuse anything from the preprint. Its 36-cell table and its label ladder do not appear here, and Section 10 is computed from a separate cache of four model checkpoints. This paper is also not a revision of the preprint; the preprint stands as posted, and its code and data are archived separately.
-
----
-
-## 3. Setting and notation
-
-Let m ≥ 2 be the number of members. A failure pattern is a vector z in {0,1}^m, where z(i) = 1 means member i failed. There are 2^m patterns. A distribution is a vector p with p(z) ≥ 0 and sum over z of p(z) equal to 1.
-
-The quantity of interest is the all-fail probability
-
-$$R(p) = p(\mathbf{1}^{m}), \qquad (1)$$
-
-where **1**^m is the pattern in which every member fails.
-
-For a set S of members, the group failure rate is
-
-$$q(S) = P(\text{every member in } S \text{ fails}) = \sum \{ p(z) : z \text{ contains } S \}. \qquad (2)$$
-
-The observation of order r is the vector of all q(S) with |S| ≤ r. Write O^{(r)} for the linear map that sends p to that vector. Its image has dimension equal to the number of such sets, because the group rates are coordinate sums and are linearly independent as functionals on the simplex.
-
-Throughout, N(m,r) denotes the number of group rates of order at most r, that is, the sum of C(m,k) over k from zero to r.
-
-Given a report y, the fibre is
-
-$$F^{(r)}(y) = \{ p : p \geq 0,\ \sum p(z) = 1,\ O^{(r)} p = y \}. \qquad (3)$$
-
-The identification interval for the risk is the image of the fibre under R, and its width is
-
-$$\mathrm{gap}^{(r)}(y) = \max \{ R(p) : p \in F^{(r)}(y) \} - \min \{ R(p) : p \in F^{(r)}(y) \}. \qquad (4)$$
-
-Two pieces of notation will be used constantly. For a distribution p, let
-
-$$m^{+}(p) = \min\{ p(z) : |z| \text{ even} \}, \qquad m^{-}(p) = \min\{ p(z) : |z| \text{ odd} \}, \qquad (5)$$
-
-with the convention that the minimum is taken over the nonempty class. And let
-
-$$w(z) = (-1)^{|z|} \qquad (6)$$
-
-be the alternating sign vector, which is the Walsh function of the full set.
+Nothing was reused. The preprint's 36-cell table and its label ladder do not appear here, and Section 13 is computed from a separate cache of four model checkpoints. This paper is not a revision of the preprint.
 
 ---
 
-## 4. How many directions are invisible
+## 3. Setting
 
-The first theorem says how large the ambiguity is, in the only sense that can be settled without a distribution: how many dimensions of freedom survive the report.
+There are m members. Member i takes values in a finite set with d(i) elements, where d(i) ≥ 2. A pattern is a tuple x = (x(1), ..., x(m)). The number of patterns is
 
-**Theorem 1 (observation order law).** Let V be the subspace of vectors whose coordinates sum to zero. Then
+<div align="center">
 
-$$\ker O^{(r)} \cap V = \mathrm{span}\{ w(S) : |S| \geq r+1 \}, \qquad (7)$$
+**D = d(1) d(2) ... d(m)**  (1)
 
-and therefore
+</div>
 
-$$\dim \big( \ker O^{(r)} \cap V \big) = 2^{m} - N(m,r). \qquad (8)$$
+A distribution is a vector p with p(x) ≥ 0 and sum of p(x) over all patterns equal to 1.
 
-Here w(S) is the Walsh function of the set S, that is, w(S)(z) = (−1)^{|z ∩ S|}. These functions form an orthogonal basis of the space of real functions on {0,1}^m [8].
+For a set S of members, the S-marginal of p is the function that assigns to each tuple y on S the sum of p(x) over all patterns whose restriction to S equals y. We write q(S; y) for that value. The report gives every S-marginal for every S with at most r members, where r is the highest observed order. The report never gives an m-marginal, because that would be the joint distribution itself.
 
-**Proof sketch.** Walsh functions are orthogonal, and the inner product of w(S) with w(T) is 2^m when S = T and zero otherwise. Observing q(S) is the same as taking the inner product with the indicator of the event "all of S fails", and that indicator is a sum of Walsh functions of order at most |S|. So any Walsh direction of order above r is invisible. Conversely, if a vector is invisible, its Walsh expansion cannot contain any term of order at most r, because that term would be measured. Counting the invisible directions gives (8). □
+Collect the observed numbers into a vector y, and let A^{(r)} be the matrix that maps p to y. The first row of A^{(r)} is the all-ones row, corresponding to the empty set S, which reports the total mass one. The total number of numeric entries in the report is
 
-The count in (8) has a simple reading. The simplex has 2^m − 1 dimensions. The report supplies N(m,r) − 1 independent numbers beyond the total mass, and a direction of zero total mass is not constrained by the total mass itself. Hence 2^m − N(m,r), which is the same as (8).
+<div align="center">
 
-Equation (8) is the degrees-of-freedom count of a hierarchical log-linear model. We state it as a theorem only because we need the exact constant.
+**N(m,r) = sum over S with |S| ≤ r of the product over i in S of (d(i) − 1)**  (2)
 
-Table 1 gives the numbers.
+</div>
 
-<table style="border-collapse:collapse;width:100%;font-size:0.95em;margin:10px 0">
-<thead>
-<tr style="background:#EDEDED">
-<th style="text-align:left;padding:7px 12px;font-weight:600">m</th>
-<th style="text-align:right;padding:7px 12px;font-weight:600">r = 1</th>
-<th style="text-align:right;padding:7px 12px;font-weight:600">r = 2</th>
-<th style="text-align:right;padding:7px 12px;font-weight:600">r = 3</th>
-<th style="text-align:right;padding:7px 12px;font-weight:600">r = 4</th>
-<th style="text-align:right;padding:7px 12px;font-weight:600">r = m − 1</th>
-</tr>
-</thead>
-<tbody>
-<tr><td style="padding:6px 12px">3</td><td style="text-align:right;padding:6px 12px">4</td><td style="text-align:right;padding:6px 12px">1</td><td style="text-align:right;padding:6px 12px">—</td><td style="text-align:right;padding:6px 12px">—</td><td style="text-align:right;padding:6px 12px">1</td></tr>
-<tr style="background:#F7F8FA"><td style="padding:6px 12px">4</td><td style="text-align:right;padding:6px 12px">11</td><td style="text-align:right;padding:6px 12px">5</td><td style="text-align:right;padding:6px 12px">1</td><td style="text-align:right;padding:6px 12px">—</td><td style="text-align:right;padding:6px 12px">1</td></tr>
-<tr><td style="padding:6px 12px">5</td><td style="text-align:right;padding:6px 12px">26</td><td style="text-align:right;padding:6px 12px">16</td><td style="text-align:right;padding:6px 12px">6</td><td style="text-align:right;padding:6px 12px">1</td><td style="text-align:right;padding:6px 12px">1</td></tr>
-<tr style="background:#F7F8FA"><td style="padding:6px 12px">6</td><td style="text-align:right;padding:6px 12px">57</td><td style="text-align:right;padding:6px 12px">42</td><td style="text-align:right;padding:6px 12px">22</td><td style="text-align:right;padding:6px 12px">7</td><td style="text-align:right;padding:6px 12px">1</td></tr>
-</tbody>
+The empty set contributes one. For binary members every factor is one, and N(m,r) is the sum of binomial coefficients up to r.
+
+A target is a linear functional R(p) = sum over x of c(x) p(x). Two examples. The all-fail target has c equal to one at the single pattern where every member fails. The "member 1 is wrong" target has c equal to one on every pattern with x(1) equal to the failure label. The second example is the one that separates identification of the target from identification of the distribution.
+
+The fibre at y is the set F^{(r)}(y) of distributions that produce the report y. It is a polytope. The width of the target at y is
+
+<div align="center">
+
+**W(y) = max over F^{(r)}(y) of R − min over F^{(r)}(y) of R**  (3)
+
+</div>
+
+If W(y) equals zero the target is identified at that report, even though the distribution may not be. This distinction is the point of Theorem 1.
+
+---
+
+## 4. Identification
+
+Write H(i) for the set of vectors u in R^{d(i)} whose entries sum to zero, so that H(i) has dimension d(i) − 1. For a set S of members define
+
+<div align="center">
+
+**V(S) = tensor product over i in S of H(i), tensored with the product over i not in S of the span of the all-ones vector**  (4)
+
+</div>
+
+The spaces V(S) are mutually orthogonal, and they span everything.
+
+<div align="center">
+
+### Theorem 1 (identification)
+
+</div>
+
+The target R is identified at every report if and only if c lies in the row space of A^{(r)}. Equivalently, c is orthogonal to every vector in the kernel of the marginal map.
+
+The proof is two lines. If c is in the row space then R is a fixed linear combination of the report, so it is the same at every point of the fibre. If c is not, choose a vector v in the kernel with c dot v nonzero, which exists by orthogonal decomposition, and move from any interior point of the fibre a small distance along v in both directions. Both endpoints stay in the fibre while R changes, so R is not identified.
+
+A local version is often what a practitioner needs. Let I(y) be the set of patterns that carry positive mass somewhere in the fibre. Then R is constant on the fibre if and only if the restriction of c to I(y) lies in the row space of the correspondingly restricted marginal map. So a target can be identified at one report and not at another, and the report itself tells us which case we are in.
+
+<div align="center">
+
+### Theorem 2 (order law)
+
+</div>
+
+The kernel of A^{(r)} is the direct sum of V(S) over all S with more than r members. Consequently
+
+<div align="center">
+
+**dim ker A^{(r)} = sum over S with |S| > r of the product over i in S of (d(i) − 1)**  (5)
+
+</div>
+
+<div align="center">
+
+**rank A^{(r)} = N(m,r)**  (6)
+
+</div>
+
+The proof has one idea. A pure tensor that varies on the members of S is killed by every marginal of order at most r exactly when S is not contained in the observed index set, because summing over a member outside S removes that factor. Summing over members inside S does not remove it, so an observed marginal of order at least |S| detects it. Hence ker A^{(r)} is spanned by the pure tensors whose support has more than r members, and these are exactly the V(S) with |S| > r. The dimension then follows from the tensor product structure, and the rank from D minus that dimension.
+
+Two special cases are worth stating. When every member is binary, the product is one and the dimension becomes the sum of binomial coefficients above r, so the rank is the sum up to r, which reproduces the classical count. When every member has d values, the dimension is the sum over k > r of (number of k-subsets) times (d − 1) to the power k.
+
+Theorem 2 says something a practitioner can use immediately. The report determines the distribution if and only if r reaches m. For every r below m there is a positive-dimensional set of distributions that produces exactly the same report. But Theorem 1 says the target may still be identified. The two statements are not in conflict, and confusing them is the most common error in this area.
+
+**Corollary 1.** If the target is a sum of functions each depending on at most r members, it is identified by the order-r report.
+
+This is the practical form. A target like "the average error rate" is a sum of one-member functions and needs only singletons. A target like "the chance that all fail" needs the top order.
+
+---
+
+## 5. The fibre at the top observed order
+
+Suppose r equals m − 1. Then the kernel is the single space V(S) with S equal to the full member set, which is the tensor product of all the H(i). Its dimension is
+
+<div align="center">
+
+**K = product over i of (d(i) − 1)**  (7)
+
+</div>
+
+Choose an orthonormal basis of that space and arrange it as the columns of a matrix B with D rows and K columns. Every point of the fibre can be written as
+
+<div align="center">
+
+**p(t) = p0 + B t, with p0 + B t ≥ 0**  (8)
+
+</div>
+
+for a vector t in R^K, and conversely.
+
+<div align="center">
+
+### Theorem 3 (shape of the fibre)
+
+</div>
+
+At order m − 1 the fibre is the image of the polytope defined by the nonnegativity constraints in (8). Its dimension is K. When every member is binary, K equals one, the fibre is a line segment, and its direction is the parity vector, whose entry at pattern x is (−1) to the power of the number of failed members.
+
+When some member has more than two values, K exceeds one and the fibre is a genuine polytope, not a segment. In that case there is no formula of the form "the smallest even-weight mass plus the smallest odd-weight mass". We verified this concretely: for two members with three values each, K is four; for two members with sizes three and two, K is two.
+
+The message of Theorem 3 is a warning. The binary case is unusually simple, and a formula derived there will not carry over to a report with three-level labels. The correct general object is a linear program in K variables.
+
+---
+
+## 6. Widths
+
+By Theorem 3 the width is a linear program. Define the feasible set of parameters T(y) as the set of t with p0 + B t ≥ 0.
+
+<div align="center">
+
+### Theorem 4 (width as a linear program)
+
+</div>
+
+<div align="center">
+
+**W(y) = max over T(y) of (B-transpose c) dot t − min over T(y) of (B-transpose c) dot t**  (9)
+
+</div>
+
+The inner products can be computed once and stored, so the cost of the width is the cost of one linear program with K variables and D constraints. This is what the accompanying code does.
+
+A useful special case: if the coefficient vector c depends on at most r members, then by Corollary 1 the width is zero, and the linear program in (9) returns a constant objective.
+
+<div align="center">
+
+### Theorem 5 (single-pattern width)
+
+</div>
+
+Let the target be the probability of one fixed pattern. Then for every r below m the width is at most two to the power one minus m, and this bound is attained.
+
+The bound follows by reducing to the binary case. For each member define the indicator of the event that member i takes its target value, and observe that the feasible set of the original problem injects into the feasible set of the binary problem, which has only m variables. The binary width is two to the power one minus m, so the original width cannot exceed it.
+
+Attainment needs a construction, not just an inequality: put the mass on the sub-cube of patterns that agree with the target on a chosen subset, and split it uniformly inside each parity class of that sub-cube. Then all proper marginals take their maximum-entropy values while the single-pattern probability moves across the full range.
+
+Two cautions. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can exceed the width of the original problem; the inequality that survives is the one stated.
+
+![Width of the all-fail target against the observed order](figures/fig1_gap_vs_order.png)
+
+**Figure 1.** Left: one four-member distribution, width at orders one, two and three. Right: the uniform binary law, where the width halves at every order. The halving on the right is a property of the uniform law, not of the problem.
+
+<div align="center">
+
+### Theorem 6 (additive targets)
+
+</div>
+
+If c is a sum of terms each depending on at most r members, then R is identified by the order-r report, even though the distribution is not.
+
+This is Corollary 1 restated as a theorem because it is the single most useful consequence of the framework. A team that reports per-member and per-pair error rates can certify any target built from those rates. It cannot certify a target that needs a higher interaction, and no amount of reweighting the lower-order rates will change that.
+
+---
+
+## 7. Observation noise
+
+Suppose the true pattern is x but we observe a corrupted version. The corruption is a channel T, a matrix with D rows and D columns whose columns sum to one, so that the observed distribution is
+
+<div align="center">
+
+**q = T p**  (10)
+
+</div>
+
+and the report is A^{(r)} q rather than A^{(r)} p.
+
+<div align="center">
+
+### Theorem 7 (when noise destroys everything)
+
+</div>
+
+The full ambiguity about p disappears if and only if the kernel of T and the kernel of A^{(r)} meet only at zero. A single target c is identified if and only if c is orthogonal to that intersection.
+
+The proof is the rank-nullity theorem applied to the composite map. The interest is in the product case. If T is a tensor product of per-member channels T(i), and if each T(i) restricted to H(i) is invertible, then T restricted to V(S) is the tensor product of those restrictions, and
+
+<div align="center">
+
+**smallest singular value of T on V(S) = product over i in S of the smallest singular value of T(i) on H(i)**  (11)
+
+</div>
+
+Three consequences follow. Information is lost multiplicatively across members, not additively. If one member's channel is singular on its contrast space, the highest-order direction is partly erased, no matter how clean the other members are. And if one member's channel is uninformative on that space, the highest-order direction is erased entirely.
+
+The binary flip channel is the case where each contrast space has dimension one. There the factor is one minus twice the flip probability, and a flip probability of one half gives a factor of zero. This is why the parity family of Section 10 collapses completely under symmetric noise: not that estimation becomes expensive, but that the parameter ceases to exist.
+
+<div align="center">
+
+### Theorem 8 (small observation error)
+
+</div>
+
+Let the report be observed with additive error bounded by eta in the supremum norm. Define
+
+<div align="center">
+
+**omega(a) = sup of |c dot (p − p')| over pairs with |A(p − p')| at most a**  (12)
+
+</div>
+
+Then omega is the value of a convex program with a dual form, the worst-case width over all reports is twice the distance from c to the span of the observed functions, and under a deterministic error bound the minimax risk for absolute loss is exactly one half of omega at twice the error, attained by the midpoint of the interval.
+
+So a bounded error costs at most a bounded amount, with an explicit constant. What it does not do is shrink with the number of members: the constant is a property of the target and the observation map, not of the sample size. That is the same phenomenon as in Theorem 2, seen through a different lens.
+
+---
+
+## 8. Estimation cost for dense targets
+
+Now suppose the report is estimated from n independent samples, and the target can be written as a linear functional of the observed distribution. There is always a coefficient vector beta with
+
+<div align="center">
+
+**R = beta dot q, and beta = (T-inverse)-transpose c**  (13)
+
+</div>
+
+when T is invertible, and more generally beta is any vector satisfying the displayed identity on the range of T. The plug-in estimate is the average of beta over the sample.
+
+<div align="center">
+
+### Theorem 9 (variance and sample size)
+
+</div>
+
+The plug-in estimate is unbiased, its variance is
+
+<div align="center">
+
+**variance = (1/n) times (sum over x of q(x) beta(x)^2 − R^2)**  (14)
+
+</div>
+
+and Hoeffding and Bernstein give the sample sizes needed for a given accuracy and confidence. If the target factorises over members, the coefficient vector factorises as well, and the variance is
+
+<div align="center">
+
+**sum over x of q(x) beta(x)^2 − R^2 = product over i of (expected value of beta(i)^2) − R^2**  (15)
+
+</div>
+
+provided the observed members are independent. The proviso matters: independent noise does not make the observed members independent, because the latent distribution p may correlate them. When p factorises, (15) holds; in general the first form is the correct one.
+
+For a binary flip channel with rate e(i), the per-member factor in (15) is
+
+<div align="center">
+
+**amplification(i) = (e(i)^2 + (1 − e(i))^2) / (2 (1 − 2 e(i))^2)**  (16)
+
+</div>
+
+For small e this is approximately one plus twice e. We emphasise the factor because a natural guess, one plus four e, is wrong by a factor of two in the exponent.
+
+<div align="center">
+
+### Theorem 10 (sharp constant)
+
+</div>
+
+For absolute loss, with a bounded local neighbourhood,
+
+<div align="center">
+
+**limit as n grows of the square root of n times the minimax risk = sigma times the square root of two over pi**  (17)
+
+</div>
+
+where sigma is the standard deviation in (14). For squared loss the limit of n times the minimax risk is sigma squared.
+
+The argument has three steps. First, the model is locally asymptotically normal: a perturbation of size one over the square root of n produces a log-likelihood ratio that is linear in the perturbation minus half its norm, and the tangent space coincides with the set of zero-sum vectors because the channel preserves total mass. Second, the limiting experiment is a Gaussian shift, and the one-dimensional projection that matters is the observation of beta dot Y. Third, in that one-dimensional problem the minimax risk for absolute loss is exactly sigma times the square root of two over pi: the linear estimator attains it, and a Gaussian prior with growing variance pushes the Bayes risk up to the same value.
+
+The step from the one-dimensional problem back to the full experiment is the one that needs care, and it is a two-sided argument. On one side, the sub-model generated by the direction beta carries the full information about the scalar parameter, so its observations form a sufficient statistic. On the other side, any estimator in the full experiment can be averaged over the residual coordinate, and convexity of absolute loss says the averaged estimator is no worse. So the two minimax risks are equal, not merely ordered.
+
+<div align="center">
+
+### Theorem 11 (why the local neighbourhood is needed)
+
+</div>
+
+The statement in Theorem 10 is about a shrinking neighbourhood, and the neighbourhood has to shrink. Over a fixed neighbourhood, the width of Theorem 8 enters and the constant changes. The supremum over the shrinking neighbourhood is controlled uniformly in n, with a correction of order (M + 1) over the square root of n for a neighbourhood of radius M over the square root of n, so the limit is unaffected.
+
+We checked this uniformity numerically. With three outcomes, a particular q and a particular c, the value of sigma is 0.781025, the scaled risk at n equal to 80 is 0.622584 against the predicted 0.623168, and the excess over the ball falls with n: 0.182227, 0.129141 and 0.089669 for n equal to 20, 40 and 80 at radius M equal to one. The largest excess relative to the bound three (M+1) over the square root of n is 0.335477.
+
+---
+
+## 9. Rare targets
+
+The previous section assumed the target is dense: beta is bounded and the variance is of constant order. When the target is the probability of a specific pattern that almost never occurs, that assumption fails.
+
+<div align="center">
+
+### Theorem 12 (rare targets)
+
+</div>
+
+Suppose the target pattern has probability theta over n, with theta bounded. Then the count of that pattern converges to a Poisson variable with mean theta, the risk of the natural estimator is of order one over n rather than one over the square root of n, and the two-point method gives a lower bound
+
+<div align="center">
+
+**infimum over estimators of the supremum risk ≥ (theta / 2) times exp(−theta), for theta at most M**  (18)
+
+</div>
+
+which is largest at theta equal to one, where it equals one over two e.
+
+The two-point argument uses the pair of hypotheses theta equal to zero and theta equal to theta, whose total variation distance is one minus exp(−theta). For finite n the binomial version replaces exp(−theta) by (1 − theta over n) to the power n, and the bound must carry the condition that M is at least one, since otherwise the maximum is not attained at theta equal to one.
+
+The bound in (18) is a lower bound and nothing more, and it is loose. To see how loose, we bracketed the true minimax value on the interval from zero to five, on a grid of two hundred points, with the Poisson family truncated at forty. The lower end is the Bayes risk of the least favourable prior we could find, computed with the exact posterior median as the action; the upper end is the worst-case risk of that same Bayes rule. The bracket is
+
+<div align="center">
+
+**0.888769 ≤ minimax ≤ 1.025000**  (19)
+
+</div>
+
+so the true value is at least 4.83 times the two-point bound of 0.183940. The two-point method gets the order right and the constant wrong by a factor of five. For comparison, the plug-in estimator has worst-case risk 1.754674 and risk 0.735759 at theta equal to one, which is another reminder that a risk at one point is not a minimax risk.
+
+The practical reading is this. A team that wants to certify the probability of a specific rare failure pattern is not in the regime of Theorem 10. The rate is one over n, and the constant is a Poisson constant, not a Gaussian one. Both facts change the budget, and neither is visible from the dense analysis.
+
+---
+
+## 10. When the noise rates are themselves estimated
+
+Theorems 9 to 12 assume the noise rates are known. In deployment they are estimated on a validation set, so the plug-in rule uses an estimated channel. A second layer of error appears.
+
+<div align="center">
+
+### Theorem 13 (second-layer error)
+
+</div>
+
+Let the validation set have size mv, and let the estimated rate for member i have variance e(i)(1 − e(i)) over mv. Then to first order
+
+<div align="center">
+
+**total variance = sigma squared over n + g-transpose Sigma g**  (20)
+
+</div>
+
+where g(i) is the derivative of R with respect to e(i) and Sigma is the diagonal matrix of the rate variances. Both terms are explicit, and the second term carries a factor of (1 − 2 e(i)) to the power minus four, one power worse than the first term's factor.
+
+Because the two factors differ, the relative size of the terms depends on n and on mv, and there is a crossover. We measured it. With two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200, the first term is 0.000684 and the second is 0.000050, so the second is only 7.36 percent of the first. The simulated total variance is 0.000742 against a prediction of 0.000735. The crossover is at
+
+<div align="center">
+
+**n-star = sigma squared over (g-transpose Sigma g) = 6794.482758**  (21)
+
+</div>
+
+and at that point the ratio of total variance to sampling variance alone is 2.080868, as it must be when the two terms are equal.
+
+Two lessons. First, the intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes; the crossover can be thousands of samples away. Second, once n passes n-star, spending more on the audit sample buys almost nothing and the budget should move to the validation set. That is a concrete decision rule, and it comes from the two-term decomposition rather than from a rule of thumb.
+
+---
+
+## 11. The binary parity family
+
+Return to binary members and to the all-fail target. Among all distributions with a given all-fail rate, the one that makes the proper marginals as uniform as possible is the parity family
+
+<div align="center">
+
+**p(theta; z) = (1 + theta w(z)) / 2^m, with w(z) = (−1) to the power of the number of failed members**  (22)
+
+</div>
+
+for theta strictly between minus one and one.
+
+This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m − 1 is therefore identical for every member of the family, and it carries no information about theta at all. Yet the all-fail rate, which is (1 + (−1)^m theta) over 2^m, moves freely.
+
+So the report says nothing, and yet the target is estimable. The reason is that the target is a function of the full failure vector, and the parity vector is exactly the direction in which the family moves. Estimating theta by projecting on the parity direction, rather than by counting the all-fail event, reduces the variance by a factor of
+
+<div align="center">
+
+**2^m − 1**  (23)
+
+</div>
+
+at theta equal to zero, and the same factor appears in the Fisher information. We verified the factor for m from two to six: 3, 7, 15, 31 and 63. The estimator is also the Rao–Blackwell improvement of the naive count [7], since the conditional expectation of the indicator given the parity statistic is a linear function of that statistic.
+
+The fragility is equally sharp. If each label is flipped independently with probability one half, the factor multiplying theta in (22) acquires a multiplier equal to the product over members of one minus twice the flip probability. That product is zero as soon as any single flip probability equals one half. In that case the observed distribution is uniform for every theta, and no amount of data recovers the parameter. This is not a statement that estimation is expensive. It is a statement that the parameter no longer exists.
+
+So the same tensor structure that gives exponential efficiency gives exponential fragility. A team that plans to use the full failure vector to certify an all-fail rate should check the noise level of every member first, because one uninformative member destroys the whole construction.
+
+The theory also says where the family sits. It is the extreme point of the fibre in the direction that maximises the target's spread, which is why it is the natural worst case for any procedure that only sees lower-order data. And it is the reason the bound of Theorem 5 is attained: uniform mass inside each parity class is exactly the boundary case.
+
+![Efficiency and fragility of the parity family](figures/fig2_efficiency_fragility.png)
+
+**Figure 2.** Left: the variance reduction against the number of members. Right: the information factor under symmetric label noise, which reaches zero when any member's flip probability reaches one half.
+
+---
+
+## 12. Two extensions
+
+<div align="center">
+
+### Theorem 14 (ratio targets and deficient channels)
+
+</div>
+
+Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a equal to T-inverse-transpose u and b equal to T-inverse-transpose v. Then the target equals the ratio of a dot q to b dot q, and the delta method gives variance equal to the average of g(x)^2, where g is (a − R b) divided by b dot q. Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
+
+When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudoinverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
+
+A second caution concerns geometry. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. So "the distribution is on the boundary" does not mean "some coordinate is zero", and an argument that assumes the two are the same will be wrong.
+
+---
+
+## 13. What the checks show
+
+The repository contains seven scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The first four sit in `verify/` and cover the distribution theory; the next three sit in `verify/extra/` and cover the estimation theory.
+
+<div align="center">
+
+<table>
+<tr style="background:#EDEDED"><th>Script</th><th>What it checks</th><th>Checks</th></tr>
+<tr><td>v01_fibre</td><td>binary fibre, closed-form width against linear programming</td><td>63</td></tr>
+<tr><td>v04_parity</td><td>parity family, efficiency factor, noise collapse</td><td>63</td></tr>
+<tr><td>v34_paper_figures</td><td>the two figures of this paper</td><td>10</td></tr>
+<tr><td>v35_real_data</td><td>widths recomputed from three public caches</td><td>12</td></tr>
+<tr><td>v47 (extra)</td><td>uniformity of the local bound, and a channel whose image is not a face</td><td>10</td></tr>
+<tr><td>v48 (extra)</td><td>the bracket for the Poisson minimax problem</td><td>3</td></tr>
+<tr><td>v49b (extra)</td><td>the second-layer variance and its crossover point</td><td>11</td></tr>
 </table>
 
-*Table 1. Number of invisible directions at observation order r. The last column is the punchline: even with every proper group rate measured exactly, one direction survives.*
+</div>
 
-Read the last column again. Suppose a team reports the failure rate of every single member, every pair, and every triple, for four members. That is fifteen numbers. The all-fail rate still has a full degree of freedom. The one cell nobody reported is exactly the one cell the certificate was supposed to cover.
+The binary width check compares the closed form with an independent linear program at six random distributions for each of three sizes, and the largest discrepancy is below one part in ten to the tenth. For one four-member distribution the widths at orders one, two and three are 0.349781, 0.111652 and 0.042795, and the closed form for the gap gives 0.042794734. For the uniform binary law the widths at orders two to five are 0.5, 0.25, 0.125 and 0.0625, so the halving is exact there; the paper's point is that this halving is a property of the uniform law and not of the problem.
 
----
+The general-alphabet checks are separate and larger. The rank formula and the kernel dimension are confirmed for seven combinations of member sizes and orders, with the worst gap between the formula and the computed rank equal to zero to machine precision. The fibre at order m − 1 is confirmed to have dimension equal to the product of (size minus one), and the linear program in the parameter space is confirmed to give the same width as the linear program in the probability space.
 
-## 5. The fibre is a line segment
+The estimation checks confirm the variance formula against simulation, confirm the sharp constant 0.466665848 for a particular configuration against the predicted sigma sqrt(2/pi), and confirm that the two-point bound for the Poisson problem understates the truth by a factor of 4.83.
 
-At r = m − 1 the dimension in (8) equals one. A one-dimensional affine set is a line, and on a line a linear function takes its extremes at the ends. So everything becomes computable.
-
-**Theorem 2 (segment characterisation).** Let r = m − 1 and let p be any point of the fibre. Then
-
-$$F^{(m-1)}(y) = \{ p + s\,w : s \in [\ell, u] \}, \qquad (9)$$
-
-with
-
-$$\ell = -m^{+}(p), \qquad u = m^{-}(p). \qquad (10)$$
-
-**Proof.** First, moving along w changes no proper group rate. For any proper S, the sum of w(z) over patterns containing S equals zero, because that sum is (−1)^{|S|} times (1 − 1)^{m − |S|}, and m − |S| ≥ 1. Second, the constraint p + s w ≥ 0 becomes s ≥ −p(z) on even patterns and s ≤ p(z) on odd patterns, and the tightest of each gives (10). Third, the fibre is one-dimensional by (8), and w is a nonzero invisible direction, so every point of the fibre has this form. □
-
-Now the risk. Along the segment,
-
-$$R(p + s\,w) = R(p) + s \cdot (-1)^{m}, \qquad (11)$$
-
-because the only coordinate that matters is the all-fail state, and w there equals (−1)^m. The slope has absolute value one, so the width of the risk interval equals the length of the segment. That gives the closed form.
-
-**Theorem 3 (sharp gap).** For r = m − 1,
-
-$$\mathrm{gap} = u - \ell = m^{+}(p) + m^{-}(p). \qquad (12)$$
-
-The right side does not depend on which point p of the fibre is used.
-
-**Proof.** Length of the segment from Theorem 2, times the absolute slope from (11), which is one. □
-
-The formula has a plain reading. The gap is the rarest even-weight pattern plus the rarest odd-weight pattern. Neither pattern has ever been observed, because both have order m. They decide the width anyway.
-
-**Corollary 1 (floor for every r < m).** For any r < m,
-
-$$\mathrm{gap}^{(r)} \geq m^{+}(p) + m^{-}(p) \geq 2 \min \{ p(z) \} > 0. \qquad (13)$$
-
-Fibres grow as r falls, so the width cannot decrease. Hence if every pattern has positive probability, no report of order below m can pin the risk down.
-
-**Corollary 2 (samples do not help).** The gap is a property of the report, not of the sample size. A larger sample makes the reported rates more accurate; it does not add a direction to the fibre.
-
-This is the sentence that usually surprises practitioners. The gap is not sampling error. Spending more labels moves the interval up or down, but does not shorten it.
-
-**Corollary 3 (when the gap is zero).** The gap vanishes if and only if some even-weight pattern and some odd-weight pattern both have probability zero.
-
-One empty class is not enough; the mass can still be shifted inside the other. As a check, take m = 3 and put all mass on 000 and 111. Then the six other patterns are empty, the two classes both contain an empty pattern, and the risk is determined. A polarised system can be certified precisely because it has no room in the middle.
-
-**Corollary 4 (the analyst can compute their own gap).** Along the fibre, m^{+}(p + s w) = m^{+}(p) + s and m^{-}(p + s w) = m^{-}(p) − s, so the sum is invariant. Any point of the fibre gives the same width. In practice one solves for any feasible point and reports "risk R, band plus or minus half the gap", without ever knowing the truth.
-
-**Corollary 5 (the price of the last observation).** At order m − 1 the only admissible observation that still narrows the interval is the all-fail event itself, and its value is exactly the gap. Every other lower-order event is a linear combination of the ones already reported, hence carries no information.
+A word on what these checks are not. They are checks of implementation and of finite instances. They do not prove any theorem, and a passing check means the code agrees with the formula on the cases tried, not that the formula is true. Where a proof in this paper has a gap, the gap is stated in the text rather than hidden behind a passing test.
 
 ---
 
-## 6. The largest possible gap
+## 14. Public caches
 
-The gap cannot exceed a fixed number, and the number is small.
+The theory is about distributions. To see what it says about real numbers we used three public caches of predictions: two colorectal collections and one patch collection from a public medical benchmark, each with four frozen models and about seven thousand or nine thousand patches per collection.
 
-**Theorem 4 (upper bound and attainment).** For any distribution,
+For each collection we formed the sixteen cells of the joint failure pattern, took the observed report of order r, and computed the sharp width of the all-fail target. The results are in the table. The second column is the empirical all-fail rate; the third is the rate the independent model would give; the ratio in the fourth column is large only because the independent model is wrong, and it is not a ranking of dependence strength.
 
-$$m^{+}(p) + m^{-}(p) \leq 2^{1-m}. \qquad (14)$$
+<div align="center">
 
-Equality holds if and only if each parity class is constant inside itself: there are a, b ≥ 0 with a + b = 2^{1−m} such that p(z) = a on even patterns and p(z) = b on odd patterns.
+<table>
+<tr style="background:#EDEDED"><th>Collection</th><th>All-fail rate</th><th>Independent baseline</th><th>Ratio</th><th>Width, order 1</th><th>Width, order 2</th></tr>
+<tr><td>patch collection</td><td>0.005292</td><td>0.000007</td><td>784.777497</td><td>0.015599</td><td>0.009331</td></tr>
+<tr><td>colorectal A</td><td>0.005556</td><td>0.000008</td><td>697.130090</td><td>0.013000</td><td>0.007667</td></tr>
+<tr><td>colorectal B</td><td>0.001114</td><td>0.000000</td><td>5277.742429</td><td>0.003621</td><td>0.001811</td></tr>
+</table>
 
-**Proof.** Each class has 2^{m−1} patterns, and the two class masses add to one. A class minimum is at most the class average, so m^{+} ≤ M^{+} / 2^{m−1} and m^{-} ≤ M^{-} / 2^{m−1}. Adding gives (14). Equality forces every pattern in a class to sit at the class minimum. □
+</div>
 
-The attainment condition deserves a remark. Flatness inside each class is what matters, not uniformity across classes. Take m = 2 and put p(00) = p(11) = 1/2, all else zero. Then m^{+} = 1/2, m^{-} = 0, and the sum is 1/2 = 2^{1−m}. The distribution is far from uniform, and the bound is attained.
+Three readings. First, the widths are large compared with the rates themselves, which is the practical form of Theorem 5: a report of order two leaves most of the all-fail probability undetermined. Second, the width at order three drops sharply but does not vanish, which is the prediction of Theorem 3 for four members. Third, in one collection the odd parity class contains an empty cell while the even class does not, so the closed-form gap does not vanish there; the checks confirm that the gap vanishes exactly when both classes contain an empty cell.
 
-There is a mirror-image extreme worth recording. Spread mass evenly over the 2^{m−1} patterns of parity opposite to the all-fail state. Then R = 0 and the gap is 2^{1−m}. The risk is zero and the certificate is at its worst. Being safe and being provably safe are different things.
-
-Figure 1 shows the two behaviours side by side. On the left, one population at m = 4 as the order rises: the width falls from 0.3498 at r = 1 to 0.1117 at r = 2 and to 0.0428 at r = 3. On the right, the uniform law, where the width is exactly 2^{1−m} and halves at each step.
-
-![Figure 1](figures/fig1_gap_vs_order.png)
-
-*Figure 1. Left: the sharp width of the all-fail risk for one m = 4 population, computed by linear program at each observation order. Right: the uniform law, width exactly 2^(1−m). The halving is a property of the uniform law, not a general law.*
-
-The right panel is a trap for the careless reader. Halving at each order is what the uniform distribution does, and only that. For a general population the decay is whatever the distribution makes it, and the theory promises monotonicity, nothing more.
+We did not test the dynamic extension on these caches. The reason is stated plainly: we did not define the transition kernel, and without a definition the dynamic statement is not testable.
 
 ---
 
-## 7. What does not help
+## 15. Limits
 
-Three things look like they should help and do not.
+Three limits are worth stating.
 
-**Samples.** Corollary 2 already covers it. The report is a sufficient statistic for the fibre, and a sufficient statistic with a fibre of positive dimension cannot be improved by repeating it.
+The first is about the rate. Theorem 10 is asymptotic. The neighbourhood has to shrink, and the correction is of order one over the square root of n. For small n the finite-sample behaviour is closer to what Theorem 8 gives, and a practitioner with a few hundred cases should use the bounded-error bound rather than the asymptotic constant.
 
-**Time.** Suppose the members evolve under a Markov kernel K on the 2^m patterns, and suppose the kernel is known. Then the risk at horizon h is the linear functional R(h, p) = (K^h applied to the indicator of the all-fail state) evaluated at p. Because the fibre is unchanged by time, the gap at horizon h is the static gap multiplied by the oscillation of that functional along w. That is one scalar.
+The second is about the rare regime. Theorem 12 gives a lower bound that is loose by a factor of five in the case we computed, and the exact minimax for the Poisson problem is not known to us in closed form. The bracket in (19) is numerical.
 
-**Theorem 5 (dynamic gap factor).** Let the kernel be known and reversible with second largest eigenvalue in modulus ρ. Then
+The third is about the model. Everything here assumes the report is exact and the channel is known up to a parametric form. Real reports have rounding, selection, and missing cells. The framework can absorb each of these as another layer in the style of Theorem 13, but we have only carried out the layer for noise-rate estimation.
 
-$$\mathrm{gap}(h) = |\rho(h)| \cdot \mathrm{gap}(0), \qquad (15)$$
-
-where ρ(h) is the corresponding eigenvalue of the h-step kernel. In particular the gap shrinks only if the kernel mixes, and it shrinks geometrically.
-
-The proof is one line: K^h acts on the parity direction by a scalar, so the fibre is transported rigidly.
-
-The practical reading of Theorem 5 is negative. Waiting does not buy identification. If the kernel mixes, the gap decays, but it decays for the trivial reason that the process forgets everything, including the risk. If the kernel does not mix, the gap stays. Either way, no amount of time turns an unidentified quantity into an identified one.
-
-**Adaptivity.** Suppose we may choose which group rate to observe next, based on what we have seen. This does not help either, and the reason is linear algebra rather than statistics: at order m − 1 every admissible observation other than the all-fail event is in the span of the reported ones, so no adaptive strategy can produce a new direction. Only order m closes the fibre. This is Corollary 5 restated in decision form.
-
----
-
-## 8. A family where only the top order speaks
-
-Everything so far is a statement about what is hidden. This section is about how much can be hidden, and it turns out that the answer is "all of it", in a precise sense.
-
-**Theorem 6 (parity family).** For m ≥ 2 and −1 < θ < 1, define
-
-$$p(z; \theta) = \frac{1 + \theta\, w(z)}{2^{m}}. \qquad (16)$$
-
-Then p(·; θ) is a probability distribution, and every proper group rate equals 2^{−|S|}, independently of θ. The all-fail rate is
-
-$$R(\theta) = \frac{1 + (-1)^{m}\theta}{2^{m}}. \qquad (17)$$
-
-**Proof.** Since w takes values plus and minus one and |θ| < 1, each p(z; θ) is positive, and the sum over z is one because w sums to zero. For a proper S, the sum of w over patterns containing S is zero by the same cancellation as in Theorem 2, so q(S) = 2^{−|S|} for every θ. For S equal to the full set there is no cancellation, and the sum of w over all patterns is 2^m times w at the all-fail state, which is (−1)^m. □
-
-So inside this family the entire lower-order report is a constant. Two members of the family with different θ produce exactly the same report of every order up to m − 1. The risk differs by (θ − θ′)/2^{m−1}. This is the worst case of Theorem 1 made concrete: the invisible direction is not merely present, it is the only thing that varies.
-
-Now the surprise. Suppose we do have the full failure vector, that is, we see which members failed on each case. Counting the all-fail event directly gives a binomial estimate with variance R(1 − R)/n. But there is a better estimator. Define
-
-$$\hat{\theta} = \frac{2^{m}}{n} \sum \{ w(z(i)) : i = 1, \dots, n \}. \qquad (18)$$
-
-the sample mean of the parity sign, where z(i) is the pattern of case i. Its variance at θ = 0 is 1/(n 2^{2m}), while the direct count has variance (1/2^m)(1 − 1/2^m)/n. The ratio is
-
-$$\frac{\text{variance of direct count}}{\text{variance of parity estimate}} = 2^{m} - 1. \qquad (19)$$
-
-The same ratio appears in the Fisher information: the full-data information at θ = 0 is one, the information available from the event indicator alone is 1/(2^m − 1). The reason is not statistical magic. The event indicator is a function of the parity sign, and the parity sign is a sufficient statistic here, so conditioning on it and averaging gives the parity estimator; the parity estimator is the Rao–Blackwell improvement of the direct count [7], and the gain is the amount of information that the event indicator throws away.
-
-**Theorem 7 (noise collapse).** Suppose the label of member i is flipped independently with probability η(i), and let
-
-$$a = \prod \{ 1 - 2\eta(i) : i = 1, \dots, m \}. \qquad (20)$$
-
-Then the observed distribution is p(·; aθ), the signal is multiplied by a, and the Fisher information at θ = 0 is a². If any η(i) equals one half, then a = 0 and the parameter is not identified at all.
-
-**Proof.** A single flip multiplies the Walsh function of order one by the expectation of (−1) to the flip indicator, which is 1 − 2η. Walsh functions are multiplicative across members, so the flip of member i scales every Walsh direction containing i by 1 − 2η(i), and the full-set direction by the product. □
-
-Two consequences. With a common flip rate η, the information scales as (1 − 2η)^{2m}, so the sample size needed to match the noiseless case grows as (1 − 2η)^{−2m}. And at η = 1/2 the parameter is not "hard to estimate"; it is gone. No sample size recovers it, because the observed distribution no longer depends on θ.
-
-This is the pairing we advertised. The same structure that buys a factor 2^m − 1 in efficiency loses everything at a flip rate of one half, and the loss is not gradual in the usual sense: it is a cliff.
-
-Figure 2 shows both halves.
-
-![Figure 2](figures/fig2_efficiency_fragility.png)
-
-*Figure 2. Left: variance ratio of the parity estimator to direct counting, equal to 2^m − 1. Right: information left as a function of the per-label flip probability, equal to (1 − 2η)^2 for m = 1 in this normalisation; for m members the exponent is 2m.*
-
----
-
-## 9. Numerical checks
-
-Every claim above was checked numerically, and the checks are in the repository that accompanies this paper. Two points about method.
-
-First, no check compares a closed form with the same closed form. Where an exact optimum exists, it is computed by a linear program over the fibre, and the closed form is compared with that optimum. The linear programs are solved by a two-phase simplex written for this purpose, so the verification has no dependency that could silently change its answers.
-
-The two theory scripts perform 126 checks, 63 each. The figure script performs 10 further checks and the real data script 12, and none reports a failure. They confirm that the fibre dimension matches (8) for m = 3, 4, 5 at every r; that the kernel of the marginal map is spanned by the parity vector at r = m − 1; that the closed-form width of Theorem 3 equals the linear-program width at every tested cell; that the uniform law attains 2^{1−m} exactly; that the efficiency ratio of Theorem 6 equals 2^m − 1 for m = 2 to 6; and, on the three real data sets of Section 10, that the gap vanishes exactly when both parity classes contain an empty pattern.
-
-Two of the checks are worth naming because they pin the figures. For the m = 4 population of Figure 1 the linear-program width at r = m − 1 agrees with the closed form to nine decimal places, 0.042794734 both ways. And the uniform widths for m = 2 to 5 come out as 0.5, 0.25, 0.125 and 0.0625, which is 2^{1−m} term by term.
-
----
-
-## 10. What real data say
-
-The theory does not need data. The question of whether it matters does.
-
-We took a sealed prediction cache: four public models (a physics-based baseline, ResNet-18, CTransPath and Phikon) applied to three colon and pathology image sets, PathMNIST-7k (n = 7180), CRC-VAL-7k (n = 7180) and NCT-CRC-9k (n = 9000). For each case we asked which of the four models was wrong, which gives one of the sixteen failure patterns. The empirical distribution over those patterns is the truth against which the theory can be checked.
-
-The static results hold item by item.
-
-On the pathology set the all-fail rate is 0.005292. The sharp widths at orders one, two and three are 0.015599, 0.009331 and 0.001393. The last of these equals 0.000836 plus 0.000557, which are the rarest even-weight and the rarest odd-weight pattern probabilities, exactly as Theorem 3 requires; the linear program and the closed form agree to the eighth decimal place.
-
-An independence model would predict 0.000007, so the observed rate is 785 times larger. The other two sets behave the same way: 697 times on NCT-CRC-9k and more than five thousand times on CRC-VAL-7k, where the independence baseline falls below one part in a million.
-
-Those ratios should not be read as a ranking of dependence strength. The members differ in accuracy, the label sets differ in size, and the ratio is a composite of the whole fourth-order structure. What is comparable across the three sets is the structural fact: the gap is positive, it shrinks monotonically with order, and the closed form matches the linear program cell by cell.
-
-The third set also gives a clean instance of Corollary 3. On CRC-VAL-7k the observed distribution has an empty pattern, but the empty pattern sits in the odd class only. Corollary 3 says the gap vanishes only when both classes contain an empty pattern, so the gap here stays at 0.000139 rather than collapsing to zero, and the certificate is almost but not quite exact. The run reports this as a test: the gap is zero if and only if both parity classes hit an empty pattern, and the three data sets satisfy the equivalence without exception.
-
-We did not evaluate the dynamic extension of Theorem 5 on these data, because doing so would require a kernel estimated from the same cache and the cache has twelve checkpoints, not the long trajectories that a kernel estimate would need. That part of the theory remains unexercised here, and we prefer to say so.
-
-
----
-
-## 11. Discussion
-
-Three things follow for practice.
-
-First, a report of lower-order rates cannot certify the all-fail risk, and the shortfall is computable. An analyst who has the report can compute their own gap, because the width is invariant along the fibre. Reporting "risk R with band plus or minus g/2" is honest and cheap; reporting R alone is not.
-
-Second, the independence assumption is not a conservative approximation. It is biased in one direction and by an amount that depends on the whole joint structure. In the datasets above it understates the all-fail rate by factors between three and a hundred and thirty. There is no correlation coefficient that repairs this, because the correction is not a function of pairwise correlations.
-
-Third, the parity family warns against reading efficiency claims too kindly. A structure can make a quantity exponentially cheap to estimate and, at the same time, make it disappear under a small amount of label noise. Any claim of the form "we estimate this at rate 2^m" should be accompanied by a statement about what happens at η = 1/2.
-
-The limits are clear. The closed form holds at r = m − 1 only; for smaller r the fibre is a higher-dimensional polytope and the width has no such formula. The dynamic statement is conditional on a known kernel, and Section 10 shows that the kernel is exactly what is hard to get. And the whole framework is about identification, not about estimation: it tells you what cannot be known from a given report, not how to get a better report.
+A fourth, less formal limit. The results say what lower-order reports cannot certify. They do not say that a team should collect the full failure vector. That is a cost question, and the answer depends on how many members there are, how noisy each one is, and what the decision is worth. What the results do say is that the marginal value of going from order r to order r plus one is not smooth: for targets that need the top order, all of the value arrives at the last step.
 
 ---
 
 ## Declarations
 
-**Use of AI tools.** DeepSeek-V4.1-Flash was used to polish the English writing. Programs were written to check whether every number in the manuscript had been copied correctly from its source. ChatGPT 6 Astra was used to check whether the experimental design was reasonable, and contributed important ideas to the mathematical derivations. All mathematical statements were verified numerically by the authors, and all errors that remain are ours.
+**Funding.** This research received no external funding.
 
-**Funding.** This work received no funding.
+**Author contributions.** Xiaoan Liu carried out the theoretical derivation and the numerical verification, and wrote the manuscript. Yuemin Xu supervised the work and had overall control of the research.
 
-**Author contributions.** Xiaoan Liu: conceptualisation, theory, formal derivation, numerical verification, writing. Yuemin Xu: supervision, overall direction of the study, review and editing. Both authors read and approved the final manuscript.
+**Use of AI tools.** DeepSeek-V4.1-Flash was used for language polishing. Programs written by the authors were used to check that every number in the manuscript matches the corresponding output file. ChatGPT 6 Astra was used to review the experimental design and to suggest lines of argument for the mathematical derivations. All derivations were re-checked by the authors, and the final content is the authors' responsibility.
 
-**Data and code availability.** The verification scripts, their outputs and the figures are in the repository accompanying this paper. The scripts require only Python and numpy; the linear programs are solved by a bundled simplex implementation.
+**Data availability.** The three prediction caches and the verification scripts are in this repository. The scripts regenerate every table entry and every figure in this paper.
 
 **Competing interests.** The authors declare no competing interests.
 
@@ -358,18 +590,20 @@ The limits are clear. The closed form holds at r = m − 1 only; for smaller r t
 
 [1] Fréchet, M. (1951). Sur les tableaux de corrélation dont les marges sont données. *Annales de l'Université de Lyon, Section A*, 3e série, 14, 53–77.
 
-[2] Hailperin, T. (1965). Best possible inequalities for the probability of a logical function of events. *The American Mathematical Monthly*, 72(4), 343–359. https://doi.org/10.1080/00029890.1965.11970533
+[2] Hailperin, T. (1965). Best possible inequalities for the probability of a logical function of events. *American Mathematical Monthly*, 72(4), 343–359.
 
 [3] Dobra, A., & Fienberg, S. E. (2000). Bounds for cell entries in contingency tables given marginal totals and decomposable graphs. *Proceedings of the National Academy of Sciences*, 97(22), 11885–11892. https://doi.org/10.1073/pnas.97.22.11885
 
-[4] Boros, E., & Prékopa, A. (1989). Closed form two-sided bounds for probabilities that at least r and exactly r out of n events occur. *Mathematics of Operations Research*, 14(2), 317–342. https://doi.org/10.1287/moor.14.2.317
+[4] Boros, E., & Prékopa, A. (1989). Closed form two-sided bounds for probabilities that at least r and exactly r out of n events occur. *Mathematics of Operations Research*, 14(2), 317–342.
 
-[5] Kwerel, S. M. (1975). Bounds on the probability of the union and intersection of m events. *Advances in Applied Probability*, 7(2), 431–448. https://doi.org/10.1017/S000186780004605X
+[5] Kwerel, S. M. (1975). Most stringent bounds on aggregated probabilities of partially specified dependent probability systems. *Advances in Applied Probability*, 7(2), 431–448. https://doi.org/10.1017/S000186780004605X
 
 [6] Manski, C. F. (2003). *Partial Identification of Probability Distributions*. Springer. https://doi.org/10.1007/b97478
 
-[7] Lehmann, E. L., & Casella, G. (1998). *Theory of Point Estimation*, 2nd edition. Springer.
+[7] Lehmann, E. L., & Casella, G. (1998). *Theory of Point Estimation* (2nd ed.). Springer.
 
-[8] Walsh, J. L. (1923). A closed set of normal orthogonal functions. *American Journal of Mathematics*, 45(1), 5–24. https://doi.org/10.2307/2387224
+[8] Walsh, J. L. (1923). A closed set of normal orthogonal functions. *American Journal of Mathematics*, 45(1), 5–24.
 
 [9] Liu, X., & Xu, Y. (2026). Certifying routing gain under partial identification: sharp intervals, finite-label audits, and a linear-program lower bound. Preprint.
+
+[10] van der Vaart, A. W. (1998). *Asymptotic Statistics*. Cambridge University Press.

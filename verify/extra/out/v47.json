@@ -1,0 +1,92 @@
+{
+  "script": "v47",
+  "n_checks": 10,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "A_excess_within_bound",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_base_matches_clt",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_column_stochastic",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_singular",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_image_is_segment",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_vertex_all_positive",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_forward_inside_Q",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_backward_outside_Q",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_tangent_cone_not_linear",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_not_a_face",
+      "pass_": true,
+      "detail": ""
+    }
+  ],
+  "claims": {
+    "A_sigma": "0.781025",
+    "A_base_n20": "0.138831",
+    "A_excess_n20_M1": "0.182227",
+    "A_bound_n20_M1": "1.341641",
+    "A_excess_n20_M2": "0.483264",
+    "A_bound_n20_M2": "2.012461",
+    "A_excess_n20_M4": "0.477283",
+    "A_bound_n20_M4": "3.354102",
+    "A_base_n40": "0.098348",
+    "A_excess_n40_M1": "0.129141",
+    "A_bound_n40_M1": "0.948683",
+    "A_excess_n40_M2": "0.348251",
+    "A_bound_n40_M2": "1.423025",
+    "A_excess_n40_M4": "0.792547",
+    "A_bound_n40_M4": "2.371708",
+    "A_base_n80": "0.069607",
+    "A_excess_n80_M1": "0.089669",
+    "A_bound_n80_M1": "0.670820",
+    "A_excess_n80_M2": "0.246579",
+    "A_bound_n80_M2": "1.006231",
+    "A_excess_n80_M4": "0.562612",
+    "A_bound_n80_M4": "1.677051",
+    "A_worst_ratio_to_bound": "0.335477",
+    "A_scaled_base_n80": "0.622584",
+    "A_clt_limit": "0.623168",
+    "B_col_sum_dev": "0.000000",
+    "B_rank_T": "2.000000",
+    "B_vertex1_min": "0.200000",
+    "B_vertex2_min": "0.200000",
+    "B_midpoint_gap": "0.000000",
+    "B_v1_min": "0.200000",
+    "B_backward_min": "0.199929"
+  },
+  "extra": {}
+}
