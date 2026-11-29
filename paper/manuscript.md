@@ -438,7 +438,7 @@ Let the validation set have size mv, and let the estimated rate for member i hav
 
 </div>
 
-where g(i) is the derivative of R with respect to e(i) and Sigma is the diagonal matrix of the rate variances. Both terms are explicit, and the second term carries a factor of (1 − 2 e(i)) to the power minus four, one power worse than the first term's factor.
+where g(i) is the derivative of R with respect to e(i) and Sigma is the diagonal matrix of the rate variances. Both terms are explicit. The second term grows faster as the rate approaches one half, and the gap is wider than a naive count of powers suggests: in the two-member all-fail example of Section 13 the first term scales like (1 − 2 e) to the power −3.67 and the second like (1 − 2 e) to the power −7.14, so at a rate of 0.45 the second term is already 17.52 times the first. We give the measured exponents rather than a clean formula because the difference of two nearly equal terms in the variance makes the effective exponent move with the range.
 
 Because the two factors differ, the relative size of the terms depends on n and on mv, and there is a crossover. We measured it. With two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200, the first term is 0.000684 and the second is 0.000050, so the second is only 7.36 percent of the first. The simulated total variance is 0.000742 against a prediction of 0.000735. The crossover is at
 
@@ -508,7 +508,7 @@ A second caution concerns geometry. The image of the simplex under a deficient c
 
 ## 13. What the checks show
 
-The repository contains seven scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The first four sit in `verify/` and cover the distribution theory; the next three sit in `verify/extra/` and cover the estimation theory.
+The repository contains eight scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The first four sit in `verify/` and cover the distribution theory; the next four sit in `verify/extra/` and cover the estimation theory and two negative controls.
 
 <div align="center">
 
@@ -521,9 +521,16 @@ The repository contains seven scripts and their outputs. Each script writes a ma
 <tr><td>v47 (extra)</td><td>uniformity of the local bound, and a channel whose image is not a face</td><td>10</td></tr>
 <tr><td>v48 (extra)</td><td>the bracket for the Poisson minimax problem</td><td>3</td></tr>
 <tr><td>v49b (extra)</td><td>the second-layer variance and its crossover point</td><td>11</td></tr>
+<tr><td>v50c (extra)</td><td>boundary of the additive rule, and two negative controls</td><td>10</td></tr>
 </table>
 
 </div>
+
+Two of the checks are worth describing because they show where a condition bites.
+
+The first is the boundary of the additive rule. For three binary members the target "the sum of the three pairwise both-fail indicators" is a sum of two-member functions. At order two its width is zero, as Corollary 1 predicts; at order one the width is 0.940000. The same holds with three-valued members: a target on one member has width zero at order one, while the target on one specific pair of values has width 0.360000. So the rule is exactly as sharp as stated, and dropping one order loses everything.
+
+The second is a negative control for the variance formula. With two members, an identity channel and the all-fail target, the factorised formula gives 0.187500 when the observed members are independent, which matches the exact variance 0.187500. When the members are correlated, with the same marginals, the exact variance is 0.240000 while the factorised formula gives 0.090000. The proviso in Theorem 9 is therefore not decoration.
 
 The binary width check compares the closed form with an independent linear program at six random distributions for each of three sizes, and the largest discrepancy is below one part in ten to the tenth. For one four-member distribution the widths at orders one, two and three are 0.349781, 0.111652 and 0.042795, and the closed form for the gap gives 0.042794734. For the uniform binary law the widths at orders two to five are 0.5, 0.25, 0.125 and 0.0625, so the halving is exact there; the paper's point is that this halving is a property of the uniform law and not of the problem.
 

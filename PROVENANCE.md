@@ -32,10 +32,14 @@ may only be quoted if it appears literally in the output file named by its recei
 | `seal_24bd62ee1151` | Seal of `v49b_eta_unknown.py` (5 308 bytes) | — |
 | `run_1542b2b7bf7a` | `v49b` — the second-layer variance and its crossover point | 0 |
 | `claim_50322c79f419` | The numbers of Theorem 13 | — |
+| `seal_8f97244f80c5` | Seal of `v50c_corollary_and_controls.py` (7 234 bytes) | — |
+| `run_df77226b90f2` | `v50c` — boundary of the additive rule, and two negative controls | 0 |
+| `claim_4e1db5b71af4` | The boundary numbers of Section 13 and the measured exponents of Theorem 13 | — |
 
 Result files: `verify/out/v01.json`, `verify/out/v04.json`,
 `verify/out/v34.json`, `verify/out/v35.json`, `verify/extra/out/v47.json`,
-`verify/extra/out/v48.json`, `verify/extra/out/v49b.json`.
+`verify/extra/out/v48.json`, `verify/extra/out/v49b.json`,
+`verify/extra/out/v50c.json`.
 
 ## Check counts
 
@@ -45,8 +49,15 @@ Result files: `verify/out/v01.json`, `verify/out/v04.json`,
 - `v47_uniform_and_geometry.py`: 10 checks. All pass.
 - `v48_poisson_minimax.py`: 3 checks. All pass.
 - `v49b_eta_unknown.py`: 11 checks. All pass.
+- `v50c_corollary_and_controls.py`: 10 checks. All pass.
 
-Total: 172 checks, all passing at the time of release.
+Total: 182 checks, all passing at the time of release.
+
+Two earlier drafts of the last script produced failed runs. They are recorded as
+`run_ce6ddfe824d6` and `run_04db236e0a0d` in the ledger and are not cited
+anywhere. The first had a wrong index for the marginal expectation, the second
+used a uniform observed distribution, for which the derivative of the target with
+respect to the noise rate vanishes identically. `v50c` fixes both.
 
 The itemised list, including the checks that were first written wrongly and then
 corrected, is in the JSON files under `verify/out/`.
