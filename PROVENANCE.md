@@ -1,0 +1,93 @@
+# Provenance
+
+Every number quoted in the manuscript and in this repository traces to a signed
+receipt in the workspace ledger. This file records the mapping.
+
+The ledger is an append-only, Ed25519-signed record. Each receipt contains the
+command that was run, the SHA-256 of every input and output file **re-read from
+disk after the command finished**, the exit code, and a stdout digest. A number
+may only be quoted if it appears literally in the output file named by its receipt.
+
+## Receipts underlying this release
+
+| ID | What it covers | Exit code |
+|---|---|---|
+| `seal_2148a7508e84` | Seal of the seven verification scripts (37 519 bytes) | — |
+| `run_017c7675f4e6` | `v01_fibre.py` — fibre geometry, parity closed form, dimension formula | 0 |
+| `run_bfd9e289570f` | `v04_parity.py` — parity family, efficiency ratio, noise collapse | 0 |
+| `seal_9b94d34cd258` | Seal of `v34_paper_figures.py` with `common.py` and `simplex.py` (16 932 bytes) | — |
+| `run_9f636a3c193c` | `v34_paper_figures.py` — both figures, widths by LP, uniform law, efficiency ratio | 0 |
+| `seal_27fe97d803d0` | Seal of `v35_real_data.py` (4 379 bytes) | — |
+| `run_974d0f16d269` | `v35_real_data.py` — the empirical section, from the sealed prediction cache | 0 |
+| `claim_dc5d4888f830` | The `v01` conclusions | — |
+| `claim_418b218d59a9` | The `v04` conclusions | — |
+| `claim_7c78b6f6f1e9` | The numbers of Section 6 and Section 9 (Figure 1, uniform law, efficiency ratio) | — |
+| `claim_1964c07011eb` | The numbers of Section 10 (three real data sets) | — |
+
+Result files: `verify/out/v01.json`, `verify/out/v04.json`,
+`verify/out/v34.json`, `verify/out/v35.json`.
+
+## Check counts
+
+- `v01_fibre.py` and `v04_parity.py`: 126 checks, 63 each. All pass.
+- `v34_paper_figures.py`: 10 checks. All pass.
+- `v35_real_data.py`: 12 checks. All pass.
+
+The itemised list, including the checks that were first written wrongly and then
+corrected, is in the JSON files under `verify/out/`.
+
+## Inputs to the empirical section
+
+`v35_real_data.py` reads three sealed prediction caches, each containing the
+per-case predictions of four public models on one image set:
+
+- `PathMNIST-7k` — 7 180 cases
+- `CRC-VAL-7k` — 7 180 cases
+- `NCT-CRC-9k` — 9 000 cases
+
+The models are a physics-based baseline, ResNet-18, CTransPath and Phikon. The
+caches were sealed under `seal_474792d96816` before being read. No patient
+identifiers, slide identifiers or clinical outcomes are present in them, and none
+of the empirical statements in the manuscript is a clinical claim.
+
+## Two corrections that came out of this harness
+
+1. **Fibre dimension.** Measured `m = 4`: `r = 0,1,2,3 → 15, 11, 5, 1`;
+   `m = 3` → `7, 4, 1`; `m = 5` → `31, 26, 16, 6, 1`. The correct formula is
+   `2^m − Σ_{k≤r} C(m,k)`. The earlier text wrote `2^m − 1 − Σ_{k≤r} C(m,k)`,
+   systematically one too small.
+
+2. **Attainment condition for the width bound.** `min_even + min_odd ≤ 2^{1−m}`
+   is attained if and only if each parity class is internally constant. The
+   uniform distribution is sufficient but not necessary;
+   `p(00) = p(11) = 1/2` is the `m = 2` counterexample.
+
+Both are reported in the manuscript, in Section 9.
+
+## What is not covered
+
+- No receipt is claimed for any statement that is a proof rather than a
+  measurement. Proofs are checked by reading, not by receipts.
+- The dynamic extension (Theorem 5) is **not** exercised on real data. The
+  manuscript says so.
+- The Chinese teaching monograph that the article was derived from is not
+  redistributed here; the article is `paper/manuscript.md`.
+- No clinical data, patient records, or medical claims are involved anywhere in
+  this repository.
+
+## Reproducing
+
+```bash
+cd verify
+python v01_fibre.py
+python v04_parity.py
+python v34_paper_figures.py
+```
+
+`v35_real_data.py` reads the three prediction caches in `data/`, which are
+included so that the empirical section can be rerun without third-party access.
+
+Requires Python 3.9+ and numpy. `scipy` is deliberately not used: the linear
+programs are solved by the bundled two-phase simplex in `simplex.py`, so the
+verification has no dependency that could silently change its answers. Figures are
+drawn with Pillow, not matplotlib, for the same reason.

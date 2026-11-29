@@ -1,0 +1,333 @@
+{
+  "script": "v04_parity",
+  "n_checks": 63,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "m=3, theta=0.0: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=1.25e-01"
+    },
+    {
+      "label": "m=3, theta=0.0: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=3, theta=0.0: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.1250000000 closed form=0.1250000000"
+    },
+    {
+      "label": "m=3, theta=0.3: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=8.75e-02"
+    },
+    {
+      "label": "m=3, theta=0.3: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=3, theta=0.3: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0875000000 closed form=0.0875000000"
+    },
+    {
+      "label": "m=3, theta=-0.6: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=5.00e-02"
+    },
+    {
+      "label": "m=3, theta=-0.6: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=3, theta=-0.6: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.2000000000 closed form=0.2000000000"
+    },
+    {
+      "label": "m=3, theta=0.9: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=1.25e-02"
+    },
+    {
+      "label": "m=3, theta=0.9: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=3, theta=0.9: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0125000000 closed form=0.0125000000"
+    },
+    {
+      "label": "m=4, theta=0.0: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=6.25e-02"
+    },
+    {
+      "label": "m=4, theta=0.0: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=4, theta=0.0: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0625000000 closed form=0.0625000000"
+    },
+    {
+      "label": "m=4, theta=0.3: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=4.37e-02"
+    },
+    {
+      "label": "m=4, theta=0.3: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=4, theta=0.3: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0812500000 closed form=0.0812500000"
+    },
+    {
+      "label": "m=4, theta=-0.6: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=2.50e-02"
+    },
+    {
+      "label": "m=4, theta=-0.6: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=4, theta=-0.6: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0250000000 closed form=0.0250000000"
+    },
+    {
+      "label": "m=4, theta=0.9: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=6.25e-03"
+    },
+    {
+      "label": "m=4, theta=0.9: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=4, theta=0.9: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.1187500000 closed form=0.1187500000"
+    },
+    {
+      "label": "m=5, theta=0.0: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=3.12e-02"
+    },
+    {
+      "label": "m=5, theta=0.0: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=5, theta=0.0: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0312500000 closed form=0.0312500000"
+    },
+    {
+      "label": "m=5, theta=0.3: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=2.19e-02"
+    },
+    {
+      "label": "m=5, theta=0.3: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=5, theta=0.3: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0218750000 closed form=0.0218750000"
+    },
+    {
+      "label": "m=5, theta=-0.6: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=1.25e-02"
+    },
+    {
+      "label": "m=5, theta=-0.6: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=5, theta=-0.6: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0500000000 closed form=0.0500000000"
+    },
+    {
+      "label": "m=5, theta=0.9: p is a distribution",
+      "pass_": true,
+      "detail": "Σp=1.000000000000, min=3.12e-03"
+    },
+    {
+      "label": "m=5, theta=0.9: every proper marginal equals 2^-|S|",
+      "pass_": true,
+      "detail": "max deviation=0.00e+00"
+    },
+    {
+      "label": "m=5, theta=0.9: all-fail probability matches the closed form",
+      "pass_": true,
+      "detail": "r=0.0031250000 closed form=0.0031250000"
+    },
+    {
+      "label": "low-order marginals are identical",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "all-fail probabilities differ, so the target is not identified",
+      "pass_": true,
+      "detail": "r(θ=0)=0.062500, r(θ=0.8)=0.112500"
+    },
+    {
+      "label": "m=3: variance ratio equals 2^m-1",
+      "pass_": true,
+      "detail": "ratio=7.000000000, M-1=7"
+    },
+    {
+      "label": "m=3: Fisher ratio equals 2^m-1",
+      "pass_": true,
+      "detail": "I_full=1.000000000000, I_event=0.142857, ratio=7.000000"
+    },
+    {
+      "label": "m=4: variance ratio equals 2^m-1",
+      "pass_": true,
+      "detail": "ratio=15.000000000, M-1=15"
+    },
+    {
+      "label": "m=4: Fisher ratio equals 2^m-1",
+      "pass_": true,
+      "detail": "I_full=1.000000000000, I_event=0.066667, ratio=15.000000"
+    },
+    {
+      "label": "m=5: variance ratio equals 2^m-1",
+      "pass_": true,
+      "detail": "ratio=31.000000000, M-1=31"
+    },
+    {
+      "label": "m=5: Fisher ratio equals 2^m-1",
+      "pass_": true,
+      "detail": "I_full=1.000000000000, I_event=0.032258, ratio=31.000000"
+    },
+    {
+      "label": "MC: variance ratio close to 2^m-1 within 0.4",
+      "pass_": true,
+      "detail": "MC ratio=14.9748, exact=15"
+    },
+    {
+      "label": "η=[0.1, 0.1, 0.1, 0.1],θ=0.0: P(X=x)=(1+aθw(x))/M",
+      "pass_": true,
+      "detail": "a=0.409600"
+    },
+    {
+      "label": "η=[0.1, 0.1, 0.1, 0.1],θ=0.5: P(X=x)=(1+aθw(x))/M",
+      "pass_": true,
+      "detail": "a=0.409600"
+    },
+    {
+      "label": "eta=[0.1, 0.1, 0.1, 0.1]: a = 0 exactly when the law is free of theta",
+      "pass_": true,
+      "detail": "a=0.409600"
+    },
+    {
+      "label": "η=[0.1, 0.1, 0.1, 0.1]: I_noisy(0)=a²",
+      "pass_": true,
+      "detail": "I=0.167772"
+    },
+    {
+      "label": "η=[0.0, 0.2, 0.2, 0.0],θ=0.0: P(X=x)=(1+aθw(x))/M",
+      "pass_": true,
+      "detail": "a=0.360000"
+    },
+    {
+      "label": "η=[0.0, 0.2, 0.2, 0.0],θ=0.5: P(X=x)=(1+aθw(x))/M",
+      "pass_": true,
+      "detail": "a=0.360000"
+    },
+    {
+      "label": "eta=[0.0, 0.2, 0.2, 0.0]: a = 0 exactly when the law is free of theta",
+      "pass_": true,
+      "detail": "a=0.360000"
+    },
+    {
+      "label": "η=[0.0, 0.2, 0.2, 0.0]: I_noisy(0)=a²",
+      "pass_": true,
+      "detail": "I=0.129600"
+    },
+    {
+      "label": "η=[0.5, 0.0, 0.0, 0.0],θ=0.0: P(X=x)=(1+aθw(x))/M",
+      "pass_": true,
+      "detail": "a=0.000000"
+    },
+    {
+      "label": "η=[0.5, 0.0, 0.0, 0.0],θ=0.5: P(X=x)=(1+aθw(x))/M",
+      "pass_": true,
+      "detail": "a=0.000000"
+    },
+    {
+      "label": "eta=[0.5, 0.0, 0.0, 0.0]: a = 0 exactly when the law is free of theta",
+      "pass_": true,
+      "detail": "a=0.000000"
+    },
+    {
+      "label": "η=[0.5, 0.0, 0.0, 0.0]: I_noisy(0)=a²",
+      "pass_": true,
+      "detail": "I=0.000000"
+    },
+    {
+      "label": "random laws: G >= 1+M(M-2)r",
+      "pass_": true,
+      "detail": "min slack=0.000000, min ratio=1.000000"
+    },
+    {
+      "label": "the parity family at theta = 0 attains the bound",
+      "pass_": true,
+      "detail": "G=15.000000, M-1=15"
+    },
+    {
+      "label": "theta=0.0: residual of the subset projection is proportional to w/p",
+      "pass_": true,
+      "detail": "|cos|=1.000000000000"
+    },
+    {
+      "label": "theta=0.0: squared L2(p) norm of the residual equals 1/J",
+      "pass_": true,
+      "detail": "||resid||²_p=0.0039062500, 1/J=0.0039062500"
+    },
+    {
+      "label": "theta=0.4: residual of the subset projection is proportional to w/p",
+      "pass_": true,
+      "detail": "|cos|=1.000000000000"
+    },
+    {
+      "label": "theta=0.4: squared L2(p) norm of the residual equals 1/J",
+      "pass_": true,
+      "detail": "||resid||²_p=0.0032812500, 1/J=0.0032812500"
+    }
+  ],
+  "claims": {
+    "r_theta0_m4": "0.062500",
+    "r_theta08_m4": "0.112500",
+    "gap_m4": "0.050000",
+    "var_ratio_m3": "7.000000",
+    "var_ratio_m4": "15.000000",
+    "var_ratio_m5": "31.000000",
+    "mc_var_ratio_m4": "14.974818",
+    "min_G_ratio_random": "1.000000"
+  },
+  "extra": {}
+}

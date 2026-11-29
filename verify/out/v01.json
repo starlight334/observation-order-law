@@ -1,0 +1,348 @@
+{
+  "script": "v01_fibre",
+  "n_checks": 63,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "m=3 rank(A)=2^m-1",
+      "pass_": true,
+      "detail": "rank=7, 2^m-1=7"
+    },
+    {
+      "label": "m=3 kernel direction is proportional to (-1)^|z|",
+      "pass_": true,
+      "detail": "|cos|=1.000000000000"
+    },
+    {
+      "label": "m=3 trial0 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.1181196368 lp=0.1181196368"
+    },
+    {
+      "label": "m=3 trial0 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 trial1 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0131811764 lp=0.0131811764"
+    },
+    {
+      "label": "m=3 trial1 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 trial2 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0444382340 lp=0.0444382340"
+    },
+    {
+      "label": "m=3 trial2 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 trial3 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.3237284057 lp=0.3237284057"
+    },
+    {
+      "label": "m=3 trial3 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 trial4 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.1699985928 lp=0.1699985928"
+    },
+    {
+      "label": "m=3 trial4 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 trial5 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0427739979 lp=0.0427739979"
+    },
+    {
+      "label": "m=3 trial5 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 one atom is zero at each end of the fibre",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=3 zero atom yet gap > 0",
+      "pass_": true,
+      "detail": "g=0.024260"
+    },
+    {
+      "label": "m=3 target with c'w = 0 has LP width zero",
+      "pass_": true,
+      "detail": "c'w=0.00e+00, g=0.024260, lp_width=0.00e+00"
+    },
+    {
+      "label": "m=4 rank(A)=2^m-1",
+      "pass_": true,
+      "detail": "rank=15, 2^m-1=15"
+    },
+    {
+      "label": "m=4 kernel direction is proportional to (-1)^|z|",
+      "pass_": true,
+      "detail": "|cos|=1.000000000000"
+    },
+    {
+      "label": "m=4 trial0 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0016863251 lp=0.0016863251"
+    },
+    {
+      "label": "m=4 trial0 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 trial1 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0763282035 lp=0.0763282035"
+    },
+    {
+      "label": "m=4 trial1 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 trial2 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.1034407124 lp=0.1034407124"
+    },
+    {
+      "label": "m=4 trial2 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 trial3 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0386626234 lp=0.0386626234"
+    },
+    {
+      "label": "m=4 trial3 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 trial4 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0309541136 lp=0.0309541136"
+    },
+    {
+      "label": "m=4 trial4 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 trial5 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0447549484 lp=0.0447549484"
+    },
+    {
+      "label": "m=4 trial5 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 one atom is zero at each end of the fibre",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=4 zero atom yet gap > 0",
+      "pass_": true,
+      "detail": "g=0.016211"
+    },
+    {
+      "label": "m=4 target with c'w = 0 has LP width zero",
+      "pass_": true,
+      "detail": "c'w=0.00e+00, g=0.016211, lp_width=0.00e+00"
+    },
+    {
+      "label": "m=5 rank(A)=2^m-1",
+      "pass_": true,
+      "detail": "rank=31, 2^m-1=31"
+    },
+    {
+      "label": "m=5 kernel direction is proportional to (-1)^|z|",
+      "pass_": true,
+      "detail": "|cos|=1.000000000000"
+    },
+    {
+      "label": "m=5 trial0 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0135310186 lp=0.0135310186"
+    },
+    {
+      "label": "m=5 trial0 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 trial1 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0183033522 lp=0.0183033522"
+    },
+    {
+      "label": "m=5 trial1 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 trial2 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0136127556 lp=0.0136127556"
+    },
+    {
+      "label": "m=5 trial2 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 trial3 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0001457084 lp=0.0001457084"
+    },
+    {
+      "label": "m=5 trial3 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 trial4 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0050012544 lp=0.0050012544"
+    },
+    {
+      "label": "m=5 trial4 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 trial5 closed-form width equals LP width",
+      "pass_": true,
+      "detail": "closed=0.0043076304 lp=0.0043076304"
+    },
+    {
+      "label": "m=5 trial5 p0+tw still meets all low-order moments",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 one atom is zero at each end of the fibre",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "m=5 zero atom yet gap > 0",
+      "pass_": true,
+      "detail": "g=0.006257"
+    },
+    {
+      "label": "m=5 target with c'w = 0 has LP width zero",
+      "pass_": true,
+      "detail": "c'w=0.00e+00, g=0.006257, lp_width=0.00e+00"
+    },
+    {
+      "label": "m=3, r=0 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=7, 2^m-sum=7, 2^m-1-sum=6"
+    },
+    {
+      "label": "m=3, r=1 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=4, 2^m-sum=4, 2^m-1-sum=3"
+    },
+    {
+      "label": "m=3, r=2 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=1, 2^m-sum=1, 2^m-1-sum=0"
+    },
+    {
+      "label": "m=4, r=0 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=15, 2^m-sum=15, 2^m-1-sum=14"
+    },
+    {
+      "label": "m=4, r=1 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=11, 2^m-sum=11, 2^m-1-sum=10"
+    },
+    {
+      "label": "m=4, r=2 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=5, 2^m-sum=5, 2^m-1-sum=4"
+    },
+    {
+      "label": "m=4, r=3 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=1, 2^m-sum=1, 2^m-1-sum=0"
+    },
+    {
+      "label": "m=5, r=0 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=31, 2^m-sum=31, 2^m-1-sum=30"
+    },
+    {
+      "label": "m=5, r=1 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=26, 2^m-sum=26, 2^m-1-sum=25"
+    },
+    {
+      "label": "m=5, r=2 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=16, 2^m-sum=16, 2^m-1-sum=15"
+    },
+    {
+      "label": "m=5, r=3 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=6, 2^m-sum=6, 2^m-1-sum=5"
+    },
+    {
+      "label": "m=5, r=4 dimension = 2^m - sum C(m,k)",
+      "pass_": true,
+      "detail": "measured=1, 2^m-sum=1, 2^m-1-sum=0"
+    }
+  ],
+  "claims": {
+    "g_uniform_m3": "0.250000",
+    "width_atom0_uniform_m3": "0.250000",
+    "g_uniform_m4": "0.125000",
+    "width_atom0_uniform_m4": "0.125000"
+  },
+  "extra": {
+    "fibre_dim_m3": {
+      "0": 7,
+      "1": 4,
+      "2": 1
+    },
+    "fibre_dim_m4": {
+      "0": 15,
+      "1": 11,
+      "2": 5,
+      "3": 1
+    },
+    "fibre_dim_m5": {
+      "0": 31,
+      "1": 26,
+      "2": 16,
+      "3": 6,
+      "4": 1
+    }
+  }
+}

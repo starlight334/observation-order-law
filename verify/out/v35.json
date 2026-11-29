@@ -1,0 +1,104 @@
+{
+  "script": "v35_real_data",
+  "n_checks": 12,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "pathmnist: gap vanishes iff both parity classes hit a zero pattern",
+      "pass_": true,
+      "detail": "gap 0.001392758 zero_even False zero_odd False"
+    },
+    {
+      "label": "pathmnist: width non-increasing in order",
+      "pass_": true,
+      "detail": "0.015599 >= 0.009331 >= 0.001393"
+    },
+    {
+      "label": "pathmnist: closed form equals LP width at r = m-1",
+      "pass_": true,
+      "detail": "0.001392758 vs 0.001392758"
+    },
+    {
+      "label": "pathmnist: width at r = m-1 below 2^(1-m)",
+      "pass_": true,
+      "detail": "0.001393"
+    },
+    {
+      "label": "crc_val: gap vanishes iff both parity classes hit a zero pattern",
+      "pass_": true,
+      "detail": "gap 0.000139276 zero_even False zero_odd True"
+    },
+    {
+      "label": "crc_val: width non-increasing in order",
+      "pass_": true,
+      "detail": "0.003621 >= 0.001811 >= 0.000139"
+    },
+    {
+      "label": "crc_val: closed form equals LP width at r = m-1",
+      "pass_": true,
+      "detail": "0.000139276 vs 0.000139276"
+    },
+    {
+      "label": "crc_val: width at r = m-1 below 2^(1-m)",
+      "pass_": true,
+      "detail": "0.000139"
+    },
+    {
+      "label": "nct_crc: gap vanishes iff both parity classes hit a zero pattern",
+      "pass_": true,
+      "detail": "gap 0.001222222 zero_even False zero_odd False"
+    },
+    {
+      "label": "nct_crc: width non-increasing in order",
+      "pass_": true,
+      "detail": "0.013000 >= 0.007667 >= 0.001222"
+    },
+    {
+      "label": "nct_crc: closed form equals LP width at r = m-1",
+      "pass_": true,
+      "detail": "0.001222222 vs 0.001222222"
+    },
+    {
+      "label": "nct_crc: width at r = m-1 below 2^(1-m)",
+      "pass_": true,
+      "detail": "0.001222"
+    }
+  ],
+  "claims": {
+    "pathmnist_all_fail_rate": "0.005292",
+    "pathmnist_independent_baseline": "0.000007",
+    "pathmnist_ratio": "784.777497",
+    "pathmnist_width_r1": "0.015599",
+    "pathmnist_width_r2": "0.009331",
+    "pathmnist_width_r3": "0.001393",
+    "pathmnist_min_even": "0.000836",
+    "pathmnist_min_odd": "0.000557",
+    "pathmnist_closed_form_sum": "0.001393",
+    "crc_val_all_fail_rate": "0.001114",
+    "crc_val_independent_baseline": "0.000000",
+    "crc_val_ratio": "5277.742429",
+    "crc_val_width_r1": "0.003621",
+    "crc_val_width_r2": "0.001811",
+    "crc_val_width_r3": "0.000139",
+    "crc_val_min_even": "0.000139",
+    "crc_val_min_odd": "0.000000",
+    "crc_val_closed_form_sum": "0.000139",
+    "nct_crc_all_fail_rate": "0.005556",
+    "nct_crc_independent_baseline": "0.000008",
+    "nct_crc_ratio": "697.130090",
+    "nct_crc_width_r1": "0.013000",
+    "nct_crc_width_r2": "0.007667",
+    "nct_crc_width_r3": "0.001222",
+    "nct_crc_min_even": "0.000444",
+    "nct_crc_min_odd": "0.000778",
+    "nct_crc_closed_form_sum": "0.001222"
+  },
+  "extra": {
+    "n_pathmnist": 7180,
+    "pathmnist_n_empty_patterns": 0,
+    "n_crc_val": 7180,
+    "crc_val_n_empty_patterns": 1,
+    "n_nct_crc": 9000,
+    "nct_crc_n_empty_patterns": 0
+  }
+}
