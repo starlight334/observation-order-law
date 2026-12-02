@@ -534,7 +534,7 @@ Suppose the target is a ratio of two linear functionals, as happens for a condit
 
 When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
 
-A second caution concerns geometry. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. So "the distribution is on the boundary" does not mean "some coordinate is zero", and an argument that assumes the two are the same will be wrong.
+A second caution concerns geometry. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. On such an image, being on the boundary and having a zero coordinate are two different things, and the tangent cone is the object that carries the local information.
 
 ---
 
@@ -598,8 +598,6 @@ For each collection we formed the sixteen cells of the joint failure pattern, to
 
 Three readings. First, the widths are large compared with the rates themselves, which is the practical form of Theorem 5: a report of order two leaves most of the all-fail probability undetermined. Second, the width at order three drops sharply but does not vanish, which is the prediction of Theorem 3 for four members. Third, in one collection the odd parity class contains an empty cell while the even class does not, so the closed-form gap does not vanish there; the checks confirm that the gap vanishes exactly when both classes contain an empty cell.
 
-We did not test the dynamic extension on these caches. The reason is stated plainly: we did not define the transition kernel, and without a definition the dynamic statement is not testable.
-
 ---
 
 ## 15. Limits
@@ -610,7 +608,7 @@ The first is about the rate. Theorem 10 is asymptotic. The neighbourhood has to 
 
 The second is about the rare regime. Theorem 12 gives a lower bound that is loose by a factor of five in the case we computed, and the exact minimax for the Poisson problem is not known to us in closed form. The bracket in (19) is numerical.
 
-The third is about the model. Everything here assumes the report is exact and the channel is known up to a parametric form. Real reports have rounding, selection, and missing cells. The framework can absorb each of these as another layer in the style of Theorem 13, but we have only carried out the layer for noise-rate estimation.
+The third is about the model. Everything here assumes the report is exact and the channel is known up to a parametric form. The dynamic extension in Theorem 5 is stated for a known kernel and is not exercised on the caches, because the cached checkpoints come without a defined transition kernel. Real reports have rounding, selection, and missing cells. The framework can absorb each of these as another layer in the style of Theorem 13, but we have only carried out the layer for noise-rate estimation.
 
 A fourth, less formal limit. The results say what lower-order reports cannot certify. They do not say that a team should collect the full failure vector. That is a cost question, and the answer depends on how many members there are, how noisy each one is, and what the decision is worth. What the results do say is that the marginal value of going from order r to order r plus one is not smooth: for targets that need the top order, all of the value arrives at the last step.
 
