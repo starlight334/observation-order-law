@@ -44,9 +44,9 @@ The second is geometry. At the top observed order m − 1, the ambiguity is a si
 
 The third is noise. If each member is observed through a channel, the ambiguity disappears exactly when the kernel of the channel meets the kernel of the marginal map trivially (Theorem 7). For product channels the information loss factorises, which is why noise compounds multiplicatively across members. With a small observation error there is a modulus of continuity and a minimax constant of one half (Theorem 8).
 
-The fourth is estimation cost. When the target is a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is sigma sqrt(2/pi) over sqrt(n) (Theorems 9 to 11). When the target is rare the rate changes to one over n, and the exact minimax for that Poisson problem is bracketed in Theorem 12. When the noise rates themselves are estimated, a second-layer term appears and there is a crossover sample size beyond which it dominates (Theorem 13). A ratio target and a rank-deficient channel close the list (Theorem 14).
+The fourth is estimation cost. When the target is a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is σ√(2/π)/√n (Theorems 9 to 11). When the target is rare the rate changes to 1/n, and the exact minimax for that Poisson problem is bracketed in Theorem 12. When the noise rates themselves are estimated, a second-layer term appears and there is a crossover sample size beyond which it dominates (Theorem 13). A ratio target and a rank-deficient channel close the list (Theorem 14).
 
-One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2^m − 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
+One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2ᵐ − 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
 
 Section 2 says what is already known and what we therefore do not claim. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches, and Section 14 the limits.
 
@@ -82,7 +82,7 @@ There are m members. Member i takes values in a finite set with d(i) elements, w
 
 <div align="center">
 
-**D = d(1) d(2) ... d(m)** (1)
+**D = d(1)·d(2)⋯d(m)**  (1)
 
 </div>
 
@@ -90,11 +90,11 @@ A distribution is a vector p with p(x) ≥ 0 and sum of p(x) over all patterns e
 
 For a set S of members, the S-marginal of p is the function that assigns to each tuple y on S the sum of p(x) over all patterns whose restriction to S equals y. We write q(S; y) for that value. The report gives every S-marginal for every S with at most r members, where r is the highest observed order. The report never gives an m-marginal, because that would be the joint distribution itself.
 
-Collect the observed numbers into a vector y, and let A^{(r)} be the matrix that maps p to y. The first row of A^{(r)} is the all-ones row, corresponding to the empty set S, which reports the total mass one. The total number of numeric entries in the report is
+Collect the observed numbers into a vector y, and let A(r) be the matrix that maps p to y. The first row of A(r) is the all-ones row, corresponding to the empty set S, which reports the total mass one. The total number of numeric entries in the report is
 
 <div align="center">
 
-**N(m,r) = sum over S with |S| ≤ r of the product over i in S of (d(i) − 1)** (2)
+**N(m,r) = Σ over |S| ≤ r of ∏ over i ∈ S of (d(i) − 1)**  (2)
 
 </div>
 
@@ -102,11 +102,11 @@ The empty set contributes one. For binary members every factor is one, and N(m,r
 
 A target is a linear functional R(p) = sum over x of c(x) p(x). Two examples. The all-fail target has c equal to one at the single pattern where every member fails. The "member 1 is wrong" target has c equal to one on every pattern with x(1) equal to the failure label. The second example is the one that separates identification of the target from identification of the distribution.
 
-The fibre at y is the set F^{(r)}(y) of distributions that produce the report y. It is a polytope. The width of the target at y is
+The fibre at y is the set F(r)(y) of distributions that produce the report y. It is a polytope. The width of the target at y is
 
 <div align="center">
 
-**W(y) = max over F^{(r)}(y) of R − min over F^{(r)}(y) of R** (3)
+**W(y) = max over p ∈ F(r)(y) of R(p) − min over p ∈ F(r)(y) of R(p)**  (3)
 
 </div>
 
@@ -116,11 +116,11 @@ If W(y) equals zero the target is identified at that report, even though the dis
 
 ## 4. Identification
 
-Write H(i) for the set of vectors u in R^{d(i)} whose entries sum to zero, so that H(i) has dimension d(i) − 1. For a set S of members define
+Write H(i) for the set of vectors u in the d(i)-dimensional space whose entries sum to zero, so that H(i) has dimension d(i) − 1. For a set S of members define
 
 <div align="center">
 
-**V(S) = tensor product over i in S of H(i), tensored with the product over i not in S of the span of the all-ones vector** (4)
+**V(S) = ⊗ over i ∈ S of H(i), tensored with ⊗ over i ∉ S of span{1}**  (4)
 
 </div>
 
@@ -132,9 +132,9 @@ The spaces V(S) are mutually orthogonal, and they span everything.
 
 </div>
 
-The target R is identified at every report if and only if c lies in the row space of A^{(r)}. Equivalently, c is orthogonal to every vector in the kernel of the marginal map.
+The target R is identified at every report if and only if c lies in the row space of A(r). Equivalently, c is orthogonal to every vector in the kernel of the marginal map.
 
-The proof is two lines. If c is in the row space then R is a fixed linear combination of the report, so it is the same at every point of the fibre. If c is not, choose a vector v in the kernel with c dot v nonzero, which exists by orthogonal decomposition, and move from any interior point of the fibre a small distance along v in both directions. Both endpoints stay in the fibre while R changes, so R is not identified.
+The proof is two lines. If c is in the row space then R is a fixed linear combination of the report, so it is the same at every point of the fibre. If c is not, choose a vector v in the kernel with cᵀ v ≠ 0, which exists by orthogonal decomposition, and move from any interior point of the fibre a small distance along v in both directions. Both endpoints stay in the fibre while R changes, so R is not identified.
 
 A local version is often what a practitioner needs. Let I(y) be the set of patterns that carry positive mass somewhere in the fibre. Then R is constant on the fibre if and only if the restriction of c to I(y) lies in the row space of the correspondingly restricted marginal map. So a target can be identified at one report and not at another, and the report itself tells us which case we are in.
 
@@ -144,21 +144,21 @@ A local version is often what a practitioner needs. Let I(y) be the set of patte
 
 </div>
 
-The kernel of A^{(r)} is the direct sum of V(S) over all S with more than r members. Consequently
+The kernel of A(r) is the direct sum of V(S) over all S with more than r members. Consequently
 
 <div align="center">
 
-**dim ker A^{(r)} = sum over S with |S| > r of the product over i in S of (d(i) − 1)** (5)
+**dim ker A(r) = Σ over |S| > r of ∏ over i ∈ S of (d(i) − 1)**  (5)
 
 </div>
 
 <div align="center">
 
-**rank A^{(r)} = N(m,r)** (6)
+**rank A(r) = N(m,r)**  (6)
 
 </div>
 
-The proof has one idea. A pure tensor that varies on the members of S is killed by every marginal of order at most r exactly when S is not contained in the observed index set, because summing over a member outside S removes that factor. Summing over members inside S does not remove it, so an observed marginal of order at least |S| detects it. Hence ker A^{(r)} is spanned by the pure tensors whose support has more than r members, and these are exactly the V(S) with |S| > r. The dimension then follows from the tensor product structure, and the rank from D minus that dimension.
+The proof has one idea. A pure tensor that varies on the members of S is killed by every marginal of order at most r exactly when S is not contained in the observed index set, because summing over a member outside S removes that factor. Summing over members inside S does not remove it, so an observed marginal of order at least |S| detects it. Hence ker A(r) is spanned by the pure tensors whose support has more than r members, and these are exactly the V(S) with |S| > r. The dimension then follows from the tensor product structure, and the rank from D minus that dimension.
 
 Two special cases are worth stating. When every member is binary, the product is one and the dimension becomes the sum of binomial coefficients above r, so the rank is the sum up to r, which reproduces the classical count. When every member has d values, the dimension is the sum over k > r of (number of k-subsets) times (d − 1) to the power k.
 
@@ -176,7 +176,7 @@ Suppose r equals m − 1. Then the kernel is the single space V(S) with S equal 
 
 <div align="center">
 
-**K = product over i of (d(i) − 1)** (7)
+**K = ∏ over i of (d(i) − 1)**  (7)
 
 </div>
 
@@ -184,11 +184,11 @@ Choose an orthonormal basis of that space and arrange it as the columns of a mat
 
 <div align="center">
 
-**p(t) = p0 + B t, with p0 + B t ≥ 0** (8)
+**p(t) = p⁰ + B t, with p⁰ + B t ≥ 0**  (8)
 
 </div>
 
-for a vector t in R^K, and conversely.
+for a vector t with K entries, and conversely.
 
 <div align="center">
 
@@ -216,7 +216,7 @@ By Theorem 3 the width is a linear program. Define the feasible set of parameter
 
 <div align="center">
 
-**W(y) = max over T(y) of (B-transpose c) dot t − min over T(y) of (B-transpose c) dot t** (9)
+**W(y) = max over t ∈ T(y) of (Bᵀ c)ᵀ t − min over t ∈ T(y) of (Bᵀ c)ᵀ t**  (9)
 
 </div>
 
@@ -238,7 +238,7 @@ Attainment needs a construction, not just an inequality: put the mass on the sub
 
 Two cautions. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can exceed the width of the original problem; the inequality that survives is the one stated.
 
-![Width of the all-fail target against the observed order](figures/fig1_gap_vs_order.png)
+![Width of the all-fail target against the observed order](figures/fig1-gap-vs-order.png)
 
 **Figure 1.** Left: one four-member distribution, width at orders one, two and three. Right: the uniform binary law, where the width halves at every order. The halving on the right is a property of the uniform law, not of the problem.
 
@@ -260,11 +260,11 @@ Suppose the true pattern is x but we observe a corrupted version. The corruption
 
 <div align="center">
 
-**q = T p** (10)
+**q = T p**  (10)
 
 </div>
 
-and the report is A^{(r)} q rather than A^{(r)} p.
+and the report is A(r) q rather than A(r) p.
 
 <div align="center">
 
@@ -272,13 +272,13 @@ and the report is A^{(r)} q rather than A^{(r)} p.
 
 </div>
 
-The full ambiguity about p disappears if and only if the kernel of T and the kernel of A^{(r)} meet only at zero. A single target c is identified if and only if c is orthogonal to that intersection.
+The full ambiguity about p disappears if and only if the kernel of T and the kernel of A(r) meet only at zero. A single target c is identified if and only if c is orthogonal to that intersection.
 
 The proof is the rank-nullity theorem applied to the composite map. The interest is in the product case. If T is a tensor product of per-member channels T(i), and if each T(i) restricted to H(i) is invertible, then T restricted to V(S) is the tensor product of those restrictions, and
 
 <div align="center">
 
-**smallest singular value of T on V(S) = product over i in S of the smallest singular value of T(i) on H(i)** (11)
+**σmin(T on V(S)) = ∏ over i ∈ S of σmin(T(i) on H(i))**  (11)
 
 </div>
 
@@ -296,7 +296,7 @@ Let the report be observed with additive error bounded by eta in the supremum no
 
 <div align="center">
 
-**omega(a) = sup of |c dot (p − p')| over pairs with |A(p − p')| at most a** (12)
+**ω(a) = sup of |cᵀ (p − p′)| over pairs with ‖A(p − p′)‖ ≤ a**  (12)
 
 </div>
 
@@ -312,7 +312,7 @@ Now suppose the report is estimated from n independent samples, and the target c
 
 <div align="center">
 
-**R = beta dot q, and beta = (T-inverse)-transpose c** (13)
+**R = βᵀ q, and β = (T⁻¹)ᵀ c**  (13)
 
 </div>
 
@@ -328,7 +328,7 @@ The plug-in estimate is unbiased, its variance is
 
 <div align="center">
 
-**variance = (1/n) times (sum over x of q(x) beta(x)^2 − R^2)** (14)
+**Var(R*) = (1/n)·(Σ over x of q(x)·β(x)² − R²)**  (14)
 
 </div>
 
@@ -336,7 +336,7 @@ and Hoeffding and Bernstein give the sample sizes needed for a given accuracy an
 
 <div align="center">
 
-**sum over x of q(x) beta(x)^2 − R^2 = product over i of (expected value of beta(i)^2) − R^2** (15)
+**Σ over x of q(x)·β(x)² − R² = ∏ over i of E[β(i)²] − R²**  (15)
 
 </div>
 
@@ -346,7 +346,7 @@ For a binary flip channel with rate e(i), the per-member factor in (15) is
 
 <div align="center">
 
-**amplification(i) = (e(i)^2 + (1 − e(i))^2) / (2 (1 − 2 e(i))^2)** (16)
+**A(i) = (e(i)² + (1 − e(i))²) / (2·(1 − 2e(i))²)**  (16)
 
 </div>
 
@@ -362,13 +362,13 @@ For absolute loss, with a bounded local neighbourhood,
 
 <div align="center">
 
-**limit as n grows of the square root of n times the minimax risk = sigma times the square root of two over pi** (17)
+**lim as n → ∞ of √n·inf over R* of sup over q′ of E|R* − R(q′)| = σ√(2/π)**  (17)
 
 </div>
 
-where sigma is the standard deviation in (14). For squared loss the limit of n times the minimax risk is sigma squared.
+where sigma is the standard deviation in (14). For squared loss the limit of n times the minimax risk is σ².
 
-The argument has three steps. First, the model is locally asymptotically normal: a perturbation of size one over the square root of n produces a log-likelihood ratio that is linear in the perturbation minus half its norm, and the tangent space coincides with the set of zero-sum vectors because the channel preserves total mass. Second, the limiting experiment is a Gaussian shift, and the one-dimensional projection that matters is the observation of beta dot Y. Third, in that one-dimensional problem the minimax risk for absolute loss is exactly sigma times the square root of two over pi: the linear estimator attains it, and a Gaussian prior with growing variance pushes the Bayes risk up to the same value.
+The argument has three steps. First, the model is locally asymptotically normal: a perturbation of size one over the square root of n produces a log-likelihood ratio that is linear in the perturbation minus half its norm, and the tangent space coincides with the set of zero-sum vectors because the channel preserves total mass. Second, the limiting experiment is a Gaussian shift, and the one-dimensional projection that matters is the observation of βᵀ Y. Third, in that one-dimensional problem the minimax risk for absolute loss is exactly σ√(2/π): the linear estimator attains it, and a Gaussian prior with growing variance pushes the Bayes risk up to the same value.
 
 The step from the one-dimensional problem back to the full experiment is the one that needs care, and it is a two-sided argument. On one side, the sub-model generated by the direction beta carries the full information about the scalar parameter, so its observations form a sufficient statistic. On the other side, any estimator in the full experiment can be averaged over the residual coordinate, and convexity of absolute loss says the averaged estimator is no worse. So the two minimax risks are equal, not merely ordered.
 
@@ -394,23 +394,23 @@ The previous section assumed the target is dense: beta is bounded and the varian
 
 </div>
 
-Suppose the target pattern has probability theta over n, with theta bounded. Then the count of that pattern converges to a Poisson variable with mean theta, the risk of the natural estimator is of order one over n rather than one over the square root of n, and the two-point method gives a lower bound
+Suppose the target pattern has probability θ/n, with θ bounded. Then the count of that pattern converges to a Poisson variable with mean θ, the risk of the natural estimator is of order 1/n rather than 1/√n, and the two-point method gives a lower bound
 
 <div align="center">
 
-**infimum over estimators of the supremum risk ≥ (theta / 2) times exp(−theta), for theta at most M** (18)
+**inf over θ* of sup over θ ≤ M of E|θ* − θ| ≥ (θ/2)·exp(−θ)**  (18)
 
 </div>
 
 which is largest at theta equal to one, where it equals one over two e.
 
-The two-point argument uses the pair of hypotheses theta equal to zero and theta equal to theta, whose total variation distance is one minus exp(−theta). For finite n the binomial version replaces exp(−theta) by (1 − theta over n) to the power n, and the bound must carry the condition that M is at least one, since otherwise the maximum is not attained at theta equal to one.
+The two-point argument uses the pair of hypotheses θ = 0 and θ = θ₁, whose total variation distance is 1 − exp(−θ). For finite n the binomial version replaces exp(−θ) by (1 − θ/n)ⁿ, and the bound must carry the condition that M is at least one, since otherwise the maximum is not attained at θ = 1.
 
 The bound in (18) is a lower bound and nothing more, and it is loose. To see how loose, we bracketed the true minimax value on the interval from zero to five, on a grid of two hundred points, with the Poisson family truncated at forty. The lower end is the Bayes risk of the least favourable prior we could find, computed with the exact posterior median as the action; the upper end is the worst-case risk of that same Bayes rule. The bracket is
 
 <div align="center">
 
-**0.888769 ≤ minimax ≤ 1.025000** (19)
+**0.888769 ≤ V(M) ≤ 1.025000**  (19)
 
 </div>
 
@@ -434,7 +434,7 @@ Two things must be separated. The validation set gives one error vector per vali
 
 <div align="center">
 
-**V(i, i) = expected value of e(i)(1 − e(i)) + variance of e(i), and V(i, j) = covariance of e(i) and e(j) for i not equal to j** (20)
+**V(i,i) = E[e(i)(1 − e(i))] + Var[e(i)], and V(i,j) = Cov[e(i), e(j)] for i ≠ j**  (20)
 
 </div>
 
@@ -444,45 +444,45 @@ With V written that way, and with the audit sample and the validation sample ind
 
 <div align="center">
 
-**variance of R-hat = (1 / n) times expected value of beta(eta-hat)-transpose M beta(eta-hat), plus the variance of f(eta-hat)** (21)
+**Var(R*) = (1/n)·E[β(η*)ᵀ M β(η*)] + Var[f(η*)]**  (21)
 
 </div>
 
-where M = diag(q) − q q-transpose and f(v) = beta(v)-transpose q. This is an identity, not an approximation. Expanding both pieces to second order gives
+where M = diag(q) − q qᵀ and f(v) = β(v)ᵀq. This is an identity, not an approximation. Expanding both pieces to second order gives
 
 <div align="center">
 
-**total variance = sigma squared over n + g-transpose V g over mv + D over mv squared + c1 over (n mv)** (22)
+**Var(R*) = σ²/n + gᵀ V g/mv + D/mv² + G/(n·mv)**  (22)
 
 </div>
 
-with D equal to half the trace of (H V) squared plus a quarter of the square of the trace of H V, and c1 equal to the trace of J-transpose M J V plus beta-transpose M applied to the expected Hessian of beta. Here g is the gradient of f, H its Hessian, and J the derivative of beta with respect to the rate vector. The first two terms are the formula used in practice; the last two are what it drops.
+with D = tr((HV)²)/2 + (tr(HV))²/4 and G = tr(Jᵀ M J V) plus βᵀ M applied to the expected Hessian of β. Here g is the gradient of f, H its Hessian, and J the derivative of β with respect to the rate vector. The first two terms are the formula used in practice; the last two are what it drops.
 
 So the relative shortfall of the first-order formula is the ratio of the two groups:
 
 <div align="center">
 
-**epsilon = (D over mv squared + c1 over (n mv)) / (sigma squared over n + g-transpose V g over mv)** (23)
+**ε = (D/mv² + G/(n·mv)) / (σ²/n + gᵀ V g/mv)**  (23)
 
 </div>
 
-Epsilon is computable. The derivatives are evaluated at the estimated rate and V comes from the validation set, so no ground truth is needed. **This replaces a rule about how large mv has to be with a number that can be checked.** Epsilon is a lower bound on the shortfall, because the third-order terms are of the same order with larger constants.
+The ratio ε is computable. The derivatives are evaluated at the estimated rate and V comes from the validation set, so no ground truth is needed. **This replaces a rule about how large mv has to be with a number that can be checked.** ε is a lower bound on the shortfall, because the third-order terms are of the same order with larger constants.
 
-We measured it on the two-member all-fail example, with rates 0.3, n equal to 4000 and mv equal to 200. With the binomial part included, the first-order formula gives 0.001480 against an exact 0.001909 in the independent design, 22.5 percent low, and 0.001761 against 0.002520 in the correlated design, 30.1 percent low. Adding the second-order terms gives 0.001673 and 0.002042, which is 87.6 and 81.0 percent of the exact value. Epsilon is 0.107019 and 0.129176, so it understates the shortfall by roughly a factor of two and never overstates it.
+We measured it on the two-member all-fail example, with rates 0.3, n equal to 4000 and mv equal to 200. With the binomial part included, the first-order formula gives 0.001480 against an exact 0.001909 in the independent design, 22.5 percent low, and 0.001761 against 0.002520 in the correlated design, 30.1 percent low. Adding the second-order terms gives 0.001673 and 0.002042, which is 87.6 and 81.0 percent of the exact value. ε is 0.107019 and 0.129176, so it understates the shortfall by roughly a factor of two and never overstates it.
 
-Two cautions belong here. The derivative in the second term is the sensitivity of the reported number to a wrong rate with the observed distribution held fixed. It is not a path of data-generating models: with p fixed, a change of channel moves q but leaves R = c-transpose p untouched, so there is nothing to differentiate along. There is a second reading worth separating. Suppose the assumed rate must also be admissible, so that the implied distribution is a probability vector. Then only part of the range survives. In the same example an unrestricted sweep produces a bias up to 54.45 times R, while on the admissible part the worst bias is 0.115104, smaller by a factor of 473.049774.
+Two cautions belong here. The derivative in the second term is the sensitivity of the reported number to a wrong rate with the observed distribution held fixed. It is not a path of data-generating models: with p fixed, a change of channel moves q but leaves R = cᵀ p untouched, so there is nothing to differentiate along. There is a second reading worth separating. Suppose the assumed rate must also be admissible, so that the implied distribution is a probability vector. Then only part of the range survives. In the same example an unrestricted sweep produces a bias up to 54.45 times R, while on the admissible part the worst bias is 0.115104, smaller by a factor of 473.049774.
 
 There is still a crossover, but it is a statement about the first two terms only. With two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200, the first term is 0.000684 and the second is 0.000050, so the ratio of the second to the first is 0.073589, and the simulated total variance is 0.000742 against a prediction of 0.000735. The two terms are equal when
 
 <div align="center">
 
-**n-star = sigma squared over (g-transpose V g) = 6794.482758** (24)
+**n† = σ²/(gᵀ V g) = 6794.482758**  (24)
 
 </div>
 
 and at that point the ratio of total variance to sampling variance alone is 2.080868, as it must be when the two terms are equal.
 
-Two lessons. The intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes, and the crossover can be thousands of samples away. And past n-star more audit samples buy almost nothing, so the budget should move to the validation set. Read that rule together with epsilon: when epsilon is not small, buying validation data is the only thing that helps.
+Two lessons. The intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes, and the crossover can be thousands of samples away. And past n† more audit samples buy almost nothing, so the budget should move to the validation set. Read that rule together with ε: when ε is not small, buying validation data is the only thing that helps.
 
 ---
 
@@ -492,19 +492,19 @@ Return to binary members and to the all-fail target. Among all distributions wit
 
 <div align="center">
 
-**p(theta; z) = (1 + theta w(z)) / 2^m, with w(z) = (−1) to the power of the number of failed members** (25)
+**p(θ; z) = (1 + θ·w(z)) / 2ᵐ, with w(z) = +1 when the number of failed members is even and −1 when it is odd**  (25)
 
 </div>
 
 for theta strictly between minus one and one.
 
-This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m − 1 is therefore identical for every member of the family, and it carries no information about theta at all. Yet the all-fail rate, which is (1 + (−1)^m theta) over 2^m, moves freely.
+This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m − 1 is therefore identical for every member of the family, and it carries no information about theta at all. Yet the all-fail rate, which is (1 + (−1)ᵐθ)/2ᵐ, moves freely.
 
 So the report says nothing, and yet the target is estimable. The reason is that the target is a function of the full failure vector, and the parity vector is exactly the direction in which the family moves. Estimating theta by projecting on the parity direction, rather than by counting the all-fail event, reduces the variance by a factor of
 
 <div align="center">
 
-**2^m − 1** (26)
+**2ᵐ − 1**  (26)
 
 </div>
 
@@ -516,7 +516,7 @@ So the same tensor structure that gives exponential efficiency gives exponential
 
 The theory also says where the family sits. It is the extreme point of the fibre in the direction that maximises the target's spread, which is why it is the natural worst case for any procedure that only sees lower-order data. And it is the reason the bound of Theorem 5 is attained: uniform mass inside each parity class is exactly the boundary case.
 
-![Efficiency and fragility of the parity family](figures/fig2_efficiency_fragility.png)
+![Efficiency and fragility of the parity family](figures/fig2-efficiency-fragility.png)
 
 **Figure 2.** Left: the variance reduction against the number of members. Right: the information factor under symmetric label noise, which reaches zero when any member's flip probability reaches one half.
 
@@ -530,7 +530,7 @@ The theory also says where the family sits. It is the extreme point of the fibre
 
 </div>
 
-Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a equal to T-inverse-transpose u and b equal to T-inverse-transpose v. Then the target equals the ratio of a dot q to b dot q, and the delta method gives variance equal to the average of g(x)^2, where g is (a − R b) divided by b dot q. Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
+Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a = (T⁻¹)ᵀ u and b = (T⁻¹)ᵀ v. Then the target equals aᵀ q / bᵀ q, and the delta method gives variance E[g(x)²]/n, where g = (a − R b)/(bᵀ q). Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
 
 When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
 
@@ -558,7 +558,7 @@ The repository contains twelve scripts and their outputs. Each script writes a m
 <tr><td>rank-deficient channel</td><td>a rank-deficient channel: identifiability, and why a pseudo-inverse is not a certificate</td><td>17</td></tr>
 <tr><td>ratio target</td><td>ratio targets after the inverse-channel transform</td><td>11</td></tr>
 <tr><td>admissibility</td><td>what the rate axis means, and admissibility of an assumed rate</td><td>9</td></tr>
-<tr><td>second order</td><td>the second-order expansion and the epsilon criterion</td><td>4</td></tr>
+<tr><td>second order</td><td>the second-order expansion and the ε criterion</td><td>4</td></tr>
 </table>
 
 </div>
@@ -573,7 +573,7 @@ The binary width check compares the closed form with an independent linear progr
 
 The general-alphabet checks are separate and larger. The rank formula and the kernel dimension are confirmed for seven combinations of member sizes and orders, with the worst gap between the formula and the computed rank equal to zero to machine precision. The fibre at order m − 1 is confirmed to have dimension equal to the product of (size minus one), and the linear program in the parameter space is confirmed to give the same width as the linear program in the probability space.
 
-The estimation checks confirm the variance formula against simulation, confirm the sharp constant 0.466665848 for a particular configuration against the predicted sigma sqrt(2/pi), and confirm that the two-point bound for the Poisson problem understates the truth by a factor of 4.83.
+The estimation checks confirm the variance formula against simulation, confirm the sharp constant 0.466665848 for a particular configuration against the predicted σ√(2/π), and confirm that the two-point bound for the Poisson problem understates the truth by a factor of 4.83.
 
 A word on what these checks are not. They are checks of implementation and of finite instances. They do not prove any theorem, and a passing check means the code agrees with the formula on the cases tried, not that the formula is true. Where a proof in this paper has a gap, the gap is stated in the text rather than hidden behind a passing test.
 
