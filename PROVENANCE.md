@@ -132,3 +132,23 @@ Derived ratios. Percentages such as 22.5 and 30.1 are computed from two literals
 Structural counts. The number of theorem labels, the cell count of the companion preprint, and the digits inside the correspondence address are not measurements.
 
 Everything else in the manuscript resolves to a literal in `verify/out/` or `verify/extra/out/`.
+
+## Table names in the manuscript
+
+The manuscript uses descriptive labels; the files carry version tags.
+
+| Label | File |
+|---|---|
+| fibre | `verify/v01_fibre.py` |
+| parity | `verify/v04_parity.py` |
+| figures | `verify/v34_paper_figures.py` |
+| caches | `verify/v35_real_data.py` |
+| uniformity | `verify/extra/v47_uniform_and_geometry.py` |
+| poisson bracket | `verify/extra/v48_poisson_minimax.py` |
+| crossover | `verify/extra/v49b_eta_unknown.py` |
+| additive boundary | `verify/extra/v50c_corollary_and_controls.py` |
+| sharp constant | `verify/extra/v42_lan_sharp.py` |
+| rank-deficient channel | `verify/extra/v45b_singular_fixed.py` |
+| ratio target | `verify/extra/v46b_ratio_fixed.py` |
+| admissibility | `verify/extra/v51_feasible_eta.py` |
+| second order | `verify/extra/v61_second_order_criterion.py` |

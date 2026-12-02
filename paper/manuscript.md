@@ -532,7 +532,7 @@ The theory also says where the family sits. It is the extreme point of the fibre
 
 Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a equal to T-inverse-transpose u and b equal to T-inverse-transpose v. Then the target equals the ratio of a dot q to b dot q, and the delta method gives variance equal to the average of g(x)^2, where g is (a − R b) divided by b dot q. Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
 
-When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudoinverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
+When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
 
 A second caution concerns geometry. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. So "the distribution is on the boundary" does not mean "some coordinate is zero", and an argument that assumes the two are the same will be wrong.
 
@@ -540,7 +540,7 @@ A second caution concerns geometry. The image of the simplex under a deficient c
 
 ## 13. What the checks show
 
-The repository contains twelve scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The first four sit in `verify/` and cover the distribution theory; the rest sit in `verify/extra/` and cover the estimation theory.
+The repository contains twelve scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The file names carry version tags; the table uses descriptive names so that the text stays readable, and PROVENANCE.md gives the correspondence. The first four sit in `verify/` and cover the distribution theory; the rest sit in `verify/extra/` and cover the estimation theory.
 
 <div align="center">
 
@@ -548,17 +548,17 @@ The repository contains twelve scripts and their outputs. Each script writes a m
 <tr style="background:lightgrey"><th>Script</th><th>What it checks</th><th>Checks</th></tr>
 <tr><td>fibre</td><td>binary fibre, closed-form width against linear programming</td><td>63</td></tr>
 <tr><td>parity</td><td>parity family, efficiency factor, noise collapse</td><td>63</td></tr>
-<tr><td>v34_paper_figures</td><td>the two figures of this paper</td><td>10</td></tr>
-<tr><td>v35_real_data</td><td>widths recomputed from three public caches</td><td>12</td></tr>
-<tr><td>v47 (extra)</td><td>uniformity of the local bound, and a channel whose image is not a face</td><td>10</td></tr>
-<tr><td>v48 (extra)</td><td>the bracket for the Poisson minimax problem</td><td>3</td></tr>
-<tr><td>v49b (extra)</td><td>the second-layer variance and its crossover point</td><td>11</td></tr>
-<tr><td>v50c (extra)</td><td>boundary of the additive rule, and two negative controls</td><td>10</td></tr>
-<tr><td>v42 (extra)</td><td>the sharp constant against a prior-averaged lower bound</td><td>12</td></tr>
-<tr><td>v45b (extra)</td><td>a rank-deficient channel: identifiability, and why a pseudo-inverse is not a certificate</td><td>17</td></tr>
-<tr><td>v46b (extra)</td><td>ratio targets after the inverse-channel transform</td><td>11</td></tr>
-<tr><td>v51 (extra)</td><td>what the rate axis means, and admissibility of an assumed rate</td><td>9</td></tr>
-<tr><td>v61 (extra)</td><td>the second-order expansion and the epsilon criterion</td><td>4</td></tr>
+<tr><td>figures</td><td>the two figures of this paper</td><td>10</td></tr>
+<tr><td>caches</td><td>widths recomputed from three public caches</td><td>12</td></tr>
+<tr><td>uniformity</td><td>uniformity of the local bound, and a channel whose image is not a face</td><td>10</td></tr>
+<tr><td>poisson bracket</td><td>the bracket for the Poisson minimax problem</td><td>3</td></tr>
+<tr><td>crossover</td><td>the second-layer variance and its crossover point</td><td>11</td></tr>
+<tr><td>additive boundary</td><td>boundary of the additive rule, and two negative controls</td><td>10</td></tr>
+<tr><td>sharp constant</td><td>the sharp constant against a prior-averaged lower bound</td><td>12</td></tr>
+<tr><td>rank-deficient channel</td><td>a rank-deficient channel: identifiability, and why a pseudo-inverse is not a certificate</td><td>17</td></tr>
+<tr><td>ratio target</td><td>ratio targets after the inverse-channel transform</td><td>11</td></tr>
+<tr><td>admissibility</td><td>what the rate axis means, and admissibility of an assumed rate</td><td>9</td></tr>
+<tr><td>second order</td><td>the second-order expansion and the epsilon criterion</td><td>4</td></tr>
 </table>
 
 </div>
