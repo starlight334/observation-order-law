@@ -1,0 +1,85 @@
+{
+  "script": "v46b",
+  "n_checks": 11,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "A_invertible",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_numerator_identity",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_denominator_identity",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_B_positive",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_g_is_q_centred",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_mc_matches_formula",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_naive_formula_disagrees",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_identity_channel_matches",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "D_naive_is_biased",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "E_log_scale_can_exceed_one",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "E_wald_exceeds_one_before_clipping",
+      "pass_": true,
+      "detail": ""
+    }
+  ],
+  "claims": {
+    "A_col_sum_dev": "0.000000",
+    "A_det": "0.363769",
+    "A_u_p_minus_a_q": "0.000000",
+    "A_v_p_minus_b_q": "0.000000",
+    "B_q_dot_g": "0.000000",
+    "B_R": "0.616644",
+    "B_veff": "0.497008",
+    "B_mc_var": "0.000025",
+    "B_mc_var_times_n": "0.497670",
+    "B_ratio": "1.001332",
+    "B_naive_formula_unscaled": "0.294093",
+    "C_R": "0.337984",
+    "C_closed_form": "0.331904",
+    "C_formula_from_g": "0.331904",
+    "D_true_R": "0.616644",
+    "D_naive_limit": "0.593077",
+    "D_naive_bias": "-0.023568",
+    "D_relative_bias": "0.038219",
+    "E_upper_log_scale": "1.033350",
+    "E_upper_wald": "1.000000"
+  },
+  "extra": {}
+}

@@ -120,3 +120,15 @@ Requires Python 3.9+ and numpy. `scipy` is deliberately not used: the linear
 programs are solved by the bundled two-phase simplex in `simplex.py`, so the
 verification has no dependency that could silently change its answers. Figures are
 drawn with Pillow, not matplotlib, for the same reason.
+
+## Two kinds of number that look unbacked but are not
+
+A checker that scans every numeral will flag three classes that are not data claims.
+
+Settings. Sample sizes such as n equal to 4000 and mv equal to 200 are inputs written into the script, not outputs. They are visible in the source of `v61_second_order_criterion.py`.
+
+Derived ratios. Percentages such as 22.5 and 30.1 are computed from two literals quoted in the same sentence (0.001480 against 0.001909, and 0.001761 against 0.002520). The arithmetic is checked and reported as clean; the percentage itself never appears in a JSON file.
+
+Structural counts. The number of theorem labels, the cell count of the companion preprint, and the digits inside the correspondence address are not measurements.
+
+Everything else in the manuscript resolves to a literal in `verify/out/` or `verify/extra/out/`.

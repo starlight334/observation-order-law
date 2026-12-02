@@ -1,0 +1,101 @@
+{
+  "script": "v42_lan_sharp",
+  "n_checks": 12,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "direction_sum_zero",
+      "pass_": true,
+      "detail": "1'h = -5.551e-17"
+    },
+    {
+      "label": "direction_norm_one",
+      "pass_": true,
+      "detail": "||h||^2_qinv = 1.000000000000"
+    },
+    {
+      "label": "A_kl_ratio_to_half",
+      "pass_": true,
+      "detail": "n*KL at n=10000 is 0.497065034 (target 0.5)"
+    },
+    {
+      "label": "A_kl_monotone_in_n",
+      "pass_": true,
+      "detail": "n*KL: 0.433587, 0.473707, 0.490972, 0.497065"
+    },
+    {
+      "label": "B_lam_mean_near_minus_half",
+      "pass_": true,
+      "detail": "mean -0.484341 vs -0.5"
+    },
+    {
+      "label": "B_lam_var_near_one",
+      "pass_": true,
+      "detail": "var 0.952021 vs 1.0"
+    },
+    {
+      "label": "C_bayes_increasing",
+      "pass_": true,
+      "detail": "Bayes risk rises with prior spread"
+    },
+    {
+      "label": "C_bayes_sup_equals_sharp",
+      "pass_": true,
+      "detail": "sup over priors 0.466665847 vs sigma*sqrt(2/pi) 0.466665848"
+    },
+    {
+      "label": "D_linear_attains",
+      "pass_": true,
+      "detail": "max |risk - sigma*sqrt(2/pi)| over 5 thetas = 0.000682"
+    },
+    {
+      "label": "E_converges_up",
+      "pass_": true,
+      "detail": "sqrt(n)*E|Rhat-R|: 0.460422, 0.463947, 0.467715, 0.473288"
+    },
+    {
+      "label": "E_matches_sharp_at_largest",
+      "pass_": true,
+      "detail": "n=25600 gives 0.473288 vs 0.466666"
+    },
+    {
+      "label": "F_theorem9_loose_by",
+      "pass_": true,
+      "detail": "sharp / Thm9 = 3.191538"
+    }
+  ],
+  "claims": {
+    "sigma2": "0.342083333",
+    "sigma": "0.584878905",
+    "R": "0.100000000",
+    "gauss_abs_const": "0.797884561",
+    "sharp_lower": "0.466665848",
+    "A_kl_n10000": "0.497065034",
+    "A_kl_n10": "0.433586731",
+    "B_lam_mean": "-0.484341",
+    "B_lam_var": "0.952021",
+    "C_bayes_tau1": "0.402824872",
+    "C_bayes_tau100": "0.466657866",
+    "D_risk_mean": "0.466802",
+    "E_sqrtn_abs_n400": "0.460422",
+    "E_sqrtn_abs_n1600": "0.463947",
+    "E_sqrtn_abs_n6400": "0.467715",
+    "E_sqrtn_abs_n25600": "0.473288",
+    "F_ratio_sharp_over_thm9": "3.191538",
+    "F_thm9_constant": "0.146219726",
+    "G_n0_synthetic": "25.000000",
+    "G_pmin_synthetic": "0.100000000",
+    "G_inverse_pmin_synthetic": "10.000",
+    "G_pmin_pathmnist": "0.000557103",
+    "G_inverse_pmin_pathmnist": "1795.000",
+    "G_pmin_crc_val": "0.000139276",
+    "G_inverse_pmin_crc_val": "7180.000",
+    "G_pmin_nct_crc": "0.000444444",
+    "G_inverse_pmin_nct_crc": "2250.000"
+  },
+  "extra": {
+    "G_n_pathmnist": 7180,
+    "G_n_crc_val": 7180,
+    "G_n_nct_crc": 9000
+  }
+}

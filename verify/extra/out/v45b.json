@@ -1,0 +1,119 @@
+{
+  "script": "v45b",
+  "n_checks": 17,
+  "n_failed": 0,
+  "checks": [
+    {
+      "label": "A_is_column_stochastic",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_q_is_distribution",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_row_sums_not_one",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "A_rank_is_r",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_constraint_satisfied",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_identity_matches",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_mc_matches_formula",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_alternatives_checked",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_no_feasible_beats_optimal",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "B_alternatives_are_worse",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_bad_is_not_in_range",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_number_is_finite_says_nothing",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_constraint_violated",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_p2_is_distribution",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "C_same_q_different_R",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "D_both_conventions",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "label": "D_identifiable",
+      "pass_": true,
+      "detail": ""
+    }
+  ],
+  "claims": {
+    "A_col_sum_max_dev": "0.000000",
+    "A_row_sum_max_dev": "0.407201",
+    "A_q_sum": "1.000000",
+    "A_q_min": "0.157794",
+    "A_rank_T": "3.000000",
+    "B_max_residual": "0.000000",
+    "B_veff_formula": "0.011486",
+    "B_lamDlam_minus_R2": "0.011486",
+    "B_mc_var": "0.000001",
+    "B_mc_var_times_n": "0.011133",
+    "B_mc_var_ratio": "0.969279",
+    "B_feasible_alternatives": "300.000000",
+    "B_min_excess_over_optimal": "0.000000",
+    "B_max_excess_over_optimal": "1.382100",
+    "C_T_times_v_max": "0.000000",
+    "C_finite_number": "0.064150",
+    "C_constraint_violation": "0.810437",
+    "C_norm_c": "1.118034",
+    "C_q_gap": "0.000000",
+    "C_R_a": "0.229299",
+    "C_R_b": "0.229914",
+    "D_R": "0.400000",
+    "D_veff": "4.260000",
+    "D_constraint_residual": "0.000000"
+  },
+  "extra": {}
+}

@@ -1,4 +1,4 @@
-# The Observation Order Law: What Lower-Order Reports Can and Cannot Certify
+﻿# The Observation Order Law: What Lower-Order Reports Can and Cannot Certify
 
 Xiaoan Liu<sup>1</sup>, Yuemin Xu<sup>1,\*</sup>
 
@@ -52,7 +52,7 @@ Section 2 says what is already known and what we therefore do not claim. Section
 
 ---
 
-## 2. What is already known, and what we do not claim
+## 2. What is already known
 
 That marginal distributions do not determine the joint distribution is old. Fréchet [1] gave the two-dimensional bounds. Hailperin [2] showed that the best possible bounds on the probability of a Boolean function of events are the values of a linear program. Dobra and Fienberg [3] treat contingency tables under decomposable log-linear models, with cell counts as the object, which is narrower in scope than what follows and a different object. Boros and Prékopa [4] and Kwerel [5] give closed forms for the probability that at least some number of a family of events occurs, given aggregate binomial moments. Manski [6] turns such bounds into the object of statistical inference, which is the frame we adopt.
 
@@ -64,7 +64,7 @@ So what is left?
 
 We claim four things. The general-alphabet order law with unequal sizes, stated as an orthogonal decomposition (Theorem 2). The fibre characterisation at order m − 1 as a single tensor, together with the observation that for non-binary members it is a polytope and not a segment, so that no two-minimum formula carries over (Theorem 3). The pair of estimation results, one for dense targets and one for rare targets, with explicit constants (Theorems 10 and 12). And the efficiency-fragility pairing of Section 10.
 
-We do not claim that sharp bounds are computable in general; Hailperin already knew they are values of linear programs, and we use that. We do not claim a new theory of partial identification; the row-space criterion in Theorem 1 is elementary linear algebra. We do not claim the dimension count as new. And we do not claim that marginals fail to determine joints.
+The scope of the claims is correspondingly narrow, and three of them are inherited. Sharp bounds are values of linear programs, as Hailperin showed, and we use that machinery rather than develop it. The row-space criterion of Theorem 1 is elementary linear algebra. The dimension count belongs to the log-linear literature. What is new is the general-alphabet statement with unequal sizes, the fibre characterisation, and the two estimation results with explicit constants.
 
 ### Relation to the companion preprint
 
@@ -72,7 +72,7 @@ The same authors have a preprint on a routing problem [9]. It asks a different q
 
 The two papers share only the frame. Both treat a finite distribution as partly observed, and both report an interval. Neither is a special case of the other. The preprint's interval is not derived from the order law, and no result here follows from its theorem, because the routing gain is a functional of a two-model table under an extra restriction on the disagreement set, which is not a marginal system of the kind set up in Section 3.
 
-Nothing was reused. The preprint's 36-cell table and its label ladder do not appear here, and Section 13 is computed from a separate cache of four model checkpoints. This paper is not a revision of the preprint.
+Nothing was reused. The preprint's 36-cell table and its label ladder do not appear here, and Section 13 is computed from a separate cache of four model checkpoints. The two papers stand on their own and can be read in either order.
 
 ---
 
@@ -82,7 +82,7 @@ There are m members. Member i takes values in a finite set with d(i) elements, w
 
 <div align="center">
 
-**D = d(1) d(2) ... d(m)**  (1)
+**D = d(1) d(2) ... d(m)** (1)
 
 </div>
 
@@ -94,7 +94,7 @@ Collect the observed numbers into a vector y, and let A^{(r)} be the matrix that
 
 <div align="center">
 
-**N(m,r) = sum over S with |S| ≤ r of the product over i in S of (d(i) − 1)**  (2)
+**N(m,r) = sum over S with |S| ≤ r of the product over i in S of (d(i) − 1)** (2)
 
 </div>
 
@@ -106,7 +106,7 @@ The fibre at y is the set F^{(r)}(y) of distributions that produce the report y.
 
 <div align="center">
 
-**W(y) = max over F^{(r)}(y) of R − min over F^{(r)}(y) of R**  (3)
+**W(y) = max over F^{(r)}(y) of R − min over F^{(r)}(y) of R** (3)
 
 </div>
 
@@ -120,7 +120,7 @@ Write H(i) for the set of vectors u in R^{d(i)} whose entries sum to zero, so th
 
 <div align="center">
 
-**V(S) = tensor product over i in S of H(i), tensored with the product over i not in S of the span of the all-ones vector**  (4)
+**V(S) = tensor product over i in S of H(i), tensored with the product over i not in S of the span of the all-ones vector** (4)
 
 </div>
 
@@ -148,13 +148,13 @@ The kernel of A^{(r)} is the direct sum of V(S) over all S with more than r memb
 
 <div align="center">
 
-**dim ker A^{(r)} = sum over S with |S| > r of the product over i in S of (d(i) − 1)**  (5)
+**dim ker A^{(r)} = sum over S with |S| > r of the product over i in S of (d(i) − 1)** (5)
 
 </div>
 
 <div align="center">
 
-**rank A^{(r)} = N(m,r)**  (6)
+**rank A^{(r)} = N(m,r)** (6)
 
 </div>
 
@@ -176,7 +176,7 @@ Suppose r equals m − 1. Then the kernel is the single space V(S) with S equal 
 
 <div align="center">
 
-**K = product over i of (d(i) − 1)**  (7)
+**K = product over i of (d(i) − 1)** (7)
 
 </div>
 
@@ -184,7 +184,7 @@ Choose an orthonormal basis of that space and arrange it as the columns of a mat
 
 <div align="center">
 
-**p(t) = p0 + B t, with p0 + B t ≥ 0**  (8)
+**p(t) = p0 + B t, with p0 + B t ≥ 0** (8)
 
 </div>
 
@@ -216,7 +216,7 @@ By Theorem 3 the width is a linear program. Define the feasible set of parameter
 
 <div align="center">
 
-**W(y) = max over T(y) of (B-transpose c) dot t − min over T(y) of (B-transpose c) dot t**  (9)
+**W(y) = max over T(y) of (B-transpose c) dot t − min over T(y) of (B-transpose c) dot t** (9)
 
 </div>
 
@@ -260,7 +260,7 @@ Suppose the true pattern is x but we observe a corrupted version. The corruption
 
 <div align="center">
 
-**q = T p**  (10)
+**q = T p** (10)
 
 </div>
 
@@ -278,7 +278,7 @@ The proof is the rank-nullity theorem applied to the composite map. The interest
 
 <div align="center">
 
-**smallest singular value of T on V(S) = product over i in S of the smallest singular value of T(i) on H(i)**  (11)
+**smallest singular value of T on V(S) = product over i in S of the smallest singular value of T(i) on H(i)** (11)
 
 </div>
 
@@ -296,7 +296,7 @@ Let the report be observed with additive error bounded by eta in the supremum no
 
 <div align="center">
 
-**omega(a) = sup of |c dot (p − p')| over pairs with |A(p − p')| at most a**  (12)
+**omega(a) = sup of |c dot (p − p')| over pairs with |A(p − p')| at most a** (12)
 
 </div>
 
@@ -312,7 +312,7 @@ Now suppose the report is estimated from n independent samples, and the target c
 
 <div align="center">
 
-**R = beta dot q, and beta = (T-inverse)-transpose c**  (13)
+**R = beta dot q, and beta = (T-inverse)-transpose c** (13)
 
 </div>
 
@@ -328,7 +328,7 @@ The plug-in estimate is unbiased, its variance is
 
 <div align="center">
 
-**variance = (1/n) times (sum over x of q(x) beta(x)^2 − R^2)**  (14)
+**variance = (1/n) times (sum over x of q(x) beta(x)^2 − R^2)** (14)
 
 </div>
 
@@ -336,7 +336,7 @@ and Hoeffding and Bernstein give the sample sizes needed for a given accuracy an
 
 <div align="center">
 
-**sum over x of q(x) beta(x)^2 − R^2 = product over i of (expected value of beta(i)^2) − R^2**  (15)
+**sum over x of q(x) beta(x)^2 − R^2 = product over i of (expected value of beta(i)^2) − R^2** (15)
 
 </div>
 
@@ -346,7 +346,7 @@ For a binary flip channel with rate e(i), the per-member factor in (15) is
 
 <div align="center">
 
-**amplification(i) = (e(i)^2 + (1 − e(i))^2) / (2 (1 − 2 e(i))^2)**  (16)
+**amplification(i) = (e(i)^2 + (1 − e(i))^2) / (2 (1 − 2 e(i))^2)** (16)
 
 </div>
 
@@ -362,7 +362,7 @@ For absolute loss, with a bounded local neighbourhood,
 
 <div align="center">
 
-**limit as n grows of the square root of n times the minimax risk = sigma times the square root of two over pi**  (17)
+**limit as n grows of the square root of n times the minimax risk = sigma times the square root of two over pi** (17)
 
 </div>
 
@@ -398,7 +398,7 @@ Suppose the target pattern has probability theta over n, with theta bounded. The
 
 <div align="center">
 
-**infimum over estimators of the supremum risk ≥ (theta / 2) times exp(−theta), for theta at most M**  (18)
+**infimum over estimators of the supremum risk ≥ (theta / 2) times exp(−theta), for theta at most M** (18)
 
 </div>
 
@@ -410,7 +410,7 @@ The bound in (18) is a lower bound and nothing more, and it is loose. To see how
 
 <div align="center">
 
-**0.888769 ≤ minimax ≤ 1.025000**  (19)
+**0.888769 ≤ minimax ≤ 1.025000** (19)
 
 </div>
 
@@ -422,7 +422,7 @@ The practical reading is this. A team that wants to certify the probability of a
 
 ## 10. When the noise rates are themselves estimated
 
-Theorems 9 to 12 assume the noise rates are known. In deployment they are estimated on a validation set, so the plug-in rule uses an estimated channel. A second layer of error appears.
+Theorems 9 to 12 assume the noise rates are known. In deployment they are estimated on a validation set, so the plug-in rule uses an estimated channel, and a second layer of error appears.
 
 <div align="center">
 
@@ -430,31 +430,59 @@ Theorems 9 to 12 assume the noise rates are known. In deployment they are estima
 
 </div>
 
-Let the validation set have size mv, and let the estimated rate for member i have variance e(i)(1 − e(i)) over mv. Then to first order
+Two things must be separated. The validation set gives one error vector per validation object, and the covariance of that vector is what enters. It is not the covariance of a latent class. If the error vector has mean e, then
 
 <div align="center">
 
-**total variance = sigma squared over n + g-transpose Sigma g**  (20)
+**V(i, i) = expected value of e(i)(1 − e(i)) + variance of e(i), and V(i, j) = covariance of e(i) and e(j) for i not equal to j** (20)
 
 </div>
 
-where g(i) is the derivative of R with respect to e(i) and Sigma is the diagonal matrix of the rate variances. Both terms are explicit.
+The first piece on the diagonal is the binomial part. Leaving it out is easy and it makes the second term much too small; we did leave it out once and the formula then missed the truth by a factor of two.
 
-One caution belongs here, because it is easy to read the formula the wrong way. The derivative in equation (20) is the sensitivity of the *reported* number to a wrong value of the rate, with the observed distribution held fixed. It is not a path of data-generating models: if the true p is fixed and the channel changes, then q changes but R = c-transpose p does not move at all, so there is nothing to differentiate along. The formula describes what happens when the rate is estimated and plugged in, and it is in that reading that mv enters.
-
-There is a second, tighter reading. If we also ask that the wrong rate still be *admissible* — that is, that the implied distribution be a probability vector — then only part of the range survives. In the two-member all-fail example of Section 13, an unrestricted sweep over assumed rates produces a bias of up to 54.45 times R, but on the admissible part the worst bias is 0.115104, smaller by a factor of 473. The second term does grow faster than the first as the rate approaches one half, but the growth measured on the unrestricted sweep is not a property of any admissible configuration.
-
-Because the two factors differ, the relative size of the terms depends on n and on mv, and there is a crossover. We measured it. With two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200, the first term is 0.000684 and the second is 0.000050, so the second is only 7.36 percent of the first. The simulated total variance is 0.000742 against a prediction of 0.000735. The crossover is at
+With V written that way, and with the audit sample and the validation sample independent, the variance splits exactly:
 
 <div align="center">
 
-**n-star = sigma squared over (g-transpose Sigma g) = 6794.482758**  (21)
+**variance of R-hat = (1 / n) times expected value of beta(eta-hat)-transpose M beta(eta-hat), plus the variance of f(eta-hat)** (21)
+
+</div>
+
+where M = diag(q) − q q-transpose and f(v) = beta(v)-transpose q. This is an identity, not an approximation. Expanding both pieces to second order gives
+
+<div align="center">
+
+**total variance = sigma squared over n + g-transpose V g over mv + D over mv squared + c1 over (n mv)** (22)
+
+</div>
+
+with D equal to half the trace of (H V) squared plus a quarter of the square of the trace of H V, and c1 equal to the trace of J-transpose M J V plus beta-transpose M applied to the expected Hessian of beta. Here g is the gradient of f, H its Hessian, and J the derivative of beta with respect to the rate vector. The first two terms are the formula used in practice; the last two are what it drops.
+
+So the relative shortfall of the first-order formula is the ratio of the two groups:
+
+<div align="center">
+
+**epsilon = (D over mv squared + c1 over (n mv)) / (sigma squared over n + g-transpose V g over mv)** (23)
+
+</div>
+
+Epsilon is computable. The derivatives are evaluated at the estimated rate and V comes from the validation set, so no ground truth is needed. **This replaces a rule about how large mv has to be with a number that can be checked.** Epsilon is a lower bound on the shortfall, because the third-order terms are of the same order with larger constants.
+
+We measured it on the two-member all-fail example, with rates 0.3, n equal to 4000 and mv equal to 200. With the binomial part included, the first-order formula gives 0.001480 against an exact 0.001909 in the independent design, 22.5 percent low, and 0.001761 against 0.002520 in the correlated design, 30.1 percent low. Adding the second-order terms gives 0.001673 and 0.002042, which is 87.6 and 81.0 percent of the exact value. Epsilon is 0.107019 and 0.129176, so it understates the shortfall by roughly a factor of two and never overstates it.
+
+Two cautions belong here. The derivative in the second term is the sensitivity of the reported number to a wrong rate with the observed distribution held fixed. It is not a path of data-generating models: with p fixed, a change of channel moves q but leaves R = c-transpose p untouched, so there is nothing to differentiate along. There is a second reading worth separating. Suppose the assumed rate must also be admissible, so that the implied distribution is a probability vector. Then only part of the range survives. In the same example an unrestricted sweep produces a bias up to 54.45 times R, while on the admissible part the worst bias is 0.115104, smaller by a factor of 473.049774.
+
+There is still a crossover, but it is a statement about the first two terms only. With two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200, the first term is 0.000684 and the second is 0.000050, so the ratio of the second to the first is 0.073589, and the simulated total variance is 0.000742 against a prediction of 0.000735. The two terms are equal when
+
+<div align="center">
+
+**n-star = sigma squared over (g-transpose V g) = 6794.482758** (24)
 
 </div>
 
 and at that point the ratio of total variance to sampling variance alone is 2.080868, as it must be when the two terms are equal.
 
-Two lessons. First, the intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes; the crossover can be thousands of samples away. Second, once n passes n-star, spending more on the audit sample buys almost nothing and the budget should move to the validation set. That is a concrete decision rule, and it comes from the two-term decomposition rather than from a rule of thumb.
+Two lessons. The intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes, and the crossover can be thousands of samples away. And past n-star more audit samples buy almost nothing, so the budget should move to the validation set. Read that rule together with epsilon: when epsilon is not small, buying validation data is the only thing that helps.
 
 ---
 
@@ -464,7 +492,7 @@ Return to binary members and to the all-fail target. Among all distributions wit
 
 <div align="center">
 
-**p(theta; z) = (1 + theta w(z)) / 2^m, with w(z) = (−1) to the power of the number of failed members**  (22)
+**p(theta; z) = (1 + theta w(z)) / 2^m, with w(z) = (−1) to the power of the number of failed members** (25)
 
 </div>
 
@@ -476,7 +504,7 @@ So the report says nothing, and yet the target is estimable. The reason is that 
 
 <div align="center">
 
-**2^m − 1**  (23)
+**2^m − 1** (26)
 
 </div>
 
@@ -512,20 +540,25 @@ A second caution concerns geometry. The image of the simplex under a deficient c
 
 ## 13. What the checks show
 
-The repository contains eight scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The first four sit in `verify/` and cover the distribution theory; the next four sit in `verify/extra/` and cover the estimation theory and two negative controls.
+The repository contains twelve scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The first four sit in `verify/` and cover the distribution theory; the rest sit in `verify/extra/` and cover the estimation theory.
 
 <div align="center">
 
 <table>
-<tr style="background:#EDEDED"><th>Script</th><th>What it checks</th><th>Checks</th></tr>
-<tr><td>v01_fibre</td><td>binary fibre, closed-form width against linear programming</td><td>63</td></tr>
-<tr><td>v04_parity</td><td>parity family, efficiency factor, noise collapse</td><td>63</td></tr>
+<tr style="background:lightgrey"><th>Script</th><th>What it checks</th><th>Checks</th></tr>
+<tr><td>fibre</td><td>binary fibre, closed-form width against linear programming</td><td>63</td></tr>
+<tr><td>parity</td><td>parity family, efficiency factor, noise collapse</td><td>63</td></tr>
 <tr><td>v34_paper_figures</td><td>the two figures of this paper</td><td>10</td></tr>
 <tr><td>v35_real_data</td><td>widths recomputed from three public caches</td><td>12</td></tr>
 <tr><td>v47 (extra)</td><td>uniformity of the local bound, and a channel whose image is not a face</td><td>10</td></tr>
 <tr><td>v48 (extra)</td><td>the bracket for the Poisson minimax problem</td><td>3</td></tr>
 <tr><td>v49b (extra)</td><td>the second-layer variance and its crossover point</td><td>11</td></tr>
 <tr><td>v50c (extra)</td><td>boundary of the additive rule, and two negative controls</td><td>10</td></tr>
+<tr><td>v42 (extra)</td><td>the sharp constant against a prior-averaged lower bound</td><td>12</td></tr>
+<tr><td>v45b (extra)</td><td>a rank-deficient channel: identifiability, and why a pseudo-inverse is not a certificate</td><td>17</td></tr>
+<tr><td>v46b (extra)</td><td>ratio targets after the inverse-channel transform</td><td>11</td></tr>
+<tr><td>v51 (extra)</td><td>what the rate axis means, and admissibility of an assumed rate</td><td>9</td></tr>
+<tr><td>v61 (extra)</td><td>the second-order expansion and the epsilon criterion</td><td>4</td></tr>
 </table>
 
 </div>
@@ -555,7 +588,7 @@ For each collection we formed the sixteen cells of the joint failure pattern, to
 <div align="center">
 
 <table>
-<tr style="background:#EDEDED"><th>Collection</th><th>All-fail rate</th><th>Independent baseline</th><th>Ratio</th><th>Width, order 1</th><th>Width, order 2</th></tr>
+<tr style="background:lightgrey"><th>Collection</th><th>All-fail rate</th><th>Independent baseline</th><th>Ratio</th><th>Width, order 1</th><th>Width, order 2</th></tr>
 <tr><td>patch collection</td><td>0.005292</td><td>0.000007</td><td>784.777497</td><td>0.015599</td><td>0.009331</td></tr>
 <tr><td>colorectal A</td><td>0.005556</td><td>0.000008</td><td>697.130090</td><td>0.013000</td><td>0.007667</td></tr>
 <tr><td>colorectal B</td><td>0.001114</td><td>0.000000</td><td>5277.742429</td><td>0.003621</td><td>0.001811</td></tr>
