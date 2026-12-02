@@ -16,7 +16,7 @@ A team runs m models, or m checks, on the same case. The report gives the failur
 
 The answer takes the same shape whatever the alphabet sizes are. Take a target that is linear in the joint distribution. Three things happen. First, the target is identified exactly when its coefficient vector lies in the row space of the marginal map, so the question is one linear-algebra test and not a bound computation. Second, the joint distribution is not identified unless the highest observed order reaches m, and the dimension of what is missing is a sum of products of (size minus one) over the unobserved orders. Third, at the top observed order m - 1 the missing directions form a single tensor. The fibre is then a polytope, and its dimension is the product of (size minus one). For binary members it shrinks to a line segment along the parity vector, and the width has a closed form.
 
-We then ask what it costs to estimate the target when every member is noisy. Write the target as a linear functional of the observed distribution. The variance is then one number, and the sharp minimax risk for absolute loss is sigma times the square root of two over pi, divided by the square root of n. When the target is rare, meaning its probability is of order one over n, the rate changes to one over n and the cost is governed by a Poisson problem whose exact minimax we bracket numerically.
+We then ask what it costs to estimate the target when every member is noisy. Write the target as a linear functional of the observed distribution. The variance is then one number, and the sharp minimax risk for absolute loss is sigma times the square root of two over pi, divided by the square root of n. When the target is rare, its probability is of order one over n. The rate changes to one over n, and the cost is governed by a Poisson problem whose exact minimax we bracket numerically.
 
 Everything is checked against exact computation, and the checks are reproducible from the files in this repository.
 
@@ -40,7 +40,7 @@ The results come in four groups.
 
 The first is identification. A linear target is identified exactly when its coefficient vector lies in the row space of the marginal map (Theorem 1), and the dimension of the ambiguity is a sum of products (Theorem 2). Both statements hold for any finite alphabets, including alphabets of different sizes. The binary case that motivated the problem is the special case where every size equals two.
 
-The second is geometry. At the top observed order m - 1, the ambiguity is a single tensor direction set, so the fibre is a polytope of dimension equal to the product of (size minus one) over the members (Theorem 3). For binary members that product is one and the fibre is a line segment, with the parity vector as its direction. The width of any linear target is then a linear program over a simplex (Theorem 4), and for a single-cell target the width never is larger than two to the power one minus m, with equality described (Theorem 5). Targets that depend on one member only are identified even when the joint is not (Theorem 6).
+The second is geometry. At the top observed order m - 1, the ambiguity is a single tensor direction set, so the fibre is a polytope of dimension equal to the product of (size minus one) over the members (Theorem 3). For binary members that product is one and the fibre is a line segment, with the parity vector as its direction. The width of any linear target is then a linear program over a simplex (Theorem 4). For a single-cell target the width is never larger than two to the power one minus m, and Theorem 5 describes when equality holds. Targets that depend on one member only are identified even when the joint is not (Theorem 6).
 
 The third is noise. If each member is observed through a channel, the ambiguity disappears exactly when the kernel of the channel meets the kernel of the marginal map trivially (Theorem 7). For product channels the information loss factorises, which is why noise compounds multiplicatively across members. With a small observation error there is a modulus of continuity and a minimax constant of one half (Theorem 8).
 
@@ -48,7 +48,7 @@ The fourth is estimation cost. When the target is a linear functional of the obs
 
 One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2ᵐ - 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
 
-Section 2 says what is already known and what we so do not claim. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches, and Section 14 the limits.
+Section 2 says what is already known. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches, and Section 14 the limits.
 
 ---
 
@@ -68,7 +68,7 @@ The scope of the claims is correspondingly narrow, and three of them are inherit
 
 ### Relation to the companion preprint
 
-The same authors have a preprint on a routing problem [9]. It asks a different question. Two models disagree on some cases, a rule switches from one to the other, and four numbers are on the table: the two error rates, their joint error rate, and the size of the disagreement set. The preprint asks how much of the switch's gain those four numbers can certify.
+The same authors have a preprint on a routing problem [9]. It asks a different question. Two models disagree on some cases, and a rule switches from one to the other. Four numbers are on the table: the two error rates, their joint error rate, and the size of the disagreement set. The preprint asks how much of the switch's gain those four numbers can certify.
 
 The two papers share only the frame. Both treat a finite distribution as partly observed, and both report an interval. Neither is a special case of the other. The preprint's interval does not come from the order law, and no result here follows from its theorem. The routing gain is a functional of a two-model table, with an extra restriction on the disagreement set. That is not a marginal system of the kind set up in Section 3.
 
@@ -134,7 +134,7 @@ The spaces V(S) are mutually orthogonal, and they span everything.
 
 The target R is identified at every report if and only if c lies in the row space of A(r). Equivalently, c is orthogonal to every vector in the kernel of the marginal map.
 
-The proof is two lines. If c is in the row space then R is a fixed linear combination of the report, so it is the same at every point of the fibre. If c is not, choose a vector v in the kernel with cᵀ v ≠ 0, which exists by orthogonal decomposition, and move from any interior point of the fibre a small distance along v in both directions. Both endpoints stay in the fibre while R changes, so R is not identified.
+The proof is two lines. If c is in the row space then R is a fixed linear combination of the report, so it is the same at every point of the fibre. If c is not, choose a vector v in the kernel with cᵀ v ≠ 0; such a vector exists by orthogonal decomposition. Move from any interior point of the fibre a small distance along v in both directions. Both endpoints stay in the fibre while R changes, so R is not identified.
 
 A local version is often what a practitioner needs. Let I(y) be the set of patterns that carry positive mass somewhere in the fibre. Then R is constant on the fibre if and only if the restriction of c to I(y) lies in the row space of the correspondingly restricted marginal map. So a target can be identified at one report and not at another, and the report itself tells us which case we are in.
 
@@ -144,7 +144,7 @@ A local version is often what a practitioner needs. Let I(y) be the set of patte
 
 </div>
 
-The kernel of A(r) is the direct sum of V(S) over all S with more than r members. Consequently
+The kernel of A(r) is the direct sum of V(S) over all S with more than r members. So the dimension is
 
 <div align="center">
 
@@ -196,7 +196,7 @@ for a vector t with K entries, and conversely.
 
 </div>
 
-At order m - 1 the fibre is the image of the polytope defined by the nonnegativity constraints in (8). Its dimension is K. When every member is binary, K equals one, the fibre is a line segment, and its direction is the parity vector, whose entry at pattern x is (-1) to the power of the number of failed members.
+At order m - 1 the fibre is the image of the polytope defined by the nonnegativity constraints in (8). Its dimension is K. When every member is binary, K equals one and the fibre is a line segment. Its direction is the parity vector, whose entry at pattern x is (-1) to the power of the number of failed members.
 
 When some member has more than two values, K is larger than one and the fibre is a genuine polytope, not a segment. In that case there is no formula of the form "the smallest even-weight mass plus the smallest odd-weight mass". We verified this concretely: for two members with three values each, K is four. For two members with sizes three and two, K is two.
 
@@ -234,7 +234,7 @@ Let the target be the probability of one fixed pattern. Then for every r below m
 
 The bound follows by reducing to the binary case. For each member, define the indicator of the event that member i takes its target value. The feasible set of the original problem then injects into the feasible set of the binary problem, which has only m variables. The binary width is two to the power one minus m, so the original width cannot be larger than it.
 
-Reaching the bound needs a construction, not just an inequality: put the mass on the sub-cube of patterns that agree with the target on a chosen subset, and split it uniformly inside each parity class of that sub-cube. Then all proper marginals take their maximum-entropy values while the single-pattern probability moves across the full range.
+Reaching the bound needs a construction, not just an inequality. Put the mass on the sub-cube of patterns that agree with the target on a chosen subset. Split it uniformly inside each parity class of that sub-cube. Then all proper marginals take their maximum-entropy values while the single-pattern probability moves across the full range.
 
 Two cautions. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can be larger than the width of the original problem. The inequality that survives is the one stated.
 
@@ -466,7 +466,7 @@ $$\varepsilon  =  \frac{D/mv^{2}  +  G/(n mv)}{\sigma^{2}/n  +  g^{\top}Vg/mv} \
 
 </div>
 
-The ratio ε is computable. The derivatives are evaluated at the estimated rate and V comes from the validation set, so no ground truth is needed. **This replaces a rule about how large mv has to be with a number that can be checked.** ε is a lower bound on the shortfall, because the third-order terms are of the same order with larger constants.
+The ratio ε is computable. The derivatives are evaluated at the estimated rate and V comes from the validation set, so no ground truth is needed. **This replaces a rule about how large mv has to be with a number that can be checked.** ε is a lower bound on the shortfall. The reason is that the third-order terms are of the same order, with larger constants.
 
 We measured it on the two-member all-fail example, with rates 0.3, n equal to 4000 and mv equal to 200. With the binomial part included, the first-order formula gives 0.001480 against an exact 0.001909 in the independent design, 22.5 percent low, and 0.001761 against 0.002520 in the correlated design, 30.1 percent low. Adding the second-order terms gives 0.001673 and 0.002042, which is 87.6 and 81.0 percent of the exact value. ε is 0.107019 and 0.129176, so it understates the shortfall by roughly a factor of two and never overstates it.
 
