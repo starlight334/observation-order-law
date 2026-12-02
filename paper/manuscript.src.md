@@ -232,9 +232,9 @@ A useful special case: if the coefficient vector c depends on at most r members,
 
 Let the target be the probability of one fixed pattern. Then for every r below m the width is at most two to the power one minus m, and this bound is reached.
 
-The bound follows by reducing to the binary case. For each member define the indicator of the event that member i takes its target value, and observe that the feasible set of the original problem injects into the feasible set of the binary problem, which has only m variables. The binary width is two to the power one minus m, so the original width cannot be larger than it.
+The bound follows by reducing to the binary case. For each member, define the indicator of the event that member i takes its target value. The feasible set of the original problem then injects into the feasible set of the binary problem, which has only m variables. The binary width is two to the power one minus m, so the original width cannot be larger than it.
 
-Attainment needs a construction, not just an inequality: put the mass on the sub-cube of patterns that agree with the target on a chosen subset, and split it uniformly inside each parity class of that sub-cube. Then all proper marginals take their maximum-entropy values while the single-pattern probability moves across the full range.
+Reaching the bound needs a construction, not just an inequality: put the mass on the sub-cube of patterns that agree with the target on a chosen subset, and split it uniformly inside each parity class of that sub-cube. Then all proper marginals take their maximum-entropy values while the single-pattern probability moves across the full range.
 
 Two cautions. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can be larger than the width of the original problem. The inequality that survives is the one stated.
 
@@ -580,7 +580,7 @@ A word on what these checks are not. They are checks of implementation and of fi
 
 ## 14. Public caches
 
-The theory is about distributions. To see what it says about real numbers we used three public caches of predictions: two colorectal collections and one patch collection from a public medical benchmark, each with four frozen models and about seven thousand or nine thousand patches per collection.
+The theory is about distributions. To see what it says about real numbers we used three public caches of predictions. Two are colorectal collections. One is a patch collection from a public medical benchmark. Each has four frozen models, and between them they cover about seven thousand or nine thousand patches.
 
 For each collection we formed the sixteen cells of the joint failure pattern, took the observed report of order r, and computed the sharp width of the all-fail target. The results are in the table. The second column is the empirical all-fail rate. The third is the rate the independent model would give. The ratio in the fourth column is large only because the independent model is wrong, and it is not a ranking of dependence strength.
 
@@ -608,7 +608,7 @@ The second is about the rare regime. Theorem 12 gives a lower bound that is loos
 
 The third is about the model. Everything here assumes the report is exact and the channel is known up to a parametric form. A dynamic extension (Theorem 5) is stated for a known kernel and is not exercised on the caches, because these caches come without a defined transition kernel. Real reports have rounding, selection, and missing cells. The framework can absorb each of these as another layer in the style of Theorem 13, but we have only carried out the layer for noise-rate estimation.
 
-A fourth, less formal limit. The results say what lower-order reports cannot certify. They do not say that a team should collect the full failure vector. That is a cost question, and the answer depends on how many members there are, how noisy each one is, and what the decision is worth. What the results do say is that the marginal value of going from order r to order r plus one is not smooth: for targets that need the top order, all of the value arrives at the last step.
+A fourth, less formal limit. The results say what lower-order reports cannot certify. They do not say that a team should collect the full failure vector. That is a cost question, and the answer depends on how many members there are, how noisy each one is, and what the decision is worth. The results do say one thing. Going from order r to order r plus one is not smooth: for targets that need the top order, all of the value arrives at the last step.
 
 ---
 
