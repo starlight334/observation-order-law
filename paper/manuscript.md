@@ -14,7 +14,7 @@ ORCID: Xiaoan Liu 0009-0009-2516-7476; Yuemin Xu 0009-0000-3779-1772
 
 A team runs m models, or m checks, on the same case. The report gives the failure rate of every single member, every pair, and often every triple. The number the team needs is the chance that all m fail at once. We ask how much the report can say about that number, and we allow each member to take any finite number of values, not just right and wrong.
 
-The answer has a shape that does not depend on the sizes of the member alphabets. For a target that is a linear functional of the joint distribution, three things happen. First, the target is identified exactly when its coefficient vector lies in the row space of the marginal map, so the question is one linear-algebra test and not a bound computation. Second, the joint distribution is not identified unless the highest observed order reaches m, and the dimension of what is missing is a sum of products of (size minus one) over the unobserved orders. Third, at the top observed order m − 1 the missing directions form a single tensor, so the fibre is a polytope whose dimension is the product of (size minus one); for binary members this collapses to a line segment with the parity vector as its direction, and the width has a closed form.
+The answer takes the same shape whatever the alphabet sizes are. Take a target that is linear in the joint distribution. Three things happen. First, the target is identified exactly when its coefficient vector lies in the row space of the marginal map, so the question is one linear-algebra test and not a bound computation. Second, the joint distribution is not identified unless the highest observed order reaches m, and the dimension of what is missing is a sum of products of (size minus one) over the unobserved orders. Third, at the top observed order m - 1 the missing directions form a single tensor, so the fibre is a polytope whose dimension is the product of (size minus one); for binary members this collapses to a line segment with the parity vector as its direction, and the width has a closed form.
 
 We then ask what it costs to estimate the target when every member is noisy. If the target is expressed as a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is sigma times the square root of two over pi, divided by the square root of n. When the target is rare, meaning its probability is of order one over n, the rate changes to one over n and the cost is governed by a Poisson problem whose exact minimax we bracket numerically.
 
@@ -40,13 +40,13 @@ The results come in four groups.
 
 The first is identification. A linear target is identified exactly when its coefficient vector lies in the row space of the marginal map (Theorem 1), and the dimension of the ambiguity is a sum of products (Theorem 2). Both statements hold for any finite alphabets, including alphabets of different sizes. The binary case that motivated the problem is the special case where every size equals two.
 
-The second is geometry. At the top observed order m − 1, the ambiguity is a single tensor direction set, so the fibre is a polytope of dimension equal to the product of (size minus one) over the members (Theorem 3). For binary members that product is one and the fibre is a line segment, with the parity vector as its direction. The width of any linear target is then a linear program over a simplex (Theorem 4), and for a single-cell target the width never exceeds two to the power one minus m, with equality characterised (Theorem 5). Targets that depend on one member only are identified even when the joint is not (Theorem 6).
+The second is geometry. At the top observed order m - 1, the ambiguity is a single tensor direction set, so the fibre is a polytope of dimension equal to the product of (size minus one) over the members (Theorem 3). For binary members that product is one and the fibre is a line segment, with the parity vector as its direction. The width of any linear target is then a linear program over a simplex (Theorem 4), and for a single-cell target the width never exceeds two to the power one minus m, with equality characterised (Theorem 5). Targets that depend on one member only are identified even when the joint is not (Theorem 6).
 
 The third is noise. If each member is observed through a channel, the ambiguity disappears exactly when the kernel of the channel meets the kernel of the marginal map trivially (Theorem 7). For product channels the information loss factorises, which is why noise compounds multiplicatively across members. With a small observation error there is a modulus of continuity and a minimax constant of one half (Theorem 8).
 
 The fourth is estimation cost. When the target is a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is σ√(2/π)/√n (Theorems 9 to 11). When the target is rare the rate changes to 1/n, and the exact minimax for that Poisson problem is bracketed in Theorem 12. When the noise rates themselves are estimated, a second-layer term appears and there is a crossover sample size beyond which it dominates (Theorem 13). A ratio target and a rank-deficient channel close the list (Theorem 14).
 
-One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2ᵐ − 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
+One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2ᵐ - 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
 
 Section 2 says what is already known and what we therefore do not claim. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches, and Section 14 the limits.
 
@@ -62,7 +62,7 @@ The use of Walsh functions to diagonalise the binary marginal map is standard [8
 
 So what is left?
 
-We claim four things. The general-alphabet order law with unequal sizes, stated as an orthogonal decomposition (Theorem 2). The fibre characterisation at order m − 1 as a single tensor, together with the observation that for non-binary members it is a polytope and not a segment, so that no two-minimum formula carries over (Theorem 3). The pair of estimation results, one for dense targets and one for rare targets, with explicit constants (Theorems 10 and 12). And the efficiency-fragility pairing of Section 10.
+We claim four things. The general-alphabet order law with unequal sizes, stated as an orthogonal decomposition (Theorem 2). The fibre characterisation at order m - 1 as a single tensor, together with the observation that for non-binary members it is a polytope and not a segment, so that no two-minimum formula carries over (Theorem 3). The pair of estimation results, one for dense targets and one for rare targets, with explicit constants (Theorems 10 and 12). And the efficiency-fragility pairing of Section 10.
 
 The scope of the claims is correspondingly narrow, and three of them are inherited. Sharp bounds are values of linear programs, as Hailperin showed, and we use that machinery rather than develop it. The row-space criterion of Theorem 1 is elementary linear algebra. The dimension count belongs to the log-linear literature. What is new is the general-alphabet statement with unequal sizes, the fibre characterisation, and the two estimation results with explicit constants.
 
@@ -116,7 +116,7 @@ If W(y) equals zero the target is identified at that report, even though the dis
 
 ## 4. Identification
 
-Write H(i) for the set of vectors u in the d(i)-dimensional space whose entries sum to zero, so that H(i) has dimension d(i) − 1. For a set S of members define
+Write H(i) for the set of vectors u in the d(i)-dimensional space whose entries sum to zero, so that H(i) has dimension d(i) - 1. For a set S of members define
 
 <div align="center">
 
@@ -160,7 +160,7 @@ The kernel of A(r) is the direct sum of V(S) over all S with more than r members
 
 The proof has one idea. A pure tensor that varies on the members of S is killed by every marginal of order at most r exactly when S is not contained in the observed index set, because summing over a member outside S removes that factor. Summing over members inside S does not remove it, so an observed marginal of order at least |S| detects it. Hence ker A(r) is spanned by the pure tensors whose support has more than r members, and these are exactly the V(S) with |S| > r. The dimension then follows from the tensor product structure, and the rank from D minus that dimension.
 
-Two special cases are worth stating. When every member is binary, the product is one and the dimension becomes the sum of binomial coefficients above r, so the rank is the sum up to r, which reproduces the classical count. When every member has d values, the dimension is the sum over k > r of (number of k-subsets) times (d − 1) to the power k.
+Two special cases are worth stating. When every member is binary, the product is one and the dimension becomes the sum of binomial coefficients above r, so the rank is the sum up to r, which reproduces the classical count. When every member has d values, the dimension is the sum over k > r of (number of k-subsets) times (d - 1) to the power k.
 
 Theorem 2 says something a practitioner can use immediately. The report determines the distribution if and only if r reaches m. For every r below m there is a positive-dimensional set of distributions that produces exactly the same report. But Theorem 1 says the target may still be identified. The two statements are not in conflict, and confusing them is the most common error in this area.
 
@@ -172,7 +172,7 @@ This is the practical form. A target like "the average error rate" is a sum of o
 
 ## 5. The fibre at the top observed order
 
-Suppose r equals m − 1. Then the kernel is the single space V(S) with S equal to the full member set, which is the tensor product of all the H(i). Its dimension is
+Suppose r equals m - 1. Then the kernel is the single space V(S) with S equal to the full member set, which is the tensor product of all the H(i). Its dimension is
 
 <div align="center">
 
@@ -196,7 +196,7 @@ for a vector t with K entries, and conversely.
 
 </div>
 
-At order m − 1 the fibre is the image of the polytope defined by the nonnegativity constraints in (8). Its dimension is K. When every member is binary, K equals one, the fibre is a line segment, and its direction is the parity vector, whose entry at pattern x is (−1) to the power of the number of failed members.
+At order m - 1 the fibre is the image of the polytope defined by the nonnegativity constraints in (8). Its dimension is K. When every member is binary, K equals one, the fibre is a line segment, and its direction is the parity vector, whose entry at pattern x is (-1) to the power of the number of failed members.
 
 When some member has more than two values, K exceeds one and the fibre is a genuine polytope, not a segment. In that case there is no formula of the form "the smallest even-weight mass plus the smallest odd-weight mass". We verified this concretely: for two members with three values each, K is four; for two members with sizes three and two, K is two.
 
@@ -404,7 +404,7 @@ Suppose the target pattern has probability θ/n, with θ bounded. Then the count
 
 which is largest at theta equal to one, where it equals one over two e.
 
-The two-point argument uses the pair of hypotheses θ = 0 and θ = θ₁, whose total variation distance is 1 − exp(−θ). For finite n the binomial version replaces exp(−θ) by (1 − θ/n)ⁿ, and the bound must carry the condition that M is at least one, since otherwise the maximum is not attained at θ = 1.
+The two-point argument uses the pair of hypotheses θ = 0 and θ = θ₁, whose total variation distance is 1 - exp(-θ). For finite n the binomial version replaces exp(-θ) by (1 - θ/n)ⁿ, and the bound must carry the condition that M is at least one, since otherwise the maximum is not attained at θ = 1.
 
 The bound in (18) is a lower bound and nothing more, and it is loose. To see how loose, we bracketed the true minimax value on the interval from zero to five, on a grid of two hundred points, with the Poisson family truncated at forty. The lower end is the Bayes risk of the least favourable prior we could find, computed with the exact posterior median as the action; the upper end is the worst-case risk of that same Bayes rule. The bracket is
 
@@ -448,7 +448,7 @@ With V written that way, and with the audit sample and the validation sample ind
 
 </div>
 
-where M = diag(q) − q qᵀ and f(v) = β(v)ᵀq. This is an identity, not an approximation. Expanding both pieces to second order gives
+where M = diag(q) - q qᵀ and f(v) = β(v)ᵀq. This is an identity, not an approximation. Expanding both pieces to second order gives
 
 <div align="center">
 
@@ -498,7 +498,7 @@ Return to binary members and to the all-fail target. Among all distributions wit
 
 for theta strictly between minus one and one.
 
-This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m − 1 is therefore identical for every member of the family, and it carries no information about theta at all. Yet the all-fail rate, which is (1 + (−1)ᵐθ)/2ᵐ, moves freely.
+This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m - 1 is therefore identical for every member of the family, and it carries no information about theta at all. Yet the all-fail rate, which is (1 + (-1)ᵐθ)/2ᵐ, moves freely.
 
 So the report says nothing, and yet the target is estimable. The reason is that the target is a function of the full failure vector, and the parity vector is exactly the direction in which the family moves. Estimating theta by projecting on the parity direction, rather than by counting the all-fail event, reduces the variance by a factor of
 
@@ -510,7 +510,7 @@ So the report says nothing, and yet the target is estimable. The reason is that 
 
 at theta equal to zero, and the same factor appears in the Fisher information. We verified the factor for m from two to six: 3, 7, 15, 31 and 63. The estimator is also the Rao–Blackwell improvement of the naive count [7], since the conditional expectation of the indicator given the parity statistic is a linear function of that statistic.
 
-The fragility is equally sharp. If each label is flipped independently with probability one half, the factor multiplying theta in (22) acquires a multiplier equal to the product over members of one minus twice the flip probability. That product is zero as soon as any single flip probability equals one half. In that case the observed distribution is uniform for every theta, and no amount of data recovers the parameter. This is not a statement that estimation is expensive. It is a statement that the parameter no longer exists.
+The fragility is equally sharp. If each label is flipped independently with probability one half, the factor multiplying theta in (22) acquires a multiplier equal to the product over members of one minus twice the flip probability. That product is zero as soon as any single flip probability equals one half. In that case the observed distribution is uniform for every theta, and no amount of data recovers the parameter. Estimation is not expensive here; the parameter no longer exists.
 
 So the same tensor structure that gives exponential efficiency gives exponential fragility. A team that plans to use the full failure vector to certify an all-fail rate should check the noise level of every member first, because one uninformative member destroys the whole construction.
 
@@ -530,7 +530,7 @@ The theory also says where the family sits. It is the extreme point of the fibre
 
 </div>
 
-Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a = (T⁻¹)ᵀ u and b = (T⁻¹)ᵀ v. Then the target equals aᵀ q / bᵀ q, and the delta method gives variance E[g(x)²]/n, where g = (a − R b)/(bᵀ q). Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
+Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a = (T⁻¹)ᵀ u and b = (T⁻¹)ᵀ v. Then the target equals aᵀ q / bᵀ q, and the delta method gives variance E[g(x)²]/n, where g = (a - R b)/(bᵀ q). Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
 
 When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
 
@@ -571,7 +571,7 @@ The second is a negative control for the variance formula. With two members, an 
 
 The binary width check compares the closed form with an independent linear program at six random distributions for each of three sizes, and the largest discrepancy is below one part in ten to the tenth. For one four-member distribution the widths at orders one, two and three are 0.349781, 0.111652 and 0.042795, and the closed form for the gap gives 0.042794734. For the uniform binary law the widths at orders two to five are 0.5, 0.25, 0.125 and 0.0625, so the halving is exact there; the paper's point is that this halving is a property of the uniform law and not of the problem.
 
-The general-alphabet checks are separate and larger. The rank formula and the kernel dimension are confirmed for seven combinations of member sizes and orders, with the worst gap between the formula and the computed rank equal to zero to machine precision. The fibre at order m − 1 is confirmed to have dimension equal to the product of (size minus one), and the linear program in the parameter space is confirmed to give the same width as the linear program in the probability space.
+The general-alphabet checks are separate and larger. The rank formula and the kernel dimension are confirmed for seven combinations of member sizes and orders, with the worst gap between the formula and the computed rank equal to zero to machine precision. The fibre at order m - 1 is confirmed to have dimension equal to the product of (size minus one), and the linear program in the parameter space is confirmed to give the same width as the linear program in the probability space.
 
 The estimation checks confirm the variance formula against simulation, confirm the sharp constant 0.466665848 for a particular configuration against the predicted σ√(2/π), and confirm that the two-point bound for the Poisson problem understates the truth by a factor of 4.83.
 
