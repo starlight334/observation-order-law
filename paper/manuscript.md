@@ -128,7 +128,9 @@ The spaces V(S) are mutually orthogonal, and they span everything.
 
 <div align="center">
 
-### Theorem 1 (identification)
+### Theorem 1 (identification)  
+
+The proof is in Appendix A.1.
 
 </div>
 
@@ -140,7 +142,9 @@ A local version is often what a practitioner needs. Let I(y) be the set of patte
 
 <div align="center">
 
-### Theorem 2 (order law)
+### Theorem 2 (order law)  
+
+The proof is in Appendix A.2.
 
 </div>
 
@@ -192,7 +196,9 @@ for a vector t with K entries, and conversely.
 
 <div align="center">
 
-### Theorem 3 (shape of the fibre)
+### Theorem 3 (shape of the fibre)  
+
+The proof is in Appendix A.3.
 
 </div>
 
@@ -210,7 +216,9 @@ By Theorem 3 the width is a linear program. Define the feasible set of parameter
 
 <div align="center">
 
-### Theorem 4 (width as a linear program)
+### Theorem 4 (width as a linear program)  
+
+The proof is in Appendix A.4.
 
 </div>
 
@@ -226,7 +234,9 @@ A useful special case: if the coefficient vector c depends on at most r members,
 
 <div align="center">
 
-### Theorem 5 (single-pattern width)
+### Theorem 5 (single-pattern width)  
+
+The proof is in Appendix A.5.
 
 </div>
 
@@ -238,13 +248,15 @@ Reaching the bound needs a construction, not just an inequality. Put the mass on
 
 Two cautions. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can be larger than the width of the original problem. The inequality that survives is the one stated.
 
-![Width of the all-fail target against the observed order](figures/fig1-gap-vs-order.png)
+Figure 1 shows the width of the all-fail target at three orders. ![Width of the all-fail target against the observed order](figures/fig1-gap-vs-order.png)
 
 **Figure 1.** Left: one four-member distribution, width at orders one, two and three. Right: the uniform binary law, where the width halves at every order. The halving on the right is a property of the uniform law, not of the problem.
 
 <div align="center">
 
-### Theorem 6 (additive targets)
+### Theorem 6 (additive targets)  
+
+The proof is in Appendix A.13.
 
 </div>
 
@@ -268,7 +280,9 @@ and the report is A(r) q rather than A(r) p.
 
 <div align="center">
 
-### Theorem 7 (when noise destroys everything)
+### Theorem 7 (when noise destroys everything)  
+
+The proof is in Appendix A.6.
 
 </div>
 
@@ -288,7 +302,9 @@ The binary flip channel is the case where each contrast space has dimension one.
 
 <div align="center">
 
-### Theorem 8 (small observation error)
+### Theorem 8 (small observation error)  
+
+The proof is in Appendix A.7.
 
 </div>
 
@@ -320,7 +336,9 @@ when T is invertible, and more usually beta is any vector satisfying the display
 
 <div align="center">
 
-### Theorem 9 (variance and sample size)
+### Theorem 9 (variance and sample size)  
+
+The proof is in Appendix A.8.
 
 </div>
 
@@ -354,7 +372,9 @@ For small e this is about one plus twice e. We emphasise the factor because a na
 
 <div align="center">
 
-### Theorem 10 (sharp constant)
+### Theorem 10 (sharp constant)  
+
+The proof is in Appendix A.9.
 
 </div>
 
@@ -374,7 +394,9 @@ The step from the one-dimensional problem back to the full experiment is the one
 
 <div align="center">
 
-### Theorem 11 (why the local neighbourhood is needed)
+### Theorem 11 (why the local neighbourhood is needed)  
+
+The proof is in Appendix A.14.
 
 </div>
 
@@ -390,7 +412,9 @@ The previous section assumed the target is dense: beta is bounded and the varian
 
 <div align="center">
 
-### Theorem 12 (rare targets)
+### Theorem 12 (rare targets)  
+
+The proof is in Appendix A.10.
 
 </div>
 
@@ -426,7 +450,9 @@ Theorems 9 to 12 assume the noise rates are known. In deployment they are estima
 
 <div align="center">
 
-### Theorem 13 (second-layer error)
+### Theorem 13 (second-layer error)  
+
+The proof is in Appendix A.11.
 
 </div>
 
@@ -516,7 +542,7 @@ So the same tensor structure that gives exponential efficiency gives exponential
 
 The theory also says where the family sits. It is the extreme point of the fibre in the direction that maximises the target's spread, which is why it is the natural worst case for any procedure that only sees lower-order data. And it is the reason the bound of Theorem 5 is reached: uniform mass inside each parity class is exactly the boundary case.
 
-![Efficiency and fragility of the parity family](figures/fig2-efficiency-fragility.png)
+Figure 2 puts the same two quantities side by side. ![Efficiency and fragility of the parity family](figures/fig2-efficiency-fragility.png)
 
 **Figure 2.** Left: the variance reduction against the number of members. Right: the information factor under symmetric label noise, which reaches zero when any member's flip probability reaches one half.
 
@@ -526,7 +552,9 @@ The theory also says where the family sits. It is the extreme point of the fibre
 
 <div align="center">
 
-### Theorem 14 (ratio targets and deficient channels)
+### Theorem 14 (ratio targets and deficient channels)  
+
+The proof is in Appendix A.12.
 
 </div>
 
@@ -543,6 +571,10 @@ A second caution concerns geometry. The image of the simplex under a deficient c
 The repository contains twelve scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The file names carry version tags. The table uses descriptive names so that the text stays readable, and PROVENANCE.md gives the correspondence. The first four sit in `verify/` and cover the distribution theory. The rest sit in `verify/extra/` and cover the estimation theory.
 
 <div align="center">
+
+Table 1 lists the scripts in the repository and the property each one checks.
+
+**Table 1.** Scripts in the repository and the property each one checks.
 
 <table>
 <tr style="background:lightgrey"><th>Script</th><th>What it checks</th><th>Checks</th></tr>
@@ -583,9 +615,14 @@ A word on what these checks are not. They are checks of implementation and of fi
 
 The theory is about distributions. To see what it says about real numbers we used three public caches of predictions. Two are colorectal collections. One is a patch collection from a public medical benchmark. Each has four frozen models, and between them they cover about seven thousand or nine thousand patches.
 
-For each collection we formed the sixteen cells of the joint failure pattern, took the observed report of order r, and computed the sharp width of the all-fail target. The results are in the table. The second column is the empirical all-fail rate. The third is the rate the independent model would give. The ratio in the fourth column is large only because the independent model is wrong, and it is not a ranking of dependence strength.
+For each collection we formed the sixteen cells of the joint failure pattern, took the observed report of order r, and computed the sharp width of the all-fail target. The results are in Table 2. The second column is the empirical all-fail rate. The third is the rate the independent model would give. The ratio in the fourth column is large only because the independent model is wrong, and it is not a ranking of dependence strength.
 
 <div align="center">
+
+
+<div align="center">
+
+**Table 2.** Sharp widths on the three public prediction caches.
 
 <table>
 <tr style="background:lightgrey"><th>Collection</th><th>All-fail rate</th><th>Independent baseline</th><th>Ratio</th><th>Width, order 1</th><th>Width, order 2</th></tr>
@@ -761,3 +798,11 @@ Substituting p = T⁻¹q in R = uᵀp / vᵀp gives R = aᵀq / bᵀq with a = T
 [9] Liu, X., & Xu, Y. (2026). Certifying routing gain under partial identification: sharp intervals, finite-label audits, and a linear-program lower bound. Preprint.
 
 [10] van der Vaart, A. W. (1998). *Asymptotic Statistics*. Cambridge University Press. https://doi.org/10.1017/CBO9780511802256
+
+### A.13 Theorem 6 (additive targets)
+
+A function of one coordinate is a linear combination of the indicators of that member's patterns, and those indicators are exactly the rows of the first-order marginal map. A sum of such functions is therefore a linear combination of observed rows, so its coefficient vector lies in the row space of the order-one map and hence in the row space of the order-r map for every r at least one. Theorem 1 then applies, and the target is identified. The converse fails: most targets are not additive, and Theorem 3 shows how much room is left when they are not.
+
+### A.14 Theorem 11 (why the local neighbourhood is needed)
+
+The minimax statement compares an estimator with the parameter in a neighbourhood that shrinks like one over the square root of n. A pointwise central limit theorem does not control that supremum, because the estimator and the parameter then move together. Two ingredients fix it: the variance is a continuous function of the observed distribution, and the class of distributions at distance M over the square root of n is compact. Covering that class by a finite net and applying a Bernstein bound on each net point gives, with a union bound, a remainder of order M squared times the squared sup norm of beta over n. The constants are not sharp, but the order is right and the neighbourhood statement follows.
