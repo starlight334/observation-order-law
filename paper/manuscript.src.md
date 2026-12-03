@@ -64,7 +64,7 @@ So what is left?
 
 We claim four things. The general-alphabet order law with unequal sizes, stated as an orthogonal decomposition (Theorem 2). The fibre characterisation at order m - 1 as a single tensor, together with the observation that for non-binary members it is a polytope and not a segment, so that no two-minimum formula carries over (Theorem 3). The pair of estimation results, one for dense targets and one for rare targets, with explicit constants (Theorems 10 and 12). And the efficiency-fragility pairing of Section 10.
 
-The scope of the claims is correspondingly narrow, and three of them are inherited. Sharp bounds are values of linear programs, as Hailperin showed, and we use that machinery rather than develop it. The row-space criterion of Theorem 1 is elementary linear algebra. The dimension count belongs to the log-linear literature. What is new is the general-alphabet statement with unequal sizes, the fibre characterisation, and the two estimation results with explicit constants.
+Three of the results build on known machinery. Sharp bounds are values of linear programs, as Hailperin showed, and we use that machinery rather than develop it. The row-space criterion of Theorem 1 is elementary linear algebra. The dimension count belongs to the log-linear literature. Four results are new: the general-alphabet order law with unequal sizes, the fibre characterisation at order m - 1, and the two estimation results with explicit constants.
 
 ### Relation to the companion preprint
 
@@ -496,7 +496,7 @@ The ratio ε is computable. The derivatives are evaluated at the estimated rate 
 
 We measured it on the two-member all-fail example, with rates 0.3, n equal to 4000 and mv equal to 200. With the binomial part included, the first-order formula gives 0.001480 against an exact 0.001909 in the independent design, 22.5 percent low, and 0.001761 against 0.002520 in the correlated design, 30.1 percent low. Adding the second-order terms gives 0.001673 and 0.002042, which is 87.6 and 81.0 percent of the exact value. ε is 0.107019 and 0.129176, so it understates the shortfall by roughly a factor of two and never overstates it.
 
-Two cautions belong here. The derivative in the second term is the sensitivity of the reported number to a wrong rate with the observed distribution held fixed. It is not a path of data-generating models: with p fixed, a change of channel moves q but leaves R = cᵀ p untouched, so there is nothing to differentiate along. There is a second reading worth separating. Suppose the assumed rate must also be admissible, so that the implied distribution is a probability vector. Then only part of the range survives. In the same example an unrestricted sweep produces a bias up to 54.45 times R, while on the admissible part the worst bias is 0.115104, smaller by a factor of 473.049774.
+The derivative in the second term is the sensitivity of the reported number to a wrong rate with the observed distribution held fixed. It is not a path of data-generating models: with p fixed, a change of channel moves q but leaves R = cᵀ p untouched, so there is nothing to differentiate along. A second use of the rate is sharper. Suppose the assumed rate must also be admissible, so that the implied distribution is a probability vector. Then only part of the range survives. In the same example an unrestricted sweep produces a bias up to 54.45 times R, while on the admissible part the worst bias is 0.115104, smaller by a factor of 473.049774.
 
 There is still a crossover, but it is a statement about the first two terms only. Take two members, rates 0.10 and 0.20, the all-fail target, n equal to 500 and mv equal to 200. The first term is 0.000684 and the second is 0.000050, so the second is 0.073589 of the first. The simulated total variance is 0.000742, against a prediction of 0.000735. The two terms are equal when
 
@@ -562,7 +562,7 @@ Suppose the target is a ratio of two linear functionals, as happens for a condit
 
 When the channel is rank deficient, the adequate object is not the Moore-Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
 
-A second caution concerns geometry. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. On such an image, being on the boundary and having a zero coordinate are two different things, and the tangent cone is the object that carries the local information.
+The geometry of the image carries a second consequence. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. On such an image, being on the boundary and having a zero coordinate are two different things, and the tangent cone is the object that carries the local information.
 
 ---
 
@@ -606,7 +606,7 @@ The general-alphabet checks are separate and larger. The rank formula and the ke
 
 The estimation checks confirm three things. The variance formula matches simulation. The sharp constant 0.466665848 matches the predicted σ√(2/π) for one configuration. The two-point bound for the Poisson problem understates the truth by a factor of 4.83.
 
-A word on what these checks are not. They are checks of implementation and of finite instances. They do not prove any theorem, and a passing check means the code agrees with the formula on the cases tried, not that the formula is true. Where a proof in this paper has a gap, the gap is stated in the text rather than hidden behind a passing test.
+The checks test implementation on finite instances. A proof rests on the argument in the text; a check that passes says the code and the formula agree on the cases tried. Where the argument has a gap, the text says so at that point.
 
 ---
 
