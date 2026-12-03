@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this theory or its verification harness, please cite it as below."
-title: "The Observation Order Law: How Much Shared-Failure Risk Lower-Order Statistics Can Hide"
+title: "Marginal Data Cannot Certify High-Order Failure: Sharp Bounds, an Order Law, and the Cost of Estimation"
 abstract: >-
   For a joint distribution over m binary members, observing every group rate of
   order at most r < m does not identify the probability that all members fail.

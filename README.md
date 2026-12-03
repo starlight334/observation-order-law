@@ -1,4 +1,4 @@
-# The Observation Order Law
+# Marginal Data Cannot Certify High-Order Failure: Sharp Bounds, an Order Law, and the Cost of Estimation
 
 Code and data for a paper on what lower-order reports can and cannot certify about
 shared failure, when each member may take any finite number of values.

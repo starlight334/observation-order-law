@@ -1,4 +1,4 @@
-# The Observation Order Law: What Lower-Order Reports Can and Cannot Certify
+# Marginal Data Cannot Certify High-Order Failure: Sharp Bounds, an Order Law, and the Cost of Estimation
 
 Xiaoan Liu<sup>1</sup>, Yuemin Xu<sup>1,\*</sup>
 
