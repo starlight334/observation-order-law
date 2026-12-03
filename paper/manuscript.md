@@ -508,7 +508,7 @@ So the report says nothing, and yet the target is estimable. The reason is that 
 
 </div>
 
-at theta equal to zero, and the same factor appears in the Fisher information. We verified the factor for m from two to six: 3, 7, 15, 31 and 63. The estimator is also the Rao–Blackwell improvement of the naive count [7], since the conditional expectation of the indicator given the parity statistic is a linear function of that statistic.
+at theta equal to zero, and the same factor appears in the Fisher information. We verified the factor for m from two to six: 3, 7, 15, 31 and 63. The estimator is also the Rao-Blackwell improvement of the naive count [7], since the conditional expectation of the indicator given the parity statistic is a linear function of that statistic.
 
 The fragility is equally sharp. If each label is flipped independently with probability one half, the factor multiplying theta in (22) acquires a multiplier equal to the product over members of one minus twice the flip probability. That product is zero as soon as any single flip probability equals one half. In that case the observed distribution is uniform for every theta, and no amount of data recovers the parameter. Estimation is not expensive here. The parameter no longer exists.
 
@@ -532,7 +532,7 @@ The theory also says where the family sits. It is the extreme point of the fibre
 
 Suppose the target is a ratio of two linear functionals, as happens for a conditional error rate. Write the numerator and denominator coefficient vectors as u and v, and set a = (T⁻¹)ᵀ u and b = (T⁻¹)ᵀ v. Then the target equals aᵀ q / bᵀ q, and the delta method gives variance E[g(x)²]/n, where g = (a - R b)/(bᵀ q). Using u and v directly instead of a and b estimates a different quantity whenever the channel is not the identity, and the error is first order in the channel's departure from the identity.
 
-When the channel is rank deficient, the adequate object is not the Moore–Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
+When the channel is rank deficient, the adequate object is not the Moore-Penrose inverse alone. A finite pseudo-inverse exists for every coefficient vector, so the finiteness of the quadratic form is not a certificate of anything. The correct test is prior: the coefficient vector must lie in the range of the transpose of the channel, so that the constraint set is nonempty. Only then does the quadratic form equal the variance of an estimator. We verified that the constraint is violated, with residual 0.810437, in a case where the quadratic form still takes a finite positive value.
 
 A second caution concerns geometry. The image of the simplex under a deficient channel is a polytope inside the simplex, and it need not be a face of the simplex. We give an explicit example: a three-by-three channel of rank two whose image is the segment between two points, one of which is a vertex of that segment with all coordinates strictly positive. At that point the tangent cone is a half line, not a linear space. On such an image, being on the boundary and having a zero coordinate are two different things, and the tangent cone is the object that carries the local information.
 
@@ -630,22 +630,22 @@ A fourth, less formal limit. The results say what lower-order reports cannot cer
 
 ## References
 
-[1] Fréchet, M. (1951). Sur les tableaux de corrélation dont les marges sont données. *Annales de l'Université de Lyon, Section A*, 3e série, 14, 53–77.
+[1] Fréchet, M. (1951). Sur les tableaux de corrélation dont les marges sont données. *Annales de l'Université de Lyon, Section A*, 3e série, 14, 53–77. No DOI was assigned to this article.
 
-[2] Hailperin, T. (1965). Best possible inequalities for the probability of a logical function of events. *American Mathematical Monthly*, 72(4), 343–359.
+[2] Hailperin, T. (1965). Best possible inequalities for the probability of a logical function of events. *American Mathematical Monthly*, 72(4), 343–359. https://doi.org/10.1080/00029890.1965.11970533
 
 [3] Dobra, A., & Fienberg, S. E. (2000). Bounds for cell entries in contingency tables given marginal totals and decomposable graphs. *Proceedings of the National Academy of Sciences*, 97(22), 11885–11892. https://doi.org/10.1073/pnas.97.22.11885
 
-[4] Boros, E., & Prékopa, A. (1989). Closed form two-sided bounds for probabilities that at least r and exactly r out of n events occur. *Mathematics of Operations Research*, 14(2), 317–342.
+[4] Boros, E., & Prékopa, A. (1989). Closed form two-sided bounds for probabilities that at least r and exactly r out of n events occur. *Mathematics of Operations Research*, 14(2), 317–342. https://doi.org/10.1287/moor.14.2.317
 
-[5] Kwerel, S. M. (1975). Most stringent bounds on aggregated probabilities of partially specified dependent probability systems. *Advances in Applied Probability*, 7(2), 431–448. https://doi.org/10.1017/S000186780004605X
+[5] Kwerel, S. M. (1975). Most stringent bounds on aggregated probabilities of partially specified dependent probability systems. *Journal of the American Statistical Association*, 70(350), 472–479. https://doi.org/10.1080/01621459.1975.10479893
 
 [6] Manski, C. F. (2003). *Partial Identification of Probability Distributions*. Springer. https://doi.org/10.1007/b97478
 
-[7] Lehmann, E. L., & Casella, G. (1998). *Theory of Point Estimation* (2nd ed.). Springer.
+[7] Lehmann, E. L., & Casella, G. (1998). *Theory of Point Estimation* (2nd ed.). Springer. ISBN 978-0-387-98502-2.
 
-[8] Walsh, J. L. (1923). A closed set of normal orthogonal functions. *American Journal of Mathematics*, 45(1), 5–24.
+[8] Walsh, J. L. (1923). A closed set of normal orthogonal functions. *American Journal of Mathematics*, 45(1), 5–24. https://doi.org/10.2307/2387224
 
 [9] Liu, X., & Xu, Y. (2026). Certifying routing gain under partial identification: sharp intervals, finite-label audits, and a linear-program lower bound. Preprint.
 
-[10] van der Vaart, A. W. (1998). *Asymptotic Statistics*. Cambridge University Press.
+[10] van der Vaart, A. W. (1998). *Asymptotic Statistics*. Cambridge University Press. https://doi.org/10.1017/CBO9780511802256
