@@ -1,3 +1,5 @@
+The paper is archived at https://doi.org/10.5281/zenodo.24782905 (CC BY 4.0, v1.0.0, published 2026-12-03).
+
 ﻿# Provenance
 
 Every number quoted in the manuscript and in this repository traces to a signed

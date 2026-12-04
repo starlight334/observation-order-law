@@ -2,20 +2,26 @@ cff-version: 1.2.0
 message: "If you use this theory or its verification harness, please cite it as below."
 title: "Marginal Data Cannot Certify High-Order Failure: Sharp Bounds, an Order Law, and the Cost of Estimation"
 abstract: >-
-  For a joint distribution over m binary members, observing every group rate of
-  order at most r < m does not identify the probability that all members fail.
-  This paper quantifies the ambiguity. The consistent distributions form a fibre
-  whose dimension is 2^m minus the number of observed rates; at r = m - 1 the
-  fibre is a line segment in the direction of the parity vector, and the sharp
-  width of the risk interval equals the rarest even-weight pattern probability
-  plus the rarest odd-weight pattern probability. The width never exceeds
-  2^(1-m) and is the same at every point of the fibre, so it can be computed from
-  the report alone. Neither time, nor sample size, nor adaptivity reduces it. A
-  companion family is analysed in which every proper group rate is uniform while
-  the all-fail probability varies; estimating that probability from the full
-  failure vector is 2^m - 1 times more efficient there than counting the event
-  directly, and the same structure collapses completely when one member's label is
-  flipped with probability one half.
+  A team runs m models or checks on the same case and reports the failure rate of
+  every single member, every pair, and often every triple. The number the team
+  needs is the chance that all m fail at once. This paper asks how much such a
+  report can say about that number when each member may take any finite number of
+  values. Three things hold for a target that is linear in the joint distribution.
+  The target is identified exactly when its coefficient vector lies in the row
+  space of the marginal map, so identification is a linear-algebra test and not a
+  bound computation. The joint distribution is not identified unless the highest
+  observed order reaches m, and the dimension of what is missing is a sum of
+  products of (size minus one) over the unobserved orders. At the top observed
+  order m - 1 the missing directions form a single tensor, so the fibre is a
+  polytope whose dimension is the product of (size minus one); for binary members
+  this collapses to a line segment along the parity vector and the width has a
+  closed form. The cost of estimation is then analysed. When the target is a
+  linear functional of the observed distribution the variance is one number, and
+  the sharp minimax risk for absolute loss is sigma times the square root of two
+  over pi, divided by the square root of n. For a rare target, meaning a
+  probability of order one over n, the rate changes to one over n and the cost is
+  governed by a Poisson problem whose exact minimax value is bracketed
+  numerically. Every claim is checked against exact computation.
 authors:
   - family-names: "Liu"
     given-names: "Xiaoan"
@@ -26,15 +32,16 @@ authors:
     orcid: "https://orcid.org/0009-0000-3779-1772"
     affiliation: "School of Basic Medical Sciences, Gansu Medical College, Pingliang, Gansu, China"
 version: "1.0.0"
-date-released: "2026-11-29"
+doi: 10.5281/zenodo.24782905
+url: "https://zenodo.org/records/24782905"
+repository-code: "https://github.com/starlight334/observation-order-law"
+date-released: "2026-12-03"
 license: MIT
 type: software
 keywords:
   - partial identification
-  - higher-order interactions
-  - parity
-  - Walsh functions
+  - higher-order interaction
+  - tensor decomposition
   - sharp bounds
-  - identifiability
-  - linear programming
+  - minimax risk
   - shared failure
