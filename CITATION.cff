@@ -31,9 +31,9 @@ authors:
     given-names: "Yuemin"
     orcid: "https://orcid.org/0009-0000-3779-1772"
     affiliation: "School of Basic Medical Sciences, Gansu Medical College, Pingliang, Gansu, China"
-version: "1.0.0"
-doi: 10.5281/zenodo.24782905
-url: "https://zenodo.org/records/24782905"
+version: "1.1.0"
+doi: 10.5281/zenodo.24822073
+url: "https://zenodo.org/records/24822073"
 repository-code: "https://github.com/starlight334/observation-order-law"
 date-released: "2026-12-03"
 license: MIT

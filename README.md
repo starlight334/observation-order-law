@@ -3,7 +3,7 @@
 Code and data for a paper on what lower-order reports can and cannot certify about
 shared failure, when each member may take any finite number of values.
 
-The paper is archived at DOI [10.5281/zenodo.24782905](https://doi.org/10.5281/zenodo.24782905)
+The paper is archived at DOI [10.5281/zenodo.24822073](https://doi.org/10.5281/zenodo.24822073) (all versions: [10.5281/zenodo.24782904](https://doi.org/10.5281/zenodo.24782904))
 (CC BY 4.0). The code in this repository is MIT.
 
 ## What is here
