@@ -178,7 +178,7 @@ The proof is in Appendix A.4.
 
 **W(y) = max over t ∈ T(y) of (Bᵀ c)ᵀ t − min over t ∈ T(y) of (Bᵀ c)ᵀ t**  (9)
 
-The inner products can be computed once and stored, so the cost of the width is the cost of one linear program with K variables and D constraints. This is what the accompanying code does.
+The inner products can be computed once and stored, so the cost of the width is the cost of one linear program with K variables and D constraints. The accompanying code does exactly this.
 
 A useful special case: if the coefficient vector c depends on at most r members, then by Corollary 1 the width is zero, and the linear program in (9) returns a constant objective.
 
@@ -362,7 +362,7 @@ There is still a crossover, but it is a statement about the first two terms only
 
 and at that point the ratio of total variance to sampling variance alone is 2.080868, as it must be when the two terms are equal.
 
-Two lessons. The intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes, and the crossover can be thousands of samples away. And past n† more audit samples buy almost nothing, so the budget should move to the validation set. Read that rule together with ε: when ε is not small, buying validation data is the only thing that helps.
+Two consequences follow. The intuition that estimating the noise rate immediately dominates is wrong at moderate sample sizes, and the crossover can be thousands of samples away. Past n† more audit samples buy almost nothing, so the budget belongs in the validation set, and the same rule read against ε says that when ε is not small, validation data is the only purchase that helps.
 
 ---
 
@@ -374,7 +374,7 @@ Return to binary members and to the all-fail target. Fix the all-fail rate. Amon
 
 for theta strictly between minus one and one.
 
-This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m - 1 is so identical for every member of the family, and it carries no information about theta at all. Yet the all-fail rate, which is (1 + (-1)ᵐθ)/2ᵐ, moves freely.
+This family has a property that looks impossible at first. Every proper marginal is exactly uniform, for every value of theta. The report of order m - 1 is identical for every member of the family, so it carries no information about theta at all. Yet the all-fail rate, which is (1 + (-1)ᵐθ)/2ᵐ, moves freely.
 
 So the report says nothing, and yet the target is estimable. The reason is that the target is a function of the full failure vector, and the parity vector is exactly the direction in which the family moves. Estimating theta by projecting on the parity direction, rather than by counting the all-fail event, reduces the variance by a factor of
 
@@ -410,7 +410,7 @@ The geometry of the image carries a second consequence. The image of the simplex
 
 ## 13. What the checks show
 
-The repository contains twelve scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. The file names carry version tags. The table uses descriptive names so that the text stays readable, and PROVENANCE.md gives the correspondence. The first four sit in `verify/` and cover the distribution theory. The rest sit in `verify/extra/` and cover the estimation theory.
+The repository contains twelve scripts and their outputs. Each script writes a machine-readable file, and every number quoted in this paper appears in one of those files. Table 1 uses descriptive names; PROVENANCE.md maps each row to the file name, which carries a version tag. The first four sit in `verify/` and cover the distribution theory. The rest sit in `verify/extra/` and cover the estimation theory.
 
 Table 1 lists the scripts in the repository and the property each one checks.
 
@@ -437,9 +437,9 @@ Two of the checks are worth describing because they show where a condition bites
 
 The first is the boundary of the additive rule. For three binary members the target "the sum of the three pairwise both-fail indicators" is a sum of two-member functions. At order two its width is zero, as Corollary 1 predicts. At order one the width is 0.940000. The same holds with three-valued members: a target on one member has width zero at order one, while the target on one specific pair of values has width 0.360000. So the rule is exactly as sharp as stated, and dropping one order loses everything.
 
-The second is a negative control for the variance formula. With two members, an identity channel and the all-fail target, the factorised formula gives 0.187500 when the observed members are independent, which matches the exact variance 0.187500. When the members are correlated, with the same marginals, the exact variance is 0.240000 while the factorised formula gives 0.090000. The proviso in Theorem 9 is so not decoration.
+The second is a negative control for the variance formula. With two members, an identity channel and the all-fail target, the factorised formula gives 0.187500 when the observed members are independent, which matches the exact variance 0.187500. When the members are correlated, with the same marginals, the exact variance is 0.240000 while the factorised formula gives 0.090000. The proviso in Theorem 9 is not decoration.
 
-The binary width check compares the closed form with an independent linear program at six random distributions for each of three sizes, and the largest discrepancy is below one part in ten to the tenth. For one four-member distribution the widths at orders one, two and three are 0.349781, 0.111652 and 0.042795, and the closed form for the gap gives 0.042794734. For the uniform binary law the widths at orders two to five are 0.5, 0.25, 0.125 and 0.0625, so the halving is exact there. The paper's point is that this halving is a property of the uniform law and not of the problem.
+The binary width check compares the closed form with an independent linear program at six random distributions for each of three sizes, and the largest discrepancy is below one part in ten to the tenth. For one four-member distribution the widths at orders one, two and three are 0.349781, 0.111652 and 0.042795, and the closed form for the gap gives 0.042794734. For the uniform binary law the widths at orders two to five are 0.5, 0.25, 0.125 and 0.0625, so the halving is exact there. The point is that this halving is a property of the uniform law and not of the problem.
 
 The general-alphabet checks are separate and larger. The rank formula and the kernel dimension are confirmed for seven combinations of member sizes and orders, with the worst gap between the formula and the computed rank equal to zero to machine precision. At order m - 1 the fibre is confirmed to have dimension equal to the product of (size minus one). The linear program in the parameter space is confirmed to give the same width as the linear program in the probability space.
 
@@ -496,7 +496,7 @@ Table 3 gives the ratio at four sample sizes.
 
 **What a team gets.** The construction returns two numbers and their ratio, and the ratio says which constraint binds. On two of the medical cohorts the gap already exceeds the noise at the full sample size, with ratios 1.237 and 1.373. On the third it is 0.555 and rising with every added case, so more data will separate them; the slope of that rise is the quantity to monitor. All of this comes from order-two reports alone, with no joint outcome ever observed. The gap is therefore measurable before a collection begins, which is exactly when the decision about how many cases to collect is made.
 
-**Reproduction.** The eight scripts behind Table 3 are in the verification directory, and `PROVENANCE.md` lists, for each of them, the sealed source, the signed run and the numeric claim. Every number in Table 3 was read back from the run output rather than typed from memory.
+**Reproduction.** The eight scripts behind Table 3 are in the verification directory, and `PROVENANCE.md` records for each of them its input, its run and the claim it supports. Running them regenerates every entry of the table.
 
 ---
 
