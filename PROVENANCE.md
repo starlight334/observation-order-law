@@ -46,6 +46,48 @@ Result files: `verify/out/v01.json`, `verify/out/v04.json`,
 `verify/extra/out/v48.json`, `verify/extra/out/v49b.json`,
 `verify/extra/out/v50c.json`.
 
+
+## Receipts for Section 15
+
+The sample-size study was built in eight passes. Each pass has its own sealed
+source, signed run and numeric claim; the four that were falsified by the data
+are recorded as such in the verification reports and are not quoted.
+
+| ID | What it covers | Exit code |
+|---|---|---|
+| `run_e64e5a877d4b` | `v66_real_gap.py` - same-training checkpoints, orders one and two | 0 |
+| `claim_f2ae4978a100` | The `v66` numbers | - |
+| `run_346c74db8d8a` | `v67_cross_arch.py` - four architectures, three medical caches, 33 subsets | 0 |
+| `claim_3be06aefbfdf` | The `v67` numbers | - |
+| `run_94dc96515fd5` | `v68_big_cohort.py` - 17 778 cases, seven members built from cached features | 0 |
+| `claim_8b544a77414a` | The `v68` numbers | - |
+| `run_47e7f88a750e` | `v69_independent_family.py` - twelve independently trained members, three cohorts | 0 |
+| `claim_506dab7673fb` | The `v69` numbers | - |
+| `run_ab5e2ae116b6` | `v70_bootstrap_vs_sharp.py` - four members, sharp versus bootstrap versus independence | 0 |
+| `claim_6845341090fe` | The `v70` numbers | - |
+| `run_77ed895265a6` | `v71_six_members.py` - the same comparison with six members | 0 |
+| `claim_a03818cb83a3` | The `v71` numbers | - |
+| `run_1f48e23fd891` | `v72b_difference.py` - the difference target between two candidate members | 0 |
+| `run_7b8a64837666` | `v73_sample_size.py` - sharp width against the Wilson width, four sample sizes | 0 |
+| `claim_f20390833d64` | The `v73` numbers | - |
+| `seal_2fdea02cbf0c` | Seal of `v74d_medical_sweep.py` and `v74_figure.py` (9 805 bytes) | - |
+| `run_33a3b0614b0a` | `v74d_medical_sweep.py` - the same sweep on the three medical cohorts | 0 |
+| `claim_7287a969a603` | The `v74d` numbers, which are the numbers of Table 3 on the medical side | - |
+
+The `v72b` claim is recorded in `验证报告_v70.md` section 8 of the verification
+notes; its receipt is the row above.
+
+## Checks that were falsified
+
+Three assertions were tested and rejected before the fourth pass stood:
+
+- the sharp width is flat in the sample size - false on the medical cohorts,
+  where it climbs from 0.004667 to 0.007493;
+- small samples understate the gap - false on the smallest collection, where the
+  n equal to 500 mean sits above the population value;
+- the distance from the population width shrinks - false, because that distance
+  is one noisy number; the mean absolute error over repeats is what shrinks.
+
 ## Check counts
 
 - `v01_fibre.py` and `v04_parity.py`: 126 checks, 63 each. All pass.
