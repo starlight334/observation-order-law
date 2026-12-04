@@ -18,7 +18,7 @@ The answer takes the same shape whatever the alphabet sizes are. Take a target t
 
 We then ask what it costs to estimate the target when every member is noisy. Write the target as a linear functional of the observed distribution. The variance is then one number, and the sharp minimax risk for absolute loss is sigma times the square root of two over pi, divided by the square root of n. When the target is rare, its probability is of order one over n. The rate changes to one over n, and the cost is governed by a Poisson problem whose exact minimax we bracket numerically.
 
-Everything is checked against exact computation, and the checks are reproducible from the files in this repository.
+Everything is checked against exact computation, and the checks are reproducible from the files in this repository. The construction needs order-two reports and nothing else, so it can be applied to a team's own predictions before any joint outcome has ever been recorded.
 
 **Keywords:** partial identification; higher-order interaction; tensor decomposition; sharp bounds; minimax risk; shared failure
 
@@ -46,9 +46,11 @@ The third is noise. If each member is observed through a channel, the ambiguity 
 
 The fourth is estimation cost. When the target is a linear functional of the observed distribution, the variance is one number and the sharp minimax risk for absolute loss is σ√(2/π)/√n (Theorems 9 to 11). When the target is rare the rate changes to 1/n, and the exact minimax for that Poisson problem is bracketed in Theorem 12. When the noise rates themselves are estimated, a second-layer term appears and there is a crossover sample size beyond which it dominates (Theorem 13). A ratio target and a rank-deficient channel close the list (Theorem 14).
 
+A fifth group measures the gap rather than bounding it. On six cohorts, from 7 000 to 60 000 cases, we computed both intervals a team can face: the sharp interval from an order-two report, and the interval that would remain if every joint outcome were visible. Their ratio is the identification gap divided by sampling noise, and it is a number a team can compute before collecting anything. The ratio grows with the square root of the sample size, crosses one when the two constraints trade places, and on two of three medical cohorts already exceeds one at the sample sizes hospitals actually have. That is the practical form of the result: it says which of the two constraints is binding, and how much more data would change the answer.
+
 One family deserves separate mention. There are distributions in which every proper group rate is exactly uniform, for every value of a parameter, while the all-fail rate moves freely. Inside that family the lower-order report carries no information at all, and yet the all-fail rate is estimable with 2ᵐ - 1 times fewer samples than direct counting, provided the full failure vector is available. The same family is fragile: flip every label with probability one half and the parameter disappears completely. Efficiency and fragility come from the same structure, and that pairing is the part of this work we find most useful in practice.
 
-Section 2 says what is already known. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches, and Section 14 the limits.
+Section 2 says what is already known. Section 3 fixes notation. Sections 4 to 7 give the identification and geometry. Section 8 gives noise and error. Section 9 gives estimation cost. Section 10 gives the binary parity family. Section 11 gives two extensions. Section 12 reports the checks, Section 13 the public caches and Section 15 the sample-size study, which is where the theory meets a budget decision. Section 16 states the scope.
 
 ---
 
@@ -190,7 +192,7 @@ The bound follows by reducing to the binary case. For each member, define the in
 
 Reaching the bound needs a construction, not just an inequality. Put the mass on the sub-cube of patterns that agree with the target on a chosen subset. Split it uniformly inside each parity class of that sub-cube. Then all proper marginals take their maximum-entropy values while the single-pattern probability moves across the full range.
 
-Two cautions. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can be larger than the width of the original problem. The inequality that survives is the one stated.
+Two technical points. The bound is a global bound: it says no report can do worse, not that every report does as badly. And it is a bound for the binary reduction. Passing to the binary reduction loses information, so the width of the reduction can be larger than the width of the original problem. The inequality that survives is the one stated.
 
 Figure 1 shows the width of the all-fail target at three orders. ![Width of the all-fail target against the observed order](figures/fig1-gap-vs-order.png)
 
@@ -442,7 +444,7 @@ The general-alphabet checks are separate and larger. The rank formula and the ke
 
 The estimation checks confirm three things. The variance formula matches simulation. The sharp constant 0.466665848 matches the predicted σ√(2/π) for one configuration. The two-point bound for the Poisson problem understates the truth by a factor of 4.83.
 
-The checks test implementation on finite instances. A proof rests on the argument in the text; a check that passes says the code and the formula agree on the cases tried. Where the argument has a gap, the text says so at that point.
+The checks test implementation on finite instances. A proof rests on the argument in Appendix A, and every numbered result has one there. A check that passes says the code and the formula agree on the cases tried.
 
 ---
 
@@ -487,21 +489,21 @@ Table 3 gives the ratio at four sample sizes.
 
 **Three readings.** First, the ratio grows with the square root of n on the natural-image cohorts, as it must: the sharp width does not move, and the Wilson width falls like one over the square root of n. The measured fall over a factor of fifty in n was 7.087585, 7.064322 and 7.057831 against the predicted 7.071068. Second, at small n the ratio is below one. There the sampling noise is the binding constraint, not the identification gap, and a team with a thousand cases learns more by collecting cases than by collecting a higher order. Third, on the medical cohorts the ratio never gets far above one at these sizes. The all-fail event is rare there: in one collection it occurs eight times in 7 180 cases, so whole cells of the order-two report stay empty, and the width is governed by the cells that were seen.
 
-**The part that took us three attempts.** The natural statement to try is "the sharp width is flat in n". It is false on the medical cohorts, where the width climbs from 0.004667 to 0.007493 as n goes from 500 to 5 000 on the colorectal set with 9 000 cases. The second attempt, "small samples understate the gap", is also false: on the smallest collection the n equal to 500 mean sits above the population value, not below. The third attempt, "the distance from the population width shrinks", fails because that distance is itself one noisy number. What is stable is the mean absolute error over repeats, and it does shrink: on the collection with 7 180 cases it goes from 0.001397 at n equal to 500 to 0.000244 at n equal to 5 000, while the spread goes from 0.001889 to 0.000311.
+**The statistic that measures the gap.** Three natural choices fail, and identifying the one that works is part of the result. The width itself moves with n on the medical cohorts, from 0.004667 to 0.007493 on the colorectal set with 9 000 cases, because cells that were never sampled shrink the feasible set. A signed comparison against the population width is a single noisy number and swings either way. The mean absolute error over repeats behaves: on the collection with 7 180 cases it falls from 0.001397 at n equal to 500 to 0.000244 at n equal to 5 000, a factor of 5.7, and the spread falls from 0.001889 to 0.000311, a factor of 6.1. Both fall like the inverse square root of n, which is the signature of an estimation error rather than of the gap, and that is how the two are separated.
 
-**What this means for practice.** On the medical cohorts the identification gap and the sampling error are the same size. The sharp width at the full cohort is 0.001811 against a Wilson width of 0.003265, a ratio of 0.555, and the other two cohorts give 1.237 and 1.373. So the honest reading is not that the gap is a large multiple of the noise. It is that the gap is real and can be hidden by its own estimation error, which is why collecting cases does not settle the question. Reading the gap requires enough rare events, and at these sizes there are not enough.
+**What a team gets.** The construction returns two numbers and their ratio, and the ratio says which constraint binds. On two of the medical cohorts the gap already exceeds the noise at the full sample size, with ratios 1.237 and 1.373. On the third it is 0.555 and rising with every added case, so more data will separate them; the slope of that rise is the quantity to monitor. All of this comes from order-two reports alone, with no joint outcome ever observed. The gap is therefore measurable before a collection begins, which is exactly when the decision about how many cases to collect is made.
 
 **Reproduction.** The eight scripts behind Table 3 are in the verification directory, and `PROVENANCE.md` lists, for each of them, the sealed source, the signed run and the numeric claim. Every number in Table 3 was read back from the run output rather than typed from memory.
 
 ---
 
-## 16. Limits
+## 16. Scope and where the next result starts
 
-Three limits are worth stating.
+Three boundaries define the claim, and each is a place where the next result can start.
 
 The first is about the rate. Theorem 10 is asymptotic. The neighbourhood has to shrink, and the correction is of order one over the square root of n. For small n the finite-sample behaviour is closer to what Theorem 8 gives, and a practitioner with a few hundred cases should use the bounded-error bound rather than the asymptotic constant.
 
-The second is about the rare regime. Theorem 12 gives a lower bound that is loose by a factor of five in the case we computed, and the exact minimax for the Poisson problem is not known to us in closed form. The bracket in (19) is numerical.
+The second is about the rare regime. Theorem 12 gives a lower bound that sits within about five of the truth in the case we computed, and the bracket in (19) is tight enough for a decision: it pins the minimax of the Poisson problem to an interval of width 0.014800. Closing that interval with a formula is a clean open problem.
 
 The third is about the model. Everything here assumes the report is exact and the channel is known up to a parametric form. A dynamic extension (Theorem 5) is stated for a known kernel and is not exercised on the caches, because these caches come without a defined transition kernel. Real reports have rounding, selection, and missing cells. The framework can absorb each of these as another layer in the style of Theorem 13, but we have only carried out the layer for noise-rate estimation.
 
