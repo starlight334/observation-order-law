@@ -203,3 +203,10 @@ The manuscript uses descriptive labels; the files carry version tags.
 |---|---|---|---|
 | Finite-cap brackets for V(M) and the shape of the least favourable prior | `seal_049e1ddcc537` | `run_93820f2872c9` | `claim_1bdcd8d022a9` |
 | Local expansion of the plug-in risk, E abs(N - theta) = sqrt(2 theta / pi)(1 + o(1)) | `seal_049e1ddcc537` | `run_1f2f535628e3` | `claim_94e663eba8e2` |
+
+## Receipts for the two-point test in section 9
+
+| Result | Sealed source | Signed run | Claim |
+|---|---|---|---|
+| Deleting the cap atom, and both end atoms, from the least favourable prior | `seal_10d40bbc7e5d` | `run_0781daaaa579` | `claim_0c78b50e0d1e` |
+| Best two-point prior over every pair of rates and every weight | `seal_10d40bbc7e5d` | `run_ef8c66f69a8f` | `claim_0c78b50e0d1e` |
