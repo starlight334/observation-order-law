@@ -210,3 +210,9 @@ The manuscript uses descriptive labels; the files carry version tags.
 |---|---|---|---|
 | Deleting the cap atom, and both end atoms, from the least favourable prior | `seal_10d40bbc7e5d` | `run_0781daaaa579` | `claim_0c78b50e0d1e` |
 | Best two-point prior over every pair of rates and every weight | `seal_10d40bbc7e5d` | `run_ef8c66f69a8f` | `claim_0c78b50e0d1e` |
+
+## Receipts for the grid test in section 9
+
+| Result | Sealed source | Signed run | Claim |
+|---|---|---|---|
+| Scaled value and two-point share recomputed on grids of 0.05, 0.025 and 0.0125 | `seal_afd858640972` | `run_9d68c2bc8447` | `claim_828cb48cb237` |
