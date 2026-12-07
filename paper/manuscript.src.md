@@ -312,13 +312,17 @@ which is largest at theta equal to one, where it equals one over two e.
 
 The two-point argument uses the pair of hypotheses θ = 0 and θ = θ₁, whose total variation distance is 1 - exp(-θ). For finite n the binomial version replaces exp(-θ) by (1 - θ/n)ⁿ, and the bound must carry the condition that M is at least one, since otherwise the maximum is not reached at θ = 1.
 
-The bound in (18) is a lower bound and nothing more, and it is loose. To see how loose, we bracketed the true minimax value on the interval from zero to five, on a grid of two hundred points, with the Poisson family truncated at forty. The lower end is the Bayes risk of the least favourable prior we could find, computed with the exact posterior median as the action. The upper end is the worst-case risk of that same Bayes rule. The bracket is
+The bound in (18) is a lower bound and nothing more. What it gets wrong is not a constant but the order. The two-point value sits near 0.18 whatever the problem, while the minimax value grows with the cap: the larger the worst admissible rate, the larger the risk, and it grows like the square root of that cap.
 
-$$0.888769  \le  V(M)  \le  1.025000 \text{    }(19)$$
+$$V(M)  =  \sqrt{\frac{2M}{\pi}} \bigl(1+o(1)\bigr) \text{    }(19)$$
 
-so the true value is at least 4.83 times the two-point bound of 0.183940. The two-point method gets the order right and the constant wrong by a factor of five. For comparison, the plug-in estimator has worst-case risk 1.754674 and risk 0.735759 at theta equal to one, which is another reminder that a risk at one point is not a minimax risk.
+Two lines give it. Above, the rule that reports the count has risk E|N − θ| at mean θ, and that risk is sqrt(2θ/π) up to a factor that tends to one as θ grows, so the sup over θ ≤ M is at most sqrt(2M/π) up to lower order. Below, at an interior rate θ = M t the Poisson family is locally asymptotically normal with variance θ, and the set of rates that cannot be told apart from it has width of order the square root of M, which grows without bound; the limit experiment is then the Gaussian shift on the whole line, whose minimax risk for absolute loss is the Gaussian constant 0.797885 times its standard deviation. Pushing t to one makes the two sides meet.
 
-The practical reading is this. A team that wants to certify the probability of a specific rare failure pattern is not in the regime of Theorem 10. The rate is one over n, and the constant is a Poisson constant, not a Gaussian one. Both facts change the budget, and neither is visible from the dense analysis.
+So the constant is 0.797885 in units of the square root of the cap, not 0.183940. At a cap of five the two differ by a factor of about ten, and the factor grows with the cap, so no better constant could rescue the two-point value: it has the wrong shape.
+
+The value at a finite cap is still open, and the shape of the least favourable prior says why. On a grid of two hundred and fifty-one rates on the interval from zero to five, with the count capped at ninety, the prior that attains the best lower bound puts an atom of mass 0.221053 at the cap itself and spreads the remainder over zero and over the rates near 1.4 and 2.9; no two-point prior comes close, so a closed form that mimics the binary case is not available. Solving that game by exponentiated gradient, and paying for the grid and the count cap with the bound of Appendix A, gives V(M)/sqrt(M) equal to 0.337889, 0.362217, 0.397302 and 0.445013 at caps two, three, five and ten. The sequence rises toward the constant from below, which is what a boundary effect of order one over the square root of M would do.
+
+The practical reading changes with this. A team that wants to certify the probability of a specific rare pattern pays a Poisson price, and the price is set by the largest rate it is willing to certify rather than by the rate it happens to observe. Certifying a claim an order of magnitude rarer than the observed count is not a matter of more cases; it is a different problem.
 
 ---
 
@@ -503,7 +507,7 @@ Three boundaries define the claim, and each is a place where the next result can
 
 The first is about the rate. Theorem 10 is asymptotic. The neighbourhood has to shrink, and the correction is of order one over the square root of n. For small n the finite-sample behaviour is closer to what Theorem 8 gives, and a practitioner with a few hundred cases should use the bounded-error bound rather than the asymptotic constant.
 
-The second is about the rare regime. Theorem 12 gives a lower bound that sits within about five of the truth in the case we computed, and the bracket in (19) is tight enough for a decision: it pins the minimax of the Poisson problem to an interval of width 0.014800. Closing that interval with a formula is a clean open problem.
+The second is about the rare regime. Theorem 12 now settles how the minimax value grows with the cap and what its constant is, and it leaves the value at a finite cap open. The least favourable prior in that problem carries an atom at the cap, so the closed form available in the binary case has no analogue here. Closing the finite cap with a formula is still a clean open problem.
 
 The third is about the model. Everything here assumes the report is exact and the channel is known up to a parametric form. A dynamic extension (Theorem 5) is stated for a known kernel and is not exercised on the caches, because these caches come without a defined transition kernel. Real reports have rounding, selection, and missing cells. The framework can absorb each of these as another layer in the style of Theorem 13, but we have only carried out the layer for noise-rate estimation.
 

@@ -196,3 +196,10 @@ The manuscript uses descriptive labels; the files carry version tags.
 | ratio target | `verify/extra/v46b_ratio_fixed.py` |
 | admissibility | `verify/extra/v51_feasible_eta.py` |
 | second order | `verify/extra/v61_second_order_criterion.py` |
+
+## Receipts for the Poisson constant
+
+| Result | Sealed source | Signed run | Claim |
+|---|---|---|---|
+| Finite-cap brackets for V(M) and the shape of the least favourable prior | `seal_049e1ddcc537` | `run_93820f2872c9` | `claim_1bdcd8d022a9` |
+| Local expansion of the plug-in risk, E abs(N - theta) = sqrt(2 theta / pi)(1 + o(1)) | `seal_049e1ddcc537` | `run_1f2f535628e3` | `claim_94e663eba8e2` |
