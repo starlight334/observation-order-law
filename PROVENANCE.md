@@ -239,3 +239,6 @@ Consequence for the text: section 9 quotes lower bounds and an asymptotic
 constant, and makes no claim about the width of the finite-cap bracket. That
 remains correct. A tighter bracket needs the exact minimax rule, and neither
 route above produces one.
+
+| Certified bracket for the Poisson game | `seal_207be7df84a9` | `run_73de80644fcb` | `claim_e35a97edd60e` |
+
