@@ -216,3 +216,26 @@ The manuscript uses descriptive labels; the files carry version tags.
 | Result | Sealed source | Signed run | Claim |
 |---|---|---|---|
 | Scaled value and two-point share recomputed on grids of 0.05, 0.025 and 0.0125 | `seal_afd858640972` | `run_9d68c2bc8447` | `claim_828cb48cb237` |
+
+## Two attempts that did not tighten the Poisson bracket
+
+The bracket on V(M) in section 9 is one-sided in practice: the lower end comes
+from a prior's Bayes risk, the upper end from the worst case of one rule, and the
+width is therefore a statement about the search, not about the problem. Two
+attempts to close it are recorded here because both failed and the failure is
+informative.
+
+1. Exact value by cutting planes on the dual. The relaxation returns 0.637963 at a
+   cap of three against a best-response gap of 2.63e-1, so the row generation did
+   not close, and the same program hits the iteration cap at a cap of five. No
+   number from this route is used.
+2. A clipped affine rule family, theta_hat(n) = clip(a n + b, 0, M), searched over
+   a grid. The best member reaches a worst case of 0.732058 at a cap of three,
+   which is marginally better than the 0.740000 already recorded, and 1.099510 at
+   a cap of five, which is worse than the 1.000000 already recorded. The family is
+   therefore not the right place to look.
+
+Consequence for the text: section 9 quotes lower bounds and an asymptotic
+constant, and makes no claim about the width of the finite-cap bracket. That
+remains correct. A tighter bracket needs the exact minimax rule, and neither
+route above produces one.
